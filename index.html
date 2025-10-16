@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Responsive Job Portal with Header and Footer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f4f5; 
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #e0f2f1;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #14b8a6;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #0d9488;
+        }
+        /* Style for the header navigation buttons */
+        .tab-button {
+            transition: all 0.3s ease;
+            box-shadow: none; /* No shadow needed inside the main header */
+            border-radius: 0.5rem;
+            margin: 0 0.125rem; /* Very small margin to fit many tabs */
+        }
+        .tab-button.active {
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        /* Style for the simulated table on the details page */
+        .detail-table th {
+            text-align: left;
+            padding: 10px 16px;
+            font-weight: 600;
+            color: #4b5563; /* Gray-600 */
+            background-color: #f9fafb; /* Lightest gray */
+            border-bottom: 1px solid #e5e7eb; /* Gray-200 */
+        }
+        .detail-table td {
+            text-align: left;
+            padding: 10px 16px;
+            font-weight: 500;
+            color: #1f2937; /* Gray-900 */
+            border-bottom: 1px solid #f3f4f6; /* Lighter gray */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER: Branding + Pager Navigation Bar (Sticky) -->
+    <header class="bg-white shadow-2xl sticky top-0 z-20 max-w-7xl mx-auto mt-2 rounded-xl mb-6 border-t-4 border-teal-600 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] md:w-full">
+        <!-- Branding Row -->
+        <div class="p-4 md:p-6 flex flex-col sm:flex-row justify-between items-center border-b border-gray-100">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-teal-700 tracking-tight mb-2 sm:mb-0">
+                Sarkari Success
+            </h1>
+            <p class="text-gray-500 text-xs sm:text-sm font-medium">Aapka Vishwas, Hamari Zimmedari (Your Trust, Our Responsibility).</p>
+        </div>
+
+        <!-- Pager Navigation Row -->
+        <nav id="pager-nav-bar" class="flex flex-wrap justify-center py-2 px-1 sm:px-4 overflow-x-auto whitespace-nowrap custom-scroll">
+            <button id="tab-jobs" onclick="changeTab('jobs')"
+                    class="tab-button flex-1 py-2 px-2 text-xs sm:text-sm font-semibold text-center rounded-lg bg-teal-600 text-white hover:bg-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-300 active min-w-min">
+                Latest Jobs
+            </button>
+            <button id="tab-upcoming" onclick="changeTab('upcoming')"
+                    class="tab-button flex-1 py-2 px-2 text-xs sm:text-sm font-semibold text-center rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-300 min-w-min">
+                Upcoming
+            </button>
+            <button id="tab-entrance" onclick="changeTab('entrance')"
+                    class="tab-button flex-1 py-2 px-2 text-xs sm:text-sm font-semibold text-center rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-300 min-w-min">
+                Exams
+            </button>
+            <button id="tab-admit" onclick="changeTab('admit')"
+                    class="tab-button flex-1 py-2 px-2 text-xs sm:text-sm font-semibold text-center rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-300 min-w-min">
+                Admit Card
+            </button>
+            <button id="tab-results" onclick="changeTab('results')"
+                    class="tab-button flex-1 py-2 px-2 text-xs sm:text-sm font-semibold text-center rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-300 min-w-min">
+                Results
+            </button>
+            <button id="tab-pyqs" onclick="changeTab('pyqs')"
+                    class="tab-button flex-1 py-2 px-2 text-xs sm:text-sm font-semibold text-center rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-300 min-w-min">
+                PYQs
+            </button>
+            <button id="tab-syllabus" onclick="changeTab('syllabus')"
+                    class="tab-button flex-1 py-2 px-2 text-xs sm:text-sm font-semibold text-center rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-300 min-w-min">
+                Syllabus
+            </button>
+            <button id="tab-agency-wise" onclick="changeTab('agency-wise')"
+                    class="tab-button flex-1 py-2 px-2 text-xs sm:text-sm font-semibold text-center rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-300 min-w-min">
+                Agency Wise
+            </button>
+        </nav>
+    </header>
+    
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+        <!-- MAIN APPLICATION VIEW (Default Visible) -->
+        <div id="main-app-view" class="max-w-7xl mx-auto p-2 sm:p-4 md:p-8 pt-0">
+            
+            <!-- Search Bar -->
+            <div class="mb-6 bg-white p-4 rounded-xl shadow-lg border border-gray-100">
+                <input type="text" id="searchInput" onkeyup="filterItems()" placeholder="Search by name, post, or agency..."
+                       class="w-full p-3 border border-gray-300 rounded-lg text-sm sm:text-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150 ease-in-out">
+            </div>
+
+            <!-- Agency/Type Filter -->
+            <div id="filter-section" class="mb-6 bg-white p-4 rounded-xl shadow-lg border border-gray-100 hidden">
+                <h3 class="text-base font-semibold text-gray-700 mb-3">Filter by Agency/Type:</h3>
+                <div id="categoryFilterContainer" class="flex flex-wrap gap-2">
+                    <!-- Filter buttons will be generated by JS here -->
+                </div>
+            </div>
+
+            <!-- Dynamic Content Area -->
+            <div id="content-area" class="space-y-6">
+                
+                <!-- Latest Jobs Panel -->
+                <div id="jobs-panel" class="tab-panel bg-white p-4 md:p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Latest Government Jobs</h2>
+                    <div id="jobs-list" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 custom-scroll max-h-[80vh] overflow-y-auto">
+                        <!-- Job items will be rendered here by JS -->
+                    </div>
+                </div>
+
+                <!-- Upcoming Jobs Panel -->
+                <div id="upcoming-panel" class="tab-panel hidden bg-white p-4 md:p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Upcoming Job Notifications</h2>
+                    <div id="upcoming-list" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 custom-scroll max-h-[80vh] overflow-y-auto">
+                        <!-- Upcoming Job items will be rendered here by JS -->
+                    </div>
+                </div>
+
+                <!-- Entrance Exams Panel -->
+                <div id="entrance-panel" class="tab-panel hidden bg-white p-4 md:p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 border-b pb-2">College/University Entrance Exams</h2>
+                    <div id="entrance-list" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 custom-scroll max-h-[80vh] overflow-y-auto">
+                        <!-- Entrance Exam items will be rendered here by JS -->
+                    </div>
+                </div>
+
+                <!-- Admit Card Panel -->
+                <div id="admit-panel" class="tab-panel hidden bg-white p-4 md:p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Download Admit Card</h2>
+                    <div id="admit-list" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 custom-scroll max-h-[80vh] overflow-y-auto">
+                        <!-- Admit Card items will be rendered here by JS -->
+                    </div>
+                </div>
+
+                <!-- Results Panel -->
+                <div id="results-panel" class="tab-panel hidden bg-white p-4 md:p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Latest Exam Results</h2>
+                    <div id="results-list" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 custom-scroll max-h-[80vh] overflow-y-auto">
+                        <!-- Result items will be rendered here by JS -->
+                    </div>
+                </div>
+
+                <!-- PYQs Panel (Static Content) -->
+                <div id="pyqs-panel" class="tab-panel hidden bg-white p-4 md:p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-teal-700 mb-4 border-b pb-2">Previous Year Questions (PYQs)</h2>
+                    <p class="text-gray-600 mb-6">Access curated, subject-wise, and year-wise question papers to understand exam patterns and trends.</p>
+                    <div class="space-y-4">
+                        <div onclick="navigateToDetails('UPSC CSE Prelims PYQs', 'pyqs')" class="cursor-pointer p-4 bg-teal-50 rounded-lg border-l-4 border-teal-500 flex justify-between items-center shadow-md hover:shadow-lg transition duration-200">
+                            <div>
+                                <span class="font-bold text-teal-800 block">UPSC CSE Prelims PYQs</span>
+                                <span class="text-sm text-gray-600">Download papers from 2015 to 2024 (Solved).</span>
+                            </div>
+                            <button onclick="event.stopPropagation(); handleActionClick('UPSC CSE Prelims PYQs', 'Download PYQs')" class="px-3 py-1 bg-teal-600 text-white text-sm rounded-full hover:bg-teal-700 transition">Download</button>
+                        </div>
+                        <div onclick="navigateToDetails('SSC CGL Tier II PYQs', 'pyqs')" class="cursor-pointer p-4 bg-teal-50 rounded-lg border-l-4 border-teal-500 flex justify-between items-center shadow-md hover:shadow-lg transition duration-200">
+                            <div>
+                                <span class="font-bold text-teal-800 block">SSC CGL Tier II PYQs</span>
+                                <span class="text-sm text-gray-600">Mathematics & English from last 5 cycles.</span>
+                            </div>
+                            <button onclick="event.stopPropagation(); handleActionClick('SSC CGL Tier II PYQs', 'Download PYQs')" class="px-3 py-1 bg-teal-600 text-white text-sm rounded-full hover:bg-teal-700 transition">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Syllabus Panel (Static Content) -->
+                <div id="syllabus-panel" class="tab-panel hidden bg-white p-4 md:p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-teal-700 mb-4 border-b pb-2">Detailed Syllabus</h2>
+                    <p class="text-gray-600 mb-6">Review the official and analyzed syllabi to create a structured study plan.</p>
+                    <div class="space-y-4">
+                        <div onclick="navigateToDetails('UPSC Civil Services - GS Prelims', 'syllabus')" class="cursor-pointer p-4 bg-indigo-50 rounded-lg border-l-4 border-indigo-500 shadow-md hover:shadow-lg transition duration-200">
+                            <h3 class="font-bold text-indigo-800 text-lg">UPSC Civil Services - GS Prelims</h3>
+                            <ul class="list-disc list-inside text-gray-700 ml-4 mt-2 text-sm">
+                                <li>Current events of national and international importance.</li>
+                                <li>History of India and Indian National Movement.</li>
+                                <li>... Click for full details.</li>
+                            </ul>
+                        </div>
+                        <div onclick="navigateToDetails('SSC CGL - Tier I', 'syllabus')" class="cursor-pointer p-4 bg-indigo-50 rounded-lg border-l-4 border-indigo-500 shadow-md hover:shadow-lg transition duration-200">
+                            <h3 class="font-bold text-indigo-800 text-lg">SSC CGL - Tier I</h3>
+                            <ul class="list-disc list-inside text-gray-700 ml-4 mt-2 text-sm">
+                                <li>General Intelligence & Reasoning.</li>
+                                <li>General Awareness.</li>
+                                <li>... Click for full details.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agency Wise Panel (Static Content) -->
+                <div id="agency-wise-panel" class="tab-panel hidden bg-white p-4 md:p-6 rounded-xl shadow-2xl">
+                    <h2 class="text-xl sm:text-2xl font-bold text-teal-700 mb-4 border-b pb-2">Agency Wise Content & Notifications</h2>
+                    <p class="text-gray-600 mb-6">Find dedicated resources and updates for specific recruiting agencies.</p>
+                    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="p-4 bg-orange-50 rounded-xl shadow-md flex flex-col items-center text-center">
+                            <span class="text-2xl font-bold text-orange-800">UPSC</span>
+                            <p class="text-xs text-gray-600 mt-1">Civil Services, CDS, NDA</p>
+                            <button onclick="navigateToDetails('UPSC', 'agency-wise')" class="mt-3 px-4 py-1 bg-orange-500 text-white text-sm rounded-full hover:bg-orange-600 transition">View Details</button>
+                        </div>
+                        <div class="p-4 bg-sky-50 rounded-xl shadow-md flex flex-col items-center text-center">
+                            <span class="text-2xl font-bold text-sky-800">SSC</span>
+                            <p class="text-xs text-gray-600 mt-1">CGL, CHSL, MTS</p>
+                            <button onclick="navigateToDetails('SSC', 'agency-wise')" class="mt-3 px-4 py-1 bg-sky-500 text-white text-sm rounded-full hover:bg-sky-600 transition">View Details</button>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-xl shadow-md flex flex-col items-center text-center">
+                            <span class="text-2xl font-bold text-red-800">Railway</span>
+                            <p class="text-xs text-gray-600 mt-1">RRB ALP, Group D, NTPC</p>
+                            <button onclick="navigateToDetails('Railway', 'agency-wise')" class="mt-3 px-4 py-1 bg-red-500 text-white text-sm rounded-full hover:bg-red-600 transition">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- DEDICATED DETAILS PAGE VIEW (Hidden by Default) -->
+        <div id="details-view" class="hidden min-h-screen bg-gray-50 pt-0">
+            <!-- Content will be injected here -->
+        </div>
+    </main>
+
+    <!-- FOOTER SECTION (New) -->
+    <footer class="bg-gray-800 text-white mt-10 p-8 sm:p-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+            <!-- Column 1: Branding and Copyright -->
+            <div class="col-span-2 md:col-span-1">
+                <h3 class="text-xl font-bold text-teal-400 mb-3">Sarkari Success</h3>
+                <p class="text-gray-400 text-sm mb-4">Aapka Vishwas, Hamari Zimmedari</p>
+                <p class="text-xs text-gray-500">&copy; 2025 Sarkari Success. All rights reserved.</p>
+            </div>
+            
+            <!-- Column 2: Quick Links -->
+            <div>
+                <h4 class="text-lg font-semibold mb-3 text-white border-b border-teal-600 pb-1">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" onclick="changeTab('jobs')" class="text-gray-400 hover:text-teal-400 transition">Latest Notifications</a></li>
+                    <li><a href="#" onclick="changeTab('admit')" class="text-gray-400 hover:text-teal-400 transition">Admit Cards</a></li>
+                    <li><a href="#" onclick="changeTab('results')" class="text-gray-400 hover:text-teal-400 transition">Exam Results</a></li>
+                    <li><a href="#" onclick="changeTab('upcoming')" class="text-gray-400 hover:text-teal-400 transition">Upcoming Exams</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Resources -->
+            <div>
+                <h4 class="text-lg font-semibold mb-3 text-white border-b border-teal-600 pb-1">Study Resources</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" onclick="changeTab('pyqs')" class="text-gray-400 hover:text-teal-400 transition">Previous Year Papers</a></li>
+                    <li><a href="#" onclick="changeTab('syllabus')" class="text-gray-400 hover:text-teal-400 transition">Detailed Syllabus</a></li>
+                    <li><a href="#" onclick="changeTab('agency-wise')" class="text-gray-400 hover:text-teal-400 transition">Agency Sections</a></li>
+                    <li><a href="#" onclick="handleActionClick('Study Material', 'View All')" class="text-gray-400 hover:text-teal-400 transition">Free Mock Tests</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Legal & Contact -->
+            <div>
+                <h4 class="text-lg font-semibold mb-3 text-white border-b border-teal-600 pb-1">Information</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" onclick="handleActionClick('About Us', 'View Page')" class="text-gray-400 hover:text-teal-400 transition">About Us</a></li>
+                    <li><a href="#" onclick="handleActionClick('Disclaimer', 'View Page')" class="text-gray-400 hover:text-teal-400 transition">Disclaimer</a></li>
+                    <li><a href="#" onclick="handleActionClick('Privacy Policy', 'View Page')" class="text-gray-400 hover:text-teal-400 transition">Privacy Policy</a></li>
+                    <li><a href="#" onclick="handleActionClick('Contact Us', 'View Modal')" class="text-gray-400 hover:text-teal-400 transition">Contact Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-8 pt-6 border-t border-gray-700 text-center">
+            <p class="text-xs text-gray-500">Disclaimer: This portal is for informational purposes only. Always refer to the official notification of the respective government body for final details and application.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA MAPPING AND MOCK DATA (UNCHANGED) ---
+        const LOGO_FILES = {
+            "SSC": "SSC.png", "UPSC": "UPSC.jpg", "FCI": "FCI.png", "IIT/NTA": "NTA.png", 
+            "Police": "Police.png", "Bank": "Bank_of_India.png", "Railway": "RRB.png", 
+            "ITBP": "ITBP.png", "Customs": "Customs.png"
+        };
+        const COLOR_MAP = {
+            "SSC": "f97316", "UPSC": "3b82f6", "FCI": "10b981", "IIT/NTA": "8b5cf6", 
+            "Police": "1e3a8a", "Bank": "059669", "Railway": "dc2626", "ITBP": "6b7280", "Customs": "eab308"
+        };
+        const getLogoPath = (tag) => `logos/${LOGO_FILES[tag] || 'default.png'}`; 
+        const getPlaceholderUrl = (tag) => {
+            const color = COLOR_MAP[tag] || 'cccccc';
+            const text = tag.split('/')[0].substring(0,4);
+            return `https://placehold.co/80x80/${color}/ffffff?text=${text}`;
+        };
+        
+        // Static data for non-data tabs (Agency Wise, PYQs, Syllabus)
+        const STATIC_CONTENT = {
+            'agency-wise': {
+                'UPSC': { title: "UPSC Profile & Recruitment Details", tag: "UPSC", logoUrl: getLogoPath("UPSC"), fallbackUrl: getPlaceholderUrl("UPSC"),
+                    description: "The Union Public Service Commission is India's premier central recruiting agency responsible for appointments to All India Services and Group 'A' posts.",
+                    details: [
+                        { label: "Key Exams Conducted", value: "Civil Services Exam (CSE), National Defence Academy (NDA), Combined Defence Services (CDS), IES, ISS." },
+                        { label: "Primary Eligibility", value: "Varies, but usually Bachelor's Degree from a recognized university." },
+                        { label: "Recruitment Cycle", value: "Annual notification, usually released in February/March." },
+                        { label: "Recent Vacancies", value: "Approx. 1,000 - 1,200 annually for CSE." }
+                    ],
+                    contact: "Official Website: upsc.gov.in"
+                },
+                'SSC': { title: "SSC Profile & Recruitment Details", tag: "SSC", logoUrl: getLogoPath("SSC"), fallbackUrl: getPlaceholderUrl("SSC"),
+                    description: "The Staff Selection Commission recruits staff for various posts in ministries and departments of the Government of India.",
+                    details: [
+                        { label: "Key Exams Conducted", value: "CGL (Combined Graduate Level), CHSL (Higher Secondary), MTS (Multi Tasking Staff), GD Constable." },
+                        { label: "Primary Eligibility", value: "10th Pass to Graduate Level, depending on the exam." },
+                        { label: "Recruitment Cycle", value: "Multiple notifications throughout the year, with major cycles in Q1 and Q3." },
+                        { label: "Recent Vacancies", value: "Over 50,000 combined across all annual exams." }
+                    ],
+                    contact: "Official Website: ssc.nic.in"
+                },
+                'Railway': { title: "Railway Recruitment Boards (RRB) Profile", tag: "Railway", logoUrl: getLogoPath("Railway"), fallbackUrl: getPlaceholderUrl("Railway"),
+                    description: "The Railway Recruitment Boards (RRBs) recruit for technical and non-technical positions across Indian Railways, one of the largest employers in the world.",
+                    details: [
+                        { label: "Key Exams Conducted", value: "RRB NTPC, RRB Group D, RRB ALP (Assistant Loco Pilot), RPF (Railway Protection Force)." },
+                        { label: "Primary Eligibility", value: "10th Pass, ITI, or Engineering Degree depending on the post." },
+                        { label: "Recruitment Cycle", value: "Notification based on zonal requirements, often periodic with large vacancy numbers." },
+                        { label: "Recent Vacancies", value: "Periodic Mega Notifications, often exceeding 1 lakh vacancies across all groups." }
+                    ],
+                    contact: "Official Website: indianrailways.gov.in"
+                }
+            },
+            'pyqs': {
+                'UPSC CSE Prelims PYQs': { title: "UPSC CSE Prelims PYQs Detailed Content", tag: "UPSC",
+                    description: "This section provides a deep analysis of UPSC CSE Prelims papers, essential for understanding exam patterns and resource allocation.",
+                    details: [
+                        { label: "Papers Included", value: "General Studies Paper I (GS) and CSAT (Paper II) from 2015-2024." },
+                        { label: "Format", value: "Papers available in English and Hindi (Simulated link)." },
+                        { label: "Analysis Provided", value: "Topic-wise question weightage, difficulty trend, and detailed explanations for all solutions." },
+                        { label: "Last Updated", value: "October 2025" }
+                    ]
+                },
+                'SSC CGL Tier II PYQs': { title: "SSC CGL Tier II PYQs Detailed Content", tag: "SSC",
+                    description: "A focused review of the most recent 5 cycles of SSC CGL Tier II examinations.",
+                    details: [
+                        { label: "Papers Included", value: "Quantitative Abilities and English Language & Comprehension papers (Last 5 cycles)." },
+                        { label: "Format", value: "Online CBT Simulated Interface (Link to be implemented)." },
+                        { label: "Analysis Provided", value: "Chapter-wise breakdown for Maths and Grammar/Vocabulary frequency." },
+                        { label: "Last Updated", value: "September 2025" }
+                    ]
+                },
+            },
+            'syllabus': {
+                'UPSC Civil Services - GS Prelims': { title: "UPSC CSE GS Prelims Syllabus", tag: "UPSC",
+                    description: "The complete, officially published syllabus for the UPSC Civil Services Preliminary Examination, General Studies Paper I.",
+                    details: [
+                        { label: "Subject Group 1", value: "Current events of national and international importance. History of India and Indian National Movement." },
+                        { label: "Subject Group 2", value: "Indian and World Geography - Physical, Social, Economic Geography of India and the World." },
+                        { label: "Subject Group 3", value: "Indian Polity and Governance - Constitution, Political System, Panchayati Raj, Public Policy, Rights Issues, etc." },
+                        { label: "Subject Group 4", value: "Economic and Social Development, General Science, Environmental Ecology, Bio-diversity, and Climate Change." }
+                    ]
+                },
+                'SSC CGL - Tier I': { title: "SSC CGL Tier I Syllabus", tag: "SSC",
+                    description: "Detailed breakdown of the four sections of the SSC CGL Tier I Computer Based Examination.",
+                    details: [
+                        { label: "Section 1", value: "General Intelligence & Reasoning: Analogy, Semantic Classification, Number Series, Coding-Decoding." },
+                        { label: "Section 2", value: "General Awareness: History, Culture, Geography, Economic Scene, General Policy, Scientific Research." },
+                        { label: "Section 3", value: "Quantitative Aptitude: Whole numbers, decimals, fractions, Percentage, Ratio & Proportion, Square roots, Average, Interest." },
+                        { label: "Section 4", value: "English Comprehension: Spot the Error, Fill in the Blanks, Synonyms/Antonyms, Idioms & Phrases." }
+                    ]
+                },
+            }
+        };
+
+        const MOCK_DATA = {
+            jobs: [
+                { id: 1, title: "SSC MTS Recruitment 2024", post: "Multi Tasking Staff", date: "2025-10-15", status: "New Vacancy", tag: "SSC", 
+                    startDate: "2025-10-15", endDate: "2025-11-15", paymentDate: "2025-11-17", fee: "₹100 (Gen/OBC)", 
+                    examDate: "Feb 2026 (Tier I)", vacancies: "8,500+", qualifications: "10th Pass", logoUrl: getLogoPath("SSC"), fallbackUrl: getPlaceholderUrl("SSC") },
+                { id: 2, title: "UPSC Civil Services 2025", post: "IAS/IPS/IFS", date: "2025-10-10", status: "Last Date Tomorrow", tag: "UPSC",
+                    startDate: "2025-09-10", endDate: "2025-10-17", paymentDate: "2025-10-17", fee: "₹200 (Male Gen/OBC)", 
+                    examDate: "May 2026 (Prelims)", vacancies: "1,200", qualifications: "Bachelor's Degree", logoUrl: getLogoPath("UPSC"), fallbackUrl: getPlaceholderUrl("UPSC") },
+            ],
+            upcoming: [
+                { id: 301, title: "FCI Manager Recruitment", post: "Official Notification Expected", date: "2026-01-20", status: "Notification Soon", tag: "FCI", 
+                    qualifications: "Graduate Degree", vacancies: "5,000+", examDate: "TBA (Expected Q2 2026)", 
+                    startDate: "2026-01-01", endDate: "2026-02-28", paymentDate: "2026-02-28", fee: "TBA", logoUrl: getLogoPath("FCI"), fallbackUrl: getPlaceholderUrl("FCI") },
+            ],
+            entrance: [
+                { id: 401, title: "JEE Advanced 2026", post: "IITs", date: "2026-03-01", status: "Application Start Mar", tag: "IIT/NTA", 
+                    fee: "Varies", examDate: "May 2026", startDate: "2026-03-01", endDate: "2026-04-15", paymentDate: "2026-04-15", vacancies: "N/A", qualifications: "12th Pass (PCM)", logoUrl: getLogoPath("IIT/NTA"), fallbackUrl: getPlaceholderUrl("IIT/NTA") },
+            ],
+            admit: [
+                { id: 101, title: "SSC MTS 2024 Tier I", post: "Exam Date: 25 Nov 2025", date: "2025-10-14", status: "Download Now", tag: "SSC", examDate: "25 Nov 2025", logoUrl: getLogoPath("SSC"), fallbackUrl: getPlaceholderUrl("SSC") },
+            ],
+            results: [
+                { id: 201, title: "Railway ALP Final Result", post: "Assistant Loco Pilot", date: "2025-10-12", status: "View Cut-off", tag: "Railway", logoUrl: getLogoPath("Railway"), fallbackUrl: getPlaceholderUrl("Railway") },
+            ]
+        };
+
+        let currentTab = 'jobs';
+        let currentFilterTag = 'all';
+        let PROCESSED_DATA = {};
+        const TODAY = new Date("2025-10-16"); 
+        TODAY.setHours(0, 0, 0, 0); 
+
+        // --- Core Logic: Dynamic Data Processing (Unchanged) ---
+        function processData() {
+            const tempJobs = MOCK_DATA.jobs.map(item => ({...item}));
+            const tempUpcoming = MOCK_DATA.upcoming.map(item => ({...item}));
+            const newlyActiveJobs = [];
+            const remainingUpcoming = [];
+
+            for (const item of tempUpcoming) {
+                const startDate = new Date(item.startDate);
+                startDate.setHours(0, 0, 0, 0);
+
+                if (startDate <= TODAY) {
+                    item.status = "New: APPLY NOW";
+                    item.date = TODAY.toISOString().split('T')[0]; 
+                    newlyActiveJobs.push(item);
+                } else {
+                    remainingUpcoming.push(item);
+                }
+            }
+
+            const finalJobs = [...newlyActiveJobs, ...tempJobs];
+            finalJobs.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            PROCESSED_DATA = {
+                jobs: finalJobs,
+                upcoming: remainingUpcoming,
+                entrance: MOCK_DATA.entrance,
+                admit: MOCK_DATA.admit,
+                results: MOCK_DATA.results,
+            };
+        }
+
+        // --- Utility Functions ---
+
+        /** Simulates the action for the direct buttons. */
+        function handleActionClick(title, action) {
+            let message = `You clicked: '${action}' for ${title}.\n\nThis action would either open the official PDF/website or initiate a download.`;
+            
+            const alertBox = document.createElement('div');
+            alertBox.className = 'fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[100] p-4';
+            alertBox.innerHTML = `
+                <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full text-center">
+                    <h3 class="text-xl font-bold mb-3 text-teal-600">Action Simulator</h3>
+                    <p class="text-gray-700 whitespace-pre-line">${message}</p>
+                    <button onclick="this.closest('.fixed').remove()" class="mt-4 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition">
+                        OK
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(alertBox);
+        }
+
+        /** Finds the item data by ID and type for data-driven tabs. */
+        function findItem(id, type) {
+            const data = PROCESSED_DATA[type];
+            // ID in PROCESSED_DATA is a number, but passed as a string from HTML
+            return data.find(item => item.id === parseInt(id));
+        }
+
+        /** Retrieves static content based on title and type. */
+        function getStaticData(title, type) {
+            return STATIC_CONTENT[type] ? STATIC_CONTENT[type][title] : null;
+        }
+
+        // --- NEW PAGE NAVIGATION LOGIC ---
+        
+        /**
+         * Navigates to the detailed page view.
+         * @param {string|number} identifier - The item ID (for data tabs) or Title (for static tabs).
+         * @param {string} type - The tab type ('jobs', 'agency-wise', etc.).
+         */
+        function navigateToDetails(identifier, type) {
+            const mainView = document.getElementById('main-app-view');
+            const detailsView = document.getElementById('details-view');
+
+            let data, isStatic;
+            
+            // Determine if the content is dynamic (Jobs/Admit/Results) or static (Agency/PYQs/Syllabus)
+            if (['jobs', 'upcoming', 'entrance', 'admit', 'results'].includes(type)) {
+                data = findItem(identifier, type);
+                isStatic = false;
+            } else { 
+                data = getStaticData(identifier, type);
+                isStatic = true;
+            }
+
+            if (!data) {
+                console.error('Details not found for:', identifier, type);
+                return;
+            }
+
+            // Generate the new page content
+            const contentHtml = generateDetailsPageContent(data, type, isStatic);
+            detailsView.innerHTML = contentHtml;
+
+            // Navigate to the details view
+            mainView.classList.add('hidden');
+            detailsView.classList.remove('hidden');
+            window.scrollTo(0, 0); 
+        }
+
+        /** Reverts to the main application view. */
+        function goBack() {
+            document.getElementById('details-view').classList.add('hidden');
+            document.getElementById('main-app-view').classList.remove('hidden');
+            document.getElementById('details-view').innerHTML = ''; // Clear content
+            window.scrollTo(0, 0); 
+        }
+
+        // --- NEW CONTENT GENERATION (Including Tabular Format) ---
+
+        /**
+         * Generates the entire HTML for the dedicated details page.
+         */
+        function generateDetailsPageContent(item, type, isStatic) {
+            const title = item.title || item.tag;
+            const subtitle = item.post || (isStatic ? item.description.split('.')[0] + '.' : '');
+            const tag = item.tag;
+            const logoUrl = item.logoUrl || getLogoPath(tag) ;
+            const fallbackUrl = item.fallbackUrl || getPlaceholderUrl(tag);
+
+            // 1. Header with Back Button
+            const headerHtml = `
+                <div class="max-w-7xl mx-auto mb-6 pt-4">
+                    <button onclick="goBack()" class="flex items-center text-teal-600 hover:text-teal-800 font-semibold mb-6 transition">
+                        <!-- Icon: Arrow Left -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        Back to ${currentTab.replace('-', ' ').split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+                    </button>
+
+                    <div class="bg-white p-6 sm:p-8 rounded-xl shadow-2xl border-t-4 border-teal-500 flex flex-col items-start md:flex-row md:items-center">
+                        <img src="${logoUrl}" alt="${tag} Logo" 
+                            onerror="this.onerror=null;this.src='${fallbackUrl.replace('80x80', '160x160')}'"
+                            class="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover shadow-lg ring-4 ring-teal-100 mb-4 md:mb-0 md:mr-6 flex-shrink-0">
+                        
+                        <div>
+                            <span class="text-sm font-bold uppercase text-gray-500 bg-gray-100 px-3 py-1 rounded-full">${tag} Portal</span>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mt-2 leading-tight">${title}</h2>
+                            <p class="text-lg sm:text-xl text-teal-600 font-medium">${subtitle}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            let mainContent = '';
+
+            // 2. Main Content Body (Tabular or List)
+            if (!isStatic) {
+                // --- Dynamic Data (Jobs, Admit, Results) - Use Tabular Layout ---
+                mainContent = generateDynamicTabularContent(item, type);
+            } else {
+                // --- Static Data (Agency Wise, PYQs, Syllabus) - Use Tabular/List Layout ---
+                mainContent = generateStaticTabularContent(item, type);
+            }
+            
+            // 3. Action Buttons (For both types)
+            let actionButtons = generateActionButtons(item, type, isStatic);
+            
+            // Final assembly
+            return `
+                <div class="min-h-screen bg-gray-50">
+                    ${headerHtml}
+                    <div class="max-w-7xl mx-auto pb-10 px-4 sm:px-8">
+                        <div class="bg-white p-6 sm:p-8 rounded-xl shadow-2xl">
+                            ${mainContent}
+                            <div class="mt-8 pt-6 border-t border-gray-200">
+                                ${actionButtons}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        /** Generates the Tabular content for dynamic (job-like) items. */
+        function generateDynamicTabularContent(item, type) {
+            let detailMap = [];
+
+            if (type === 'jobs' || type === 'entrance' || type === 'upcoming') {
+                detailMap = [
+                    { label: "Post/Designation", value: item.post },
+                    { label: "Application Start Date", value: item.startDate },
+                    { label: "Application End Date", value: item.endDate },
+                    { label: "Fee Details (Gen/OBC)", value: item.fee },
+                    { label: "Fee Last Date", value: item.paymentDate },
+                    { label: "Exam Date (Tentative)", value: item.examDate },
+                    { label: "Total Vacancies", value: item.vacancies },
+                    { label: "Required Qualifications", value: item.qualifications },
+                ];
+            } else if (type === 'admit') {
+                detailMap = [
+                    { label: "Exam Post Name", value: item.post },
+                    { label: "Exam Date", value: item.examDate },
+                    { label: "Notification Date", value: item.date },
+                    { label: "Admit Card Status", value: `<span class="font-bold text-rose-600">${item.status}</span>` },
+                ];
+            } else if (type === 'results') {
+                 detailMap = [
+                    { label: "Exam Post Name", value: item.post },
+                    { label: "Announcement Date", value: item.date },
+                    { label: "Result Status", value: `<span class="font-bold text-emerald-600">${item.status}</span>` },
+                    { label: "Further Steps", value: "Document verification dates to be announced separately." },
+                ];
+            }
+            
+            const rowsHtml = detailMap.map(d => `
+                <tr>
+                    <th class="w-1/2 md:w-1/3">${d.label}</th>
+                    <td class="w-1/2 md:w-2/3">${d.value}</td>
+                </tr>
+            `).join('');
+
+            return `
+                <h3 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">Application & Examination Details</h3>
+                <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-inner">
+                    <table class="detail-table min-w-full divide-y divide-gray-200">
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        /** Generates the Tabular content for static (Agency/PYQs/Syllabus) items. */
+        function generateStaticTabularContent(item, type) {
+            let descriptionTitle = '';
+            let rowsHtml = '';
+            
+            if (type === 'agency-wise') {
+                descriptionTitle = "Agency Overview";
+                rowsHtml = item.details.map(d => `
+                    <tr>
+                        <th class="w-1/3">${d.label}</th>
+                        <td class="w-2/3">${d.value}</td>
+                    </tr>
+                `).join('');
+            } else if (type === 'pyqs') {
+                 descriptionTitle = "PYQs Content Analysis";
+                 rowsHtml = item.details.map(d => `
+                    <tr>
+                        <th class="w-1/3">${d.label}</th>
+                        <td class="w-2/3">${d.value}</td>
+                    </tr>
+                `).join('');
+            } else if (type === 'syllabus') {
+                 descriptionTitle = "Syllabus Breakdown";
+                 rowsHtml = item.details.map(d => `
+                    <tr>
+                        <th class="w-1/4">${d.label}</th>
+                        <td class="w-3/4">${d.value}</td>
+                    </tr>
+                `).join('');
+            }
+
+            return `
+                <h3 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">${descriptionTitle}</h3>
+                <p class="text-base text-gray-600 mb-6">${item.description}</p>
+                <div class="overflow-x-auto rounded-lg border border-gray-200 shadow-inner">
+                    <table class="detail-table min-w-full divide-y divide-gray-200">
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                </div>
+                ${item.contact ? `<p class="mt-6 text-sm text-gray-500 font-medium">${item.contact}</p>` : ''}
+            `;
+        }
+        
+        /** Generates the action buttons for the bottom of the page. */
+        function generateActionButtons(item, type, isStatic) {
+            const btnClass = "w-full sm:w-auto flex-1 inline-flex items-center justify-center rounded-lg shadow-md px-6 py-3 text-base font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2";
+            
+            if (!isStatic) {
+                if (type === 'jobs' || type === 'entrance' || type === 'upcoming') {
+                    return `
+                        <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3">
+                            <button onclick="handleActionClick('${item.title}', 'View Official Notification')"
+                                class="${btnClass} bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500">
+                                View Full Notification (PDF)
+                            </button>
+                            ${(type === 'jobs' || type === 'entrance') ? `
+                                <button onclick="handleActionClick('${item.title}', 'Apply Online')"
+                                    class="${btnClass} bg-teal-600 text-white hover:bg-teal-700 focus:ring-teal-500">
+                                    Proceed to Apply Online
+                                </button>
+                            ` : `<p class="text-center text-sm text-amber-600 font-semibold py-2 sm:w-1/2">Application link not yet active. Check back on the start date.</p>`}
+                        </div>
+                    `;
+                } else if (type === 'admit') {
+                    return `
+                        <button onclick="handleActionClick('${item.title}', 'Download Admit Card')"
+                            class="${btnClass} bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500 w-full">
+                            Download Admit Card Now
+                        </button>
+                    `;
+                } else if (type === 'results') {
+                    return `
+                        <button onclick="handleActionClick('${item.title}', 'View Result')"
+                            class="${btnClass} bg-green-600 text-white hover:bg-green-700 focus:ring-green-500 w-full">
+                            View Result & Scorecard
+                        </button>
+                    `;
+                }
+            } else {
+                // Static content action button
+                let btnText, btnColor, action;
+                if (type === 'agency-wise') {
+                    btnText = `Visit ${item.tag} Official Website`;
+                    btnColor = 'bg-orange-600 hover:bg-orange-700 focus:ring-orange-500';
+                    action = `Visit Official Website for ${item.tag}`;
+                } else if (type === 'pyqs') {
+                    btnText = `Download All ${item.tag} PYQs`;
+                    btnColor = 'bg-teal-600 hover:bg-teal-700 focus:ring-teal-500';
+                    action = `Download Complete PYQs PDF for ${item.title}`;
+                } else if (type === 'syllabus') {
+                    btnText = `Download Official ${item.tag} Syllabus`;
+                    btnColor = 'bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500';
+                    action = `Download Official Syllabus PDF for ${item.title}`;
+                }
+                
+                return `
+                    <button onclick="handleActionClick('${item.title}', '${action}')"
+                        class="${btnClass} ${btnColor} text-white w-full">
+                        ${btnText}
+                    </button>
+                `;
+            }
+            return '';
+        }
+
+        // --- View Rendering (Updated to call new navigation function) ---
+
+        /**
+         * Generates the HTML card for a single item (updated to call navigateToDetails).
+         */
+        function createItemCard(item, type) {
+            let statusColor = item.status.includes('Last Date') || item.status.includes('Download Now') || item.status.includes('APPLY NOW') ? 'bg-rose-100 text-rose-800' : 
+                              item.status.includes('Soon') || item.status.includes('Expected') || item.status.includes('TBA') ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'; 
+            
+            // Item identifier is the numeric ID for dynamic items
+            const itemIdentifier = item.id; 
+
+            let actionButtonText = type === 'admit' ? 'Download Card' : 
+                                   type === 'results' ? 'View Result' : 
+                                   'View Details';
+
+            return `
+                <div class="item-card block w-full text-left p-5 bg-white transition duration-300 rounded-xl shadow-lg hover:shadow-2xl hover:scale-[1.01] border-t-4 border-teal-300" 
+                   data-search="${item.title.toLowerCase()} ${item.post.toLowerCase()} ${item.tag.toLowerCase()} ${type}"
+                   data-tag="${item.tag.toLowerCase()}">
+                    
+                    <div class="flex items-start justify-between mb-3">
+                        <img src="${item.logoUrl}" alt="${item.tag} Logo" 
+                             onerror="this.onerror=null;this.src='${item.fallbackUrl}'"
+                             class="w-10 h-10 rounded-full object-cover shadow-md flex-shrink-0 mr-3">
+                        
+                        <div class="flex-grow min-w-0">
+                            <h3 class="text-base sm:text-lg font-bold text-gray-900 leading-snug hover:text-teal-700 transition truncate">${item.title}</h3>
+                            <p class="text-teal-600 font-semibold text-xs sm:text-sm mt-0.5 truncate">${item.post}</p>
+                        </div>
+
+                        <span class="text-xs font-semibold ${statusColor} px-2 py-1 rounded-full whitespace-nowrap ml-2 shadow-sm flex-shrink-0">${item.status}</span>
+                    </div>
+                    
+                    <div class="pt-3 border-t border-gray-100 flex justify-between items-center text-xs text-gray-500">
+                        <span class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            ${item.date}
+                        </span>
+                        <span class="text-xs font-medium bg-gray-200 text-gray-700 px-3 py-1 rounded-full">${item.tag}</span>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <button onclick="navigateToDetails(${itemIdentifier}, '${type}')" 
+                            class="w-full py-2 bg-teal-500 text-white font-semibold rounded-lg shadow-md hover:bg-teal-600 transition duration-150 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 flex items-center justify-center text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4-4m0 0l-4-4m-4 4l-4 4m0 0l-4 4m4 4l4 4m0 0l4-4" />
+                            </svg>
+                            ${actionButtonText}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /** UPDATED: Removes the old tab logic and applies classes to the new buttons in the header. */
+        function changeTab(tabId) {
+            currentTab = tabId;
+            currentFilterTag = 'all'; 
+
+            const tabs = ['jobs', 'upcoming', 'entrance', 'admit', 'results', 'pyqs', 'syllabus', 'agency-wise']; 
+            tabs.forEach(tab => {
+                const button = document.getElementById(`tab-${tab}`);
+                if (button) {
+                    if (tab === tabId) {
+                        button.classList.remove('text-gray-700', 'hover:bg-gray-100');
+                        button.classList.add('bg-teal-600', 'text-white', 'hover:bg-teal-700', 'font-bold', 'active');
+                    } else {
+                        button.classList.remove('bg-teal-600', 'text-white', 'hover:bg-teal-700', 'font-bold', 'active');
+                        button.classList.add('text-gray-700', 'hover:bg-gray-100');
+                    }
+                }
+            });
+
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => {
+                if (panel.id === `${tabId}-panel`) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+
+            renderFilters(); 
+            
+            const searchInput = document.getElementById('searchInput');
+            if (['jobs', 'upcoming', 'entrance', 'admit', 'results'].includes(tabId)) {
+                renderList(currentTab); 
+                searchInput.disabled = false;
+                searchInput.placeholder = "Search by name, post, or agency...";
+                filterItems();
+            } else {
+                searchInput.value = '';
+                searchInput.disabled = true;
+                searchInput.placeholder = "Search disabled on this page.";
+            }
+            
+            // Ensure main view is visible when changing tabs
+            document.getElementById('details-view').classList.add('hidden');
+            document.getElementById('main-app-view').classList.remove('hidden');
+        }
+
+        // --- All other supporting functions remain unchanged ---
+        
+        function renderList(type) {
+            const listContainer = document.getElementById(`${type}-list`);
+            if (['jobs', 'upcoming', 'entrance', 'admit', 'results'].includes(type)) {
+                const data = PROCESSED_DATA[type];
+                if (!listContainer || !data) return;
+
+                const htmlContent = data.map(item => createItemCard(item, type)).join('');
+                listContainer.innerHTML = htmlContent;
+            }
+        }
+
+        function renderFilters() {
+            const filterSection = document.getElementById('filter-section');
+            const dataDrivenTabs = ['jobs', 'upcoming', 'entrance', 'admit', 'results'];
+
+            if (!dataDrivenTabs.includes(currentTab)) {
+                filterSection.classList.add('hidden');
+                return;
+            }
+            
+            filterSection.classList.remove('hidden');
+
+            const filterContainer = document.getElementById('categoryFilterContainer');
+            const data = PROCESSED_DATA[currentTab];
+            
+            const tags = new Set(data.map(item => item.tag));
+            
+            let html = `<button onclick="setFilterTag('all')" 
+                             class="category-filter-btn px-4 py-2 text-xs font-medium rounded-full transition duration-150 shadow-md ${currentFilterTag === 'all' ? 'bg-teal-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}" 
+                             data-filter="all">All Agencies</button>`;
+
+            tags.forEach(tag => {
+                const tagLower = tag.toLowerCase();
+                html += `<button onclick="setFilterTag('${tagLower}')" 
+                                 class="category-filter-btn px-4 py-2 text-xs font-medium rounded-full transition duration-150 shadow-md ${currentFilterTag === tagLower ? 'bg-teal-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}" 
+                                 data-filter="${tagLower}">${tag}</button>`;
+            });
+
+            filterContainer.innerHTML = html;
+        }
+        
+        function setFilterTag(tag) {
+            currentFilterTag = tag;
+            renderFilters(); 
+            filterItems();
+        }
+
+        function filterItems() {
+            const dataDrivenTabs = ['jobs', 'upcoming', 'entrance', 'admit', 'results'];
+            if (!dataDrivenTabs.includes(currentTab)) {
+                return;
+            }
+
+            const searchInput = document.getElementById('searchInput');
+            const searchText = searchInput.value.toLowerCase();
+            const currentPanelId = `${currentTab}-panel`;
+            const cards = document.querySelectorAll(`#${currentPanelId} .item-card`);
+            
+            let found = false;
+            let noResults = document.getElementById('no-results-message');
+            const currentListContainer = document.getElementById(`${currentTab}-list`);
+
+            if (!noResults) {
+                noResults = document.createElement('p');
+                noResults.id = 'no-results-message';
+                noResults.className = 'text-center text-xl text-gray-500 col-span-full py-8';
+                noResults.textContent = 'No matching items found with the current filters.';
+                currentListContainer.appendChild(noResults);
+            }
+            
+            cards.forEach(card => {
+                const searchData = card.getAttribute('data-search');
+                const cardTag = card.getAttribute('data-tag');
+                
+                const matchesSearch = searchData.includes(searchText);
+                const matchesTag = currentFilterTag === 'all' || cardTag === currentFilterTag;
+
+                if (matchesSearch && matchesTag) {
+                    card.style.display = 'block';
+                    found = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (found) {
+                noResults.style.display = 'none';
+            } else {
+                noResults.style.display = 'block';
+            }
+        }
+
+        // --- Initialization ---
+        window.onload = function() {
+            processData(); 
+            renderList('jobs');
+            renderList('upcoming'); 
+            renderList('entrance'); 
+            renderList('admit');
+            renderList('results');
+            changeTab('jobs');
+        };
+    </script>
+</body>
+</html>
