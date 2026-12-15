@@ -29,7 +29,7 @@
   <section class="hero wrap">
     <p class="eyebrow reveal">India's govt-job tracker · auto-updated</p>
     <h1 class="reveal">Every <span class="grad">sarkari update</span>,<br>the moment it drops.</h1>
-    <p class="sub reveal">Jobs, results, admit cards, answer keys and more — mirrored live from Rojgar Result and refreshed every few minutes.</p>
+    <p class="sub reveal">Jobs, results, admit cards, answer keys and more — refreshed automatically every few minutes.</p>
     <form class="hero-search reveal" id="heroForm" autocomplete="off">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="heroInput" placeholder="Try “SSC”, “UP Police”, “Railway”, “IBPS”…" aria-label="Search">
@@ -49,6 +49,7 @@
         <select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="mod">Recently updated</option><option value="vac">Most vacancies</option><option value="last">Last date</option></select>
         <div class="view"><button data-view="grid" class="on" aria-label="Grid"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button><button data-view="list" aria-label="List"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
       </div>
+      <div class="ag-row" id="agChips"></div>
     </div>
     <div class="meta" id="meta"></div>
     <div class="grid" id="grid"></div>
@@ -59,7 +60,7 @@
 <footer>
   <div class="wrap foot">
     <div><a class="brand" href="#"><span class="logo">S</span><b>Sarkari<em>Success</em></b></a>
-    <p>Content is aggregated from <a href="https://rojgarresult.com" target="_blank" rel="noopener">rojgarresult.com</a>. Always verify details on the official notification before applying.</p></div>
+    <p>Updates are aggregated from public recruitment notices. Always verify details on the official notification before applying.</p></div>
     <p class="small">Last synced: <b id="synced">—</b></p>
   </div>
 </footer>

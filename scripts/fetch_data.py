@@ -3,7 +3,7 @@
 
 Output:
   data/index.json         -> sections + lightweight post summaries (used by the home page)
-  data/posts/<id>.json    -> sanitised article body for each post (used by the detail drawer)
+  Only headlines, links and a few key facts are stored; full articles stay on the source site.
 """
 import warnings, json, re, sys, time, html, pathlib, datetime as dt
 import requests
@@ -14,7 +14,7 @@ API = BASE + "/wp-json/wp/v2"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PER_SECTION = 40       # summaries per section
-DETAIL_LIMIT = 30      # full bodies kept per section
+JOBS_LIMIT = 100       # jobs get a deeper window so the Archive has history
 
 # Same sections, same order, same category slugs the original homepage uses.
 SECTIONS = [
@@ -62,6 +62,10 @@ def clean_html(raw):
     return re.sub(r"\n\s*\n+", "\n", out).strip()
 
 
+def strip_brand(t):
+    return re.sub(r"\s{2,}", " ", re.sub(r"rojgar\s*result(\.com)?\s*®?", "", t, flags=re.I)).strip()
+
+
 def text(s):
     return re.sub(r"\s+", " ", BeautifulSoup(html.unescape(s or ""), "lxml").get_text(" ")).strip()
 
@@ -89,39 +93,35 @@ def facts(body_html):
 
 def main():
     cats = {c["slug"]: c for c in get(f"{API}/categories", per_page=100, _fields="id,name,slug,count").json()}
-    sections, posts, details = [], {}, {}
+    sections, posts = [], {}
     for key, label, slug, icon in SECTIONS:
         c = cats.get(slug)
         if not c:
             print("missing category", slug, file=sys.stderr)
             continue
-        r = get(f"{API}/posts", categories=c["id"], per_page=PER_SECTION, orderby="date", order="desc",
-                _fields="id,date,modified,link,title,excerpt,content")
+        r = get(f"{API}/posts", categories=c["id"], per_page=(JOBS_LIMIT if key == "jobs" else PER_SECTION), orderby="date", order="desc",
+                _fields="id,date,modified,link,title,content")
         ids = []
         for n, p in enumerate(r.json()):
             pid = p["id"]
             body = clean_html(p["content"]["rendered"])
             item = posts.get(pid) or {
                 "id": pid,
-                "title": text(p["title"]["rendered"]),
+                "title": strip_brand(text(p["title"]["rendered"])),
                 "link": p["link"],
                 "date": p["date"],
                 "modified": p["modified"],
-                "excerpt": text(p["excerpt"]["rendered"])[:220],
                 "sections": [],
             }
             item["sections"].append(key)
             item.update(facts(body))
             posts[pid] = item
             ids.append(pid)
-            if n < DETAIL_LIMIT and pid not in details:
-                details[pid] = {"id": pid, "title": item["title"], "link": item["link"], "html": body}
         sections.append({"key": key, "label": label, "slug": slug, "icon": icon,
                          "cat": c["id"], "total": c["count"], "ids": ids})
         print(f"{label}: {len(ids)} posts (site total {c['count']})")
 
     DATA.mkdir(exist_ok=True)
-    (DATA / "posts").mkdir(exist_ok=True)
     index = {
         "source": BASE,
         "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -138,17 +138,6 @@ def main():
     if new != old:
         old_f.write_text(json.dumps(index, ensure_ascii=False, indent=1), "utf-8")
         print("index.json updated")
-    keep = set()
-    for pid, d in details.items():
-        f = DATA / "posts" / f"{pid}.json"
-        keep.add(f.name)
-        s = json.dumps(d, ensure_ascii=False)
-        if not f.exists() or f.read_text("utf-8") != s:
-            f.write_text(s, "utf-8")
-    for f in (DATA / "posts").glob("*.json"):
-        if f.name not in keep:
-            f.unlink()
-
 
 if __name__ == "__main__":
     main()

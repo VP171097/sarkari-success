@@ -4,13 +4,40 @@ const $ = s => document.querySelector(s);
 const COLORS = {jobs:'#6d5efc',results:'#12b886',admit:'#f59f00',answer:'#e64980',admission:'#339af0',syllabus:'#9775fa',yojna:'#20c997',upcoming:'#ff7a59'};
 const ICONS = {jobs:'M3 8h18v12H3zM8 8V5h8v3',results:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3',admit:'M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z',answer:'M15 7a4 4 0 1 1-3 6.5L4 21v-3l2-1v-2l2-1 3.5-3.5A4 4 0 0 1 15 7z',admission:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',syllabus:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',yojna:'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',upcoming:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'};
 const ic = k => `<svg viewBox="0 0 24 24"><path d="${ICONS[k]||''}"/></svg>`;
-const st = {data:null,sec:'all',q:'',today:false,closing:false,sort:'new',view:'grid',limit:30,saved:new Set(JSON.parse(localStorage.getItem('ss-saved')||'[]')),cur:null};
+const st = {data:null,sec:'all',q:'',today:false,closing:false,sort:'new',ag:'',view:'grid',limit:30,saved:new Set(JSON.parse(localStorage.getItem('ss-saved')||'[]')),cur:null};
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const secBy = k => st.data.sections.find(s=>s.key===k);
+
+/* ---------- recruiting agency detection ---------- */
+const AG_SRC = [['UPSC','UPSC|Union Public Service'],['SSC','SSC'],['Railway (RRB/RRC)','RRB|RRC|Railway|NTPC|RPF'],['IBPS','IBPS'],['SBI','SBI|State Bank'],['RBI','RBI|Reserve Bank'],['NABARD','NABARD'],['LIC','LIC|Life Insurance'],
+['UPSSSC','UPSSSC'],['UPPSC','UPPSC|UPPCS'],['UPESSC','UPESSC|UPSESSB'],['UP Police','UP Police|UPPRPB'],['BPSC','BPSC'],['BSSC','BSSC'],['Bihar Police','Bihar Police|CSBC|BPSSC'],['RPSC','RPSC'],['RSSB','RSSB|RSMSSB|Rajasthan'],['MPPSC','MPPSC'],['MPESB','MPESB|MP ESB|MPPEB'],['HSSC','HSSC|HTET'],['HPSC','HPSC'],
+['DSSSB','DSSSB'],['UKSSSC','UKSSSC'],['UKPSC','UKPSC'],['JSSC','JSSC'],['JPSC','JPSC'],['OSSC','OSSC|OSSSC'],['OPSC','OPSC'],['TNPSC','TNPSC'],['KPSC','KPSC'],['APPSC','APPSC'],['TSPSC','TSPSC|TGPSC'],['GPSC','GPSC'],['GSSSB','GSSSB'],['WBPSC','WBPSC'],['PSSSB','PSSSB|PPSC|Punjab'],
+['NTA','NTA|CUET|UGC NET|JEE|NEET'],['CBSE','CBSE'],['KVS/NVS','KVS|NVS'],['DRDO','DRDO'],['ISRO','ISRO'],['Indian Army','Army|Agniveer'],['Indian Navy','Navy'],['Air Force','Air Force|IAF|AFCAT'],['BSF','BSF'],['CRPF','CRPF'],['CISF','CISF'],['ITBP','ITBP'],['SSB','SSB'],['AIIMS','AIIMS'],['NHM','NHM|NRHM'],['High Court','High Court'],['India Post','India Post|Postal|GDS'],['IIT/NIT','IIT|NIT|IIIT'],['Universities','University|Vishwavidyalaya'],['Banks & Insurance','Bank|Insurance|NICL|UIIC|NIACL'],['UP Govt','UP|Uttar Pradesh|JEECUP']];
+const AG = AG_SRC.map(([l,r])=>[l,new RegExp('\\b(?:'+r+')\\b','i')]);
+const STOP=new Set(['UP','MP','HP','UK','CM','JOIN','NEW','LATEST','THE','ONLINE','BIHAR','DELHI','INDIAN']);
+function agencyOf(p){
+  if(p._ag) return p._ag;
+  for(const h of [p.title,p.org||'']) for(const [l,rx] of AG) if(rx.test(h)) return p._ag=l;
+  const w=(p.title.split(/[\s|\/-]+/)[0]||'').replace(/[^A-Za-z]/g,'');
+  return p._ag = (w.length>=3&&w===w.toUpperCase()&&!STOP.has(w)) ? w : 'Others';
+}
 
 /* ---------- helpers ---------- */
 const parseDMY = s => { const m=/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/.exec(s||''); return m?new Date(+m[3],+m[2]-1,+m[1]):null };
 const daysLeft = p => { const d=parseDMY(p.last_date); if(!d) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/864e5) };
+const ageDays = iso => (Date.now()-new Date(iso))/864e5;
+const MAX_AGE = {jobs:60,admission:60,yojna:90,upcoming:45,results:60,admit:30,answer:30,syllabus:180};
+const DATED = ['jobs','admission','yojna','upcoming'];
+/* A post is stale once its deadline has passed, or it is older than its section's useful life. */
+const isStale = p => {
+  if(p._st!==undefined) return p._st;
+  const d=daysLeft(p);
+  return p._st = p.sections.some(k=>{
+    if(DATED.includes(k) && d!==null) return d<0;           // has a real deadline: expired?
+    return ageDays(p.modified||p.date) > (MAX_AGE[k]||90);  // otherwise: too old to matter
+  });
+};
+const isExpired = isStale;
 const vacNum = p => { const m=/[\d,]+/.exec(p.vacancy||''); return m?+m[0].replace(/,/g,''):0 };
 const ago = iso => { const s=(Date.now()-new Date(iso))/1e3; if(s<60)return'just now'; if(s<3600)return Math.floor(s/60)+'m ago'; if(s<86400)return Math.floor(s/3600)+'h ago'; if(s<2592e3)return Math.floor(s/86400)+'d ago'; return new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) };
 const isToday = iso => new Date(iso).toDateString()===new Date().toDateString();
@@ -34,16 +61,17 @@ function setLive(c,t){ $('#live').className='live '+c; $('#liveText').textConten
 /* Pull newest posts straight from the source API and merge anything we don't have yet. */
 async function liveRefresh() {
   try {
-    const r = await fetch(`${API}/posts?per_page=40&_fields=id,date,modified,link,title,excerpt,categories`);
+    const r = await fetch(`${API}/posts?per_page=40&_fields=id,date,modified,link,title,content,categories`);
     if(!r.ok) throw 0;
     const arr = await r.json(); let added=0;
     for (const p of arr) {
       const keys = st.data.sections.filter(s=>p.categories.includes(s.cat)).map(s=>s.key);
       if(!keys.length) continue;
-      const txt = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent.replace(/\s+/g,' ').trim() };
+      const brand = t => t.replace(/rojgar\s*result(\.com)?\s*®?/ig,'').replace(/\s{2,}/g,' ').trim();
+      const txt = h => { const d=document.createElement('div'); d.innerHTML=h; return brand(d.textContent.replace(/\s+/g,' ').trim()) };
       const ex = st.data.posts[p.id];
       if (ex) { if (p.modified>ex.modified){ ex.modified=p.modified; ex.title=txt(p.title.rendered); } continue; }
-      st.data.posts[p.id] = {id:p.id,title:txt(p.title.rendered),link:p.link,date:p.date,modified:p.modified,excerpt:txt(p.excerpt.rendered).slice(0,220),sections:keys};
+      st.data.posts[p.id] = {id:p.id,title:txt(p.title.rendered),link:p.link,date:p.date,modified:p.modified,sections:keys};
       keys.forEach(k=>secBy(k).ids.unshift(p.id)); added++;
     }
     setLive('ok','Live · '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}));
@@ -60,14 +88,22 @@ function init(){
   renderAll(); persist();
 }
 const all = () => Object.values(st.data.posts);
-function renderAll(){ renderChips(); renderTicker(); renderGrid(); }
+function renderAll(){ renderChips(); renderAgencies(); renderTicker(); renderGrid(); }
 function renderChips(){
   const c = $('#chips');
-  c.innerHTML = [['all','All',all().length],...st.data.sections.map(s=>[s.key,s.label,s.ids.length])]
+  c.innerHTML = [['all','All',all().length-all().filter(isExpired).length],...st.data.sections.map(s=>[s.key,s.label,secPosts(s.key).length])]
     .map(([k,l,n])=>`<button class="chip ${st.sec===k?'on':''}" data-k="${k}">${k!=='all'?ic(k):''}${esc(l)}<small>${n}</small></button>`).join('')
+    + `<button class="chip ${st.sec==='archive'?'on':''}" data-k="archive"><svg viewBox="0 0 24 24"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/></svg>Archive<small>${all().filter(isExpired).length}</small></button>`
     + `<button class="chip ${st.sec==='saved'?'on':''}" data-k="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved<small>${st.saved.size}</small></button>`;
   c.onclick = e => { const b=e.target.closest('.chip'); if(b) setSec(b.dataset.k) };
 }
+function renderAgencies(){
+  const cnt={}; all().forEach(p=>{const a=agencyOf(p); if(a!=='Others')cnt[a]=(cnt[a]||0)+1});
+  let top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,18);
+  if(st.ag&&!top.some(t=>t[0]===st.ag)) top.push([st.ag,cnt[st.ag]||0]);
+  $('#agChips').innerHTML=`<span class="ag-l">Agency</span><button class="ag ${st.ag?'':'on'}" data-ag="">All</button>`+top.map(([a,n])=>`<button class="ag ${st.ag===a?'on':''}" data-ag="${esc(a)}">${esc(a)}<small>${n}</small></button>`).join('');
+}
+$('#agChips').onclick=e=>{const b=e.target.closest('.ag');if(!b)return;st.ag=b.dataset.ag;st.limit=30;renderAgencies();renderGrid()};
 function setSec(k){ st.sec=k; st.limit=30; renderChips(); renderGrid(); }
 function renderTicker(){
   const items = [...all()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14);
@@ -75,32 +111,60 @@ function renderTicker(){
   $('#ticker').innerHTML = h+h;
   $('#ticker').onclick = e => { const a=e.target.closest('a'); if(a) openPost(+a.dataset.id) };
 }
-function visible(){
-  let list = st.sec==='all' ? all() : st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : secBy(st.sec).ids.map(i=>st.data.posts[i]);
+function filt(list){
   const q = st.q.trim().toLowerCase();
-  if(q) list = list.filter(p=>q.split(/\s+/).every(w=>(p.title+' '+(p.org||'')).toLowerCase().includes(w)));
+  if(st.ag) list = list.filter(p=>agencyOf(p)===st.ag);
+  if(q) list = list.filter(p=>q.split(/\s+/).every(w=>(p.title+' '+(p.org||'')+' '+agencyOf(p)).toLowerCase().includes(w)));
   if(st.today) list = list.filter(p=>isToday(p.date));
   if(st.closing) list = list.filter(p=>{const d=daysLeft(p);return d!==null&&d>=0&&d<=7});
+  const live=x=>x&&x>=Date.now()-864e5?x:9e15;
   const s = {new:(a,b)=>b.date.localeCompare(a.date),mod:(a,b)=>b.modified.localeCompare(a.modified),vac:(a,b)=>vacNum(b)-vacNum(a),
-    last:(a,b)=>{const x=parseDMY(a.last_date),y=parseDMY(b.last_date);return (x&&x>=Date.now()-864e5?x:9e15)-(y&&y>=Date.now()-864e5?y:9e15)}}[st.sort];
-  return list.sort(s);
+    last:(a,b)=>live(parseDMY(a.last_date))-live(parseDMY(b.last_date))}[st.sort];
+  return [...list].sort(s);
+}
+const secPosts = k => secBy(k).ids.map(i=>st.data.posts[i]).filter(p=>!isStale(p));
+function visible(){
+  const list = st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : st.sec==='archive' ? all().filter(isExpired) : secPosts(st.sec);
+  return filt(list);
 }
 function card(p,i){
-  const k=p.sections[0], d=['jobs','admission','yojna','upcoming'].includes(k)?daysLeft(p):null;
-  const dl = d===null?'':d<0?`<span class="pill dead">Closed</span>`:d<=7?`<span class="pill hot">⏳ ${d===0?'Last day':d+'d left'}</span>`:`<span class="pill ok">📅 ${esc(p.last_date.split(' ')[0])}</span>`;
+  const k=p.sections[0], d=daysLeft(p);
+  const showLD=DATED.includes(k)&&p.last_date;
+  const ld=esc(String(p.last_date||'').slice(0,26));
+  const dl = !showLD?'':d===null?`<span class="pill">📅 Last date: ${ld}</span>`:d<0?`<span class="pill dead">Closed · ${ld}</span>`:d<=7?`<span class="pill hot">⏳ Last date: ${ld} · ${d===0?'today':d+'d left'}</span>`:`<span class="pill ok">📅 Last date: ${ld}</span>`;
   return `<article class="card" data-id="${p.id}" style="--tc:${COLORS[k]};animation-delay:${Math.min(i,12)*30}ms">
-    <div class="c-top"><span class="tag">${esc(secBy(k).label)}</span>${isNew(p.date)?'<span class="new">NEW</span>':''}<span>${ago(p.date)}</span>
+    <div class="c-top"><span class="tag">${esc(secBy(k).label)}</span>${agencyOf(p)!=='Others'?`<span class="agtag" data-ag="${esc(agencyOf(p))}">${esc(agencyOf(p))}</span>`:''}${isNew(p.date)?'<span class="new">NEW</span>':''}<span>${ago(p.date)}</span>
       <button class="save ${st.saved.has(p.id)?'on':''}" data-save="${p.id}" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     <h3>${esc(p.title)}</h3>${p.org?`<div class="org">${esc(p.org)}</div>`:''}
     <div class="pills">${/\d/.test(p.vacancy||'')?`<span class="pill">👥 ${esc(p.vacancy)}</span>`:''}${dl}</div></article>`;
 }
+const PREVIEW = 6;
 function renderGrid(){
-  const list = visible(), g=$('#grid');
+  const g=$('#grid');
+  if(st.sec==='all'){
+    g.className='stack'+($('.view .on')?.dataset.view==='list'?' list':'');
+    let total=0;
+    const html = st.data.sections.map(sec=>{
+      const list = filt(secPosts(sec.key));
+      if(!list.length) return ''; total+=list.length;
+      return `<section class="sec" style="--tc:${COLORS[sec.key]}" id="sec-${sec.key}">
+        <div class="sec-h"><span class="sec-ic">${ic(sec.key)}</span><h2>${esc(sec.label)}</h2><small>${list.length} update${list.length>1?'s':''}</small>
+        <button class="va" data-go="${sec.key}">View all <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="sgrid grid">${list.slice(0,PREVIEW).map(card).join('')}</div></section>`;
+    }).join('');
+    $('#meta').textContent = `${total} update${total===1?'':'s'} across ${st.data.sections.length} sections${st.q?` for “${st.q}”`:''}`;
+    g.innerHTML = html || `<div class="empty"><h3>Nothing here yet</h3><p>Try another search or clear the filters.</p></div>`;
+    $('#more').hidden=true; return;
+  }
+  const list = visible();
+  g.className='grid'+($('.view .on')?.dataset.view==='list'?' list':'');
   $('#meta').textContent = `${list.length} update${list.length===1?'':'s'}${st.q?` for “${st.q}”`:''}`;
   g.innerHTML = list.length ? list.slice(0,st.limit).map(card).join('') : `<div class="empty"><h3>Nothing here yet</h3><p>Try another category or clear the filters.</p></div>`;
   $('#more').hidden = list.length<=st.limit;
 }
 $('#grid').addEventListener('click',e=>{
+  const at=e.target.closest('.agtag'); if(at){e.stopPropagation();st.ag=at.dataset.ag;st.limit=30;renderAgencies();renderGrid();return}
+  const va=e.target.closest('[data-go]'); if(va){setSec(va.dataset.go);$('#toolbar').scrollIntoView({behavior:'smooth'});return}
   const s=e.target.closest('[data-save]'); if(s){e.stopPropagation();toggleSave(+s.dataset.save);return}
   const c=e.target.closest('.card'); if(c) openPost(+c.dataset.id);
 });
@@ -142,24 +206,14 @@ document.addEventListener('keydown',e=>{
 async function openPost(id){
   const p=st.data.posts[id]; if(!p) return; st.cur=id;
   $('#dOrig').href=p.link; $('#dSave').style.color=st.saved.has(id)?'var(--c)':'';
-  const facts=[['Organisation',p.org],['Vacancy',p.vacancy],['Last date',p.last_date],['Posted',new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})]].filter(f=>f[1]);
+  const facts=[['Agency',agencyOf(p)!=='Others'?agencyOf(p):''],['Organisation',p.org],['Vacancy',p.vacancy],['Last date',p.last_date],['Posted',new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})]].filter(f=>f[1]);
   $('#dBody').innerHTML=`<span class="tag" style="--tc:${COLORS[p.sections[0]]}">${esc(secBy(p.sections[0]).label)}</span><h2 class="t">${esc(p.title)}</h2>
     <div class="facts">${facts.map(f=>`<div class="fact"><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
-    <div class="art" id="art"><p style="color:var(--mut)">Loading details…</p></div>`;
+    <div class="art" id="art"></div>`;
   $('#drawer').classList.add('open'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   history.replaceState(null,'','#post-'+id);
-  let html=null;
-  try{ const r=await fetch(`data/posts/${id}.json`); if(r.ok) html=(await r.json()).html }catch{}
-  if(!html) try{ const r=await fetch(`${API}/posts/${id}?_fields=content`); html=(await r.json()).content.rendered }catch{}
-  if(st.cur!==id) return;
-  const el=$('#art');
-  el.innerHTML = html ? sanitize(html) : `<p>Couldn't load the full article. <a href="${esc(p.link)}" target="_blank" rel="noopener">Open on Rojgar Result ↗</a></p>`;
-}
-function sanitize(h){ // live-API fallback content is untrusted: strip scripts/handlers/styles
-  const t=document.createElement('template'); t.innerHTML=h;
-  t.content.querySelectorAll('script,style,iframe,ins,img,form,object,embed,link,svg').forEach(n=>n.remove());
-  t.content.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{ if(/^on/i.test(a.name)||a.name==='style'||(a.name==='href'&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name)}); if(n.tagName==='A'){n.target='_blank';n.rel='noopener nofollow'}});
-  return t.innerHTML;
+  const f2=[['Qualification',p.qualification]].filter(f=>f[1]);
+  $('#art').innerHTML=`${f2.map(f=>`<p><b>${f[0]}:</b> ${esc(f[1])}</p>`).join('')}<p>Dates, fees, eligibility, links and the full notification are on the official post.</p><p><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">View full notification ↗</a></p>`;
 }
 function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(location.hash)history.replaceState(null,'',location.pathname+location.search) }
 $('#dClose').onclick=closeDrawer; $('#scrim').onclick=closeDrawer;
