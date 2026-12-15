@@ -75,15 +75,19 @@ function renderTicker(){
   $('#ticker').innerHTML = h+h;
   $('#ticker').onclick = e => { const a=e.target.closest('a'); if(a) openPost(+a.dataset.id) };
 }
-function visible(){
-  let list = st.sec==='all' ? all() : st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : secBy(st.sec).ids.map(i=>st.data.posts[i]);
+function filt(list){
   const q = st.q.trim().toLowerCase();
   if(q) list = list.filter(p=>q.split(/\s+/).every(w=>(p.title+' '+(p.org||'')).toLowerCase().includes(w)));
   if(st.today) list = list.filter(p=>isToday(p.date));
   if(st.closing) list = list.filter(p=>{const d=daysLeft(p);return d!==null&&d>=0&&d<=7});
+  const live=x=>x&&x>=Date.now()-864e5?x:9e15;
   const s = {new:(a,b)=>b.date.localeCompare(a.date),mod:(a,b)=>b.modified.localeCompare(a.modified),vac:(a,b)=>vacNum(b)-vacNum(a),
-    last:(a,b)=>{const x=parseDMY(a.last_date),y=parseDMY(b.last_date);return (x&&x>=Date.now()-864e5?x:9e15)-(y&&y>=Date.now()-864e5?y:9e15)}}[st.sort];
-  return list.sort(s);
+    last:(a,b)=>live(parseDMY(a.last_date))-live(parseDMY(b.last_date))}[st.sort];
+  return [...list].sort(s);
+}
+function visible(){
+  const list = st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : secBy(st.sec).ids.map(i=>st.data.posts[i]);
+  return filt(list);
 }
 function card(p,i){
   const k=p.sections[0], d=['jobs','admission','yojna','upcoming'].includes(k)?daysLeft(p):null;
@@ -94,13 +98,32 @@ function card(p,i){
     <h3>${esc(p.title)}</h3>${p.org?`<div class="org">${esc(p.org)}</div>`:''}
     <div class="pills">${/\d/.test(p.vacancy||'')?`<span class="pill">👥 ${esc(p.vacancy)}</span>`:''}${dl}</div></article>`;
 }
+const PREVIEW = 6;
 function renderGrid(){
-  const list = visible(), g=$('#grid');
+  const g=$('#grid');
+  if(st.sec==='all'){
+    g.className='stack'+($('.view .on')?.dataset.view==='list'?' list':'');
+    let total=0;
+    const html = st.data.sections.map(sec=>{
+      const list = filt(sec.ids.map(i=>st.data.posts[i]));
+      if(!list.length) return ''; total+=list.length;
+      return `<section class="sec" style="--tc:${COLORS[sec.key]}" id="sec-${sec.key}">
+        <div class="sec-h"><span class="sec-ic">${ic(sec.key)}</span><h2>${esc(sec.label)}</h2><small>${list.length} update${list.length>1?'s':''}</small>
+        <button class="va" data-go="${sec.key}">View all <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="sgrid grid">${list.slice(0,PREVIEW).map(card).join('')}</div></section>`;
+    }).join('');
+    $('#meta').textContent = `${total} update${total===1?'':'s'} across ${st.data.sections.length} sections${st.q?` for “${st.q}”`:''}`;
+    g.innerHTML = html || `<div class="empty"><h3>Nothing here yet</h3><p>Try another search or clear the filters.</p></div>`;
+    $('#more').hidden=true; return;
+  }
+  const list = visible();
+  g.className='grid'+($('.view .on')?.dataset.view==='list'?' list':'');
   $('#meta').textContent = `${list.length} update${list.length===1?'':'s'}${st.q?` for “${st.q}”`:''}`;
   g.innerHTML = list.length ? list.slice(0,st.limit).map(card).join('') : `<div class="empty"><h3>Nothing here yet</h3><p>Try another category or clear the filters.</p></div>`;
   $('#more').hidden = list.length<=st.limit;
 }
 $('#grid').addEventListener('click',e=>{
+  const va=e.target.closest('[data-go]'); if(va){setSec(va.dataset.go);$('#toolbar').scrollIntoView({behavior:'smooth'});return}
   const s=e.target.closest('[data-save]'); if(s){e.stopPropagation();toggleSave(+s.dataset.save);return}
   const c=e.target.closest('.card'); if(c) openPost(+c.dataset.id);
 });
