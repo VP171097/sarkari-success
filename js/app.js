@@ -26,14 +26,17 @@ function agencyOf(p){
 const parseDMY = s => { const m=/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/.exec(s||''); return m?new Date(+m[3],+m[2]-1,+m[1]):null };
 const daysLeft = p => { const d=parseDMY(p.last_date); if(!d) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/864e5) };
 const ageDays = iso => (Date.now()-new Date(iso))/864e5;
-const MAX_AGE = {jobs:60,admission:60,yojna:90,upcoming:45,results:60,admit:30,answer:30,syllabus:180};
-const DATED = ['jobs','admission','yojna','upcoming'];
+const MAX_AGE = {jobs:60,admission:60,yojna:90,upcoming:14,results:60,admit:30,answer:30,syllabus:180};
+const DATED = ['jobs','admission','yojna'];
+/* Upcoming items are mostly result/admit-card notices: their "last date" is the old application deadline, so only form-type posts use it. */
+const formLike = p => /online form|registration|apply/i.test(p.title);
+const hasDeadline = (p,k) => DATED.includes(k) || (k==='upcoming' && formLike(p));
 /* A post is stale once its deadline has passed, or it is older than its section's useful life. */
 const isStale = p => {
   if(p._st!==undefined) return p._st;
   const d=daysLeft(p);
   return p._st = p.sections.some(k=>{
-    if(DATED.includes(k) && d!==null) return d<0;           // has a real deadline: expired?
+    if(hasDeadline(p,k) && d!==null) return d<0;           // has a real deadline: expired?
     return ageDays(p.modified||p.date) > (MAX_AGE[k]||90);  // otherwise: too old to matter
   });
 };
@@ -129,14 +132,14 @@ function visible(){
 }
 function card(p,i){
   const k=p.sections[0], d=daysLeft(p);
-  const showLD=DATED.includes(k)&&p.last_date;
+  const showLD=hasDeadline(p,k)&&p.last_date;
   const ld=esc(String(p.last_date||'').slice(0,26));
   const dl = !showLD?'':d===null?`<span class="pill">📅 Last date: ${ld}</span>`:d<0?`<span class="pill dead">Closed · ${ld}</span>`:d<=7?`<span class="pill hot">⏳ Last date: ${ld} · ${d===0?'today':d+'d left'}</span>`:`<span class="pill ok">📅 Last date: ${ld}</span>`;
   return `<article class="card" data-id="${p.id}" style="--tc:${COLORS[k]};animation-delay:${Math.min(i,12)*30}ms">
     <div class="c-top"><span class="tag">${esc(secBy(k).label)}</span>${agencyOf(p)!=='Others'?`<span class="agtag" data-ag="${esc(agencyOf(p))}">${esc(agencyOf(p))}</span>`:''}${isNew(p.date)?'<span class="new">NEW</span>':''}<span>${ago(p.date)}</span>
       <button class="save ${st.saved.has(p.id)?'on':''}" data-save="${p.id}" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     <h3>${esc(p.title)}</h3>${p.org?`<div class="org">${esc(p.org)}</div>`:''}
-    <div class="pills">${/\d/.test(p.vacancy||'')?`<span class="pill">👥 ${esc(p.vacancy)}</span>`:''}${dl}</div></article>`;
+    <div class="pills">${/^\s*[\d,]+/.test(p.vacancy||'')&&p.vacancy.length<=24?`<span class="pill">👥 ${esc(p.vacancy)}</span>`:''}${dl}</div></article>`;
 }
 const PREVIEW = 6;
 function renderGrid(){
