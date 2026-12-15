@@ -1,0 +1,4514 @@
+{
+ "source": "https://rojgarresult.com",
+ "updated": "2026-12-15T17:45:14+00:00",
+ "sections": [
+  {
+   "key": "jobs",
+   "label": "Latest Jobs",
+   "slug": "recruitments",
+   "icon": "briefcase",
+   "cat": 38,
+   "total": 1218,
+   "ids": [
+    39010,
+    37889,
+    38980,
+    38014,
+    38831,
+    37920,
+    38264,
+    37281,
+    38394,
+    37808,
+    38949,
+    38957,
+    38941,
+    38933,
+    38924,
+    35980,
+    38870,
+    38857,
+    38846,
+    37496,
+    37096,
+    37721,
+    38805,
+    38781,
+    38780,
+    38744,
+    38437,
+    38623,
+    38413,
+    38701,
+    38721,
+    37531,
+    37010,
+    37019,
+    38284,
+    37188,
+    36911,
+    38671,
+    37474,
+    28358
+   ]
+  },
+  {
+   "key": "results",
+   "label": "Result",
+   "slug": "results",
+   "icon": "trophy",
+   "cat": 115,
+   "total": 550,
+   "ids": [
+    26196,
+    20240,
+    31457,
+    23053,
+    18854,
+    10259,
+    21869,
+    20145,
+    21792,
+    23841,
+    27084,
+    33037,
+    32451,
+    30866,
+    12846,
+    31867,
+    32857,
+    36295,
+    14495,
+    8228,
+    14096,
+    34904,
+    23872,
+    31452,
+    33532,
+    20404,
+    20638,
+    30458,
+    18760,
+    32320,
+    32575,
+    23146,
+    24395,
+    17360,
+    20007,
+    22186,
+    33715,
+    19348,
+    23039,
+    22472
+   ]
+  },
+  {
+   "key": "admit",
+   "label": "Admit Card",
+   "slug": "admitcards1",
+   "icon": "ticket",
+   "cat": 33,
+   "total": 433,
+   "ids": [
+    28434,
+    34667,
+    30170,
+    32495,
+    36142,
+    36405,
+    35772,
+    36573,
+    36146,
+    35535,
+    34031,
+    36154,
+    22647,
+    29893,
+    27303,
+    33679,
+    33865,
+    34977,
+    28999,
+    34233,
+    22797,
+    34610,
+    36797,
+    36173,
+    29523,
+    20715,
+    27139,
+    15309,
+    35272,
+    27041,
+    32827,
+    35504,
+    23646,
+    23651,
+    30705,
+    34481,
+    33250,
+    34799,
+    36064,
+    35128
+   ]
+  },
+  {
+   "key": "answer",
+   "label": "Answer Key",
+   "slug": "answerkeys",
+   "icon": "key",
+   "cat": 219,
+   "total": 123,
+   "ids": [
+    31405,
+    35326,
+    23758,
+    36513,
+    21204,
+    34559,
+    29739,
+    31168,
+    20145,
+    33048,
+    34826,
+    29147,
+    36457,
+    36278,
+    33793,
+    33651,
+    35180,
+    36087,
+    35423,
+    20186,
+    29662,
+    31087,
+    9936,
+    15911,
+    14426,
+    16889,
+    33059,
+    34181,
+    35288,
+    37434,
+    29093,
+    34711,
+    33914,
+    11956,
+    27530,
+    27537,
+    35634,
+    25372,
+    26757,
+    32527
+   ]
+  },
+  {
+   "key": "admission",
+   "label": "Admission",
+   "slug": "admissions",
+   "icon": "cap",
+   "cat": 134,
+   "total": 102,
+   "ids": [
+    38097,
+    38497,
+    38490,
+    36873,
+    38001,
+    36415,
+    36643,
+    37345,
+    37692,
+    37449,
+    37170,
+    32804,
+    31835,
+    7948,
+    34844,
+    31711,
+    35601,
+    34158,
+    34732,
+    22715,
+    34051,
+    33591,
+    23720,
+    19958,
+    31937,
+    26705,
+    31768,
+    23409,
+    28538,
+    30933,
+    30680,
+    30408,
+    30402,
+    30187,
+    29810,
+    29200,
+    29586,
+    29569,
+    29517,
+    29430
+   ]
+  },
+  {
+   "key": "syllabus",
+   "label": "Syllabus",
+   "slug": "syllabus-new",
+   "icon": "book",
+   "cat": 1071,
+   "total": 52,
+   "ids": [
+    35747,
+    10393,
+    31641,
+    35225,
+    35138,
+    35071,
+    34834,
+    34801,
+    34783,
+    34115,
+    33906,
+    33687,
+    33504,
+    33470,
+    33417,
+    33349,
+    33339,
+    33331,
+    33240,
+    33215,
+    33180,
+    33164,
+    31599,
+    33070,
+    33047,
+    32965,
+    32811,
+    28187,
+    32694,
+    32630,
+    32585,
+    32516,
+    32503,
+    32489,
+    27490,
+    23372,
+    27050,
+    26782,
+    24429,
+    21639
+   ]
+  },
+  {
+   "key": "yojna",
+   "label": "Sarkari Yojna",
+   "slug": "sarkari-yojna",
+   "icon": "sparkle",
+   "cat": 136,
+   "total": 53,
+   "ids": [
+    38831,
+    38481,
+    32804,
+    29782,
+    7948,
+    34295,
+    25568,
+    30679,
+    13420,
+    28943,
+    28090,
+    14885,
+    25585,
+    23778,
+    21845,
+    21814,
+    11004,
+    15503,
+    9588,
+    14314,
+    8343,
+    13820,
+    9651,
+    13980,
+    13362,
+    10378,
+    14931,
+    7871,
+    9646,
+    8903,
+    14058,
+    11498,
+    8377,
+    10325,
+    14241,
+    10137,
+    14396,
+    14342,
+    12293,
+    14184
+   ]
+  },
+  {
+   "key": "upcoming",
+   "label": "Upcoming",
+   "slug": "upcoming",
+   "icon": "clock",
+   "cat": 18,
+   "total": 319,
+   "ids": [
+    35522,
+    38924,
+    35209,
+    36119,
+    36580,
+    23870,
+    35587,
+    38491,
+    31364,
+    37962,
+    22175,
+    35191,
+    36507,
+    36016,
+    18479,
+    32696,
+    26887,
+    18851,
+    25364,
+    18821,
+    34105,
+    20508,
+    25936,
+    35092,
+    23130,
+    34343,
+    25667,
+    29589,
+    34448,
+    34268,
+    33393,
+    32399,
+    32057,
+    28976,
+    31062,
+    31198,
+    30609,
+    30513,
+    22910,
+    20714
+   ]
+  }
+ ],
+ "posts": {
+  "39010": {
+   "id": 39010,
+   "title": "RRC ER Apprentice Online Form 2026 For 3304 Post",
+   "link": "https://rojgarresult.com/rrc-er-apprentice-2026/",
+   "date": "2026-12-15T19:00:37",
+   "modified": "2026-12-15T19:03:53",
+   "excerpt": "Railway Recruitment Cell Recruitment 2026 Apply for Apprentice 3304 Post Post Update Date: 15-12-2026 Short Description : Railway Recruitment Cell has released notification for RRC ER Apprentice in which there are 3304 P",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Railway Recruitment Cell",
+   "vacancy": "3304 Post",
+   "last_date": "21/01/2027"
+  },
+  "37889": {
+   "id": 37889,
+   "title": "BPSC Agriculture Online Form 2026 For 147 Post",
+   "link": "https://rojgarresult.com/bpsc-agriculture-2026/",
+   "date": "2026-12-15T13:55:50",
+   "modified": "2026-12-15T13:59:15",
+   "excerpt": "Bihar Public Service Commission Agriculture Post Recruitment 2026 Apply Online for 147 Post Post Update Date: 15-12-2026 Short Description : Bihar Public Service Commission (BPSC) has released notification for Agricultur",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Bihar Public Service Commission",
+   "vacancy": "147 Post",
+   "last_date": "12/01/2027"
+  },
+  "38980": {
+   "id": 38980,
+   "title": "Bank of Maharashtra Specialist Officer SO Online Form 2026 For 500 Post",
+   "link": "https://rojgarresult.com/bom-specialist-officer-2026/",
+   "date": "2026-12-15T12:40:22",
+   "modified": "2026-12-15T14:26:09",
+   "excerpt": "BOM Recruitment 2026 Apply for Specialist Officer SO 500 Post Post Update Date: 15-12-2026 Short Description : Bank of Maharashtra has released notification for Bank of Maharashtra Specialist Officer SO in which there ar",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Bank of Maharashtra",
+   "vacancy": "500 Post",
+   "last_date": "31/12/2026"
+  },
+  "38014": {
+   "id": 38014,
+   "title": "CSIR NML Technician Group II Online Form 2026",
+   "link": "https://rojgarresult.com/csir-nml-technician-2026/",
+   "date": "2026-12-15T11:36:08",
+   "modified": "2026-12-15T11:38:17",
+   "excerpt": "CSIR National Metallurgical Laboratory Recruitment 2026 Apply Online for Technician Group II 28 Post Post Update Date: 15-12-2026 Short Description : CSIR National Metallurgical Laboratory has released notification for C",
+   "sections": [
+    "jobs"
+   ],
+   "org": "CSIR National Metallurgical Laboratory",
+   "vacancy": "28 Post",
+   "last_date": "08/01/2027"
+  },
+  "38831": {
+   "id": 38831,
+   "title": "UP CM Kamal Yojana Registration 2026 Online Form",
+   "link": "https://rojgarresult.com/up-cm-kamal-yojana/",
+   "date": "2026-12-15T11:30:00",
+   "modified": "2026-12-15T12:41:12",
+   "excerpt": "UP Chief Minister Kamal Yojna Online Form 2026 Post Update Date: 14-12-2026 Short Description : उत्तर प्रदेश के मुख्यमंत्री योगी आदित्यनाथ ने 11 दिसंबर 2026 को मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना (UP CM KAMAL ",
+   "sections": [
+    "jobs",
+    "yojna"
+   ],
+   "org": "Government of Uttrar Pradesh",
+   "last_date": "As per Schedule"
+  },
+  "37920": {
+   "id": 37920,
+   "title": "JMI Non Teaching Post Online Form 2026 For 85 Post Extended",
+   "link": "https://rojgarresult.com/jmi-non-teaching-2026/",
+   "date": "2026-12-15T10:25:06",
+   "modified": "2026-12-15T10:34:37",
+   "excerpt": "Jamia Millia Islamia Non Teaching Recruitment 2026 Apply Online For 85 Post Post Date: 15-12-2026 Short Description : Jamia Millia Islamia Central University New Delhi has released notification for JMI Non Teaching in wh",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Jamia Millia Islamia Central University New Delhi",
+   "vacancy": "85 Post",
+   "last_date": "17/12/2026 (Extended)"
+  },
+  "38264": {
+   "id": 38264,
+   "title": "UKSSSC Graduate Level Online Form 2026 for 293 Post",
+   "link": "https://rojgarresult.com/uksssc-graduate-level-2026/",
+   "date": "2026-12-15T10:00:42",
+   "modified": "2026-12-15T10:02:34",
+   "excerpt": "UKSSSC Graduate Level Recruitment 2026 Apply Online for 293 Post Post Update Date: 15-12-2026 Short Description : Uttarakhand Subordinate Service Selection Commission (UKSSSC) has released notification for UKSSSC Graduat",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Uttarakhand Subordinate Service Selection Commission",
+   "vacancy": "293 Post",
+   "last_date": "10/01/2027"
+  },
+  "37281": {
+   "id": 37281,
+   "title": "BHU Non Teaching Post Group A B C Online Form 2026 for 578 Post",
+   "link": "https://rojgarresult.com/bhu-non-teaching-2026/",
+   "date": "2026-12-15T09:05:59",
+   "modified": "2026-12-15T09:08:28",
+   "excerpt": "Banaras Hindu University Recruitment 2026: Apply Online for 578 Post Post Update Date: 15-12-2026 Short Description : Banaras Hindu University BHU Released notification for BHU Non Teaching Post Group A B C in which ther",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Banaras Hindu University",
+   "vacancy": "578 Post",
+   "last_date": "15/12/2026"
+  },
+  "38394": {
+   "id": 38394,
+   "title": "Punjab and Sind Bank SO Specialist Officers Online Form 2026 for 171 Post",
+   "link": "https://rojgarresult.com/punjab-sind-bank-so-2026/",
+   "date": "2026-12-15T09:00:20",
+   "modified": "2026-12-15T09:07:51",
+   "excerpt": "Punjab & Sind Bank Specialist Officers SO Recruitment 2026 Apply Online for 171 Post Post Update Date: 15-12-2026 Short Description : Punjab & Sind Bank has released notification for Specialist Officers in which there ar",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Punjab and Sind Bank",
+   "vacancy": "171 Post",
+   "last_date": "15/12/2026"
+  },
+  "37808": {
+   "id": 37808,
+   "title": "WBSETCL Junior Engineer Online Form 2026 for 202 Post",
+   "link": "https://rojgarresult.com/wbsetcl-junior-engineer-2026/",
+   "date": "2026-12-15T09:00:18",
+   "modified": "2026-12-15T09:04:15",
+   "excerpt": "WBSETCL Recruitment 2026 Apply Online for JE Junior Engineer 202 Post Post Update Date: 15-12-2026 Short Description : West Bengal State Electricity Transmission Company Limited (WBSETCL) has released notification for WB",
+   "sections": [
+    "jobs"
+   ],
+   "org": "West Bengal State Electricity Transmission Company Limited",
+   "vacancy": "202 Post",
+   "last_date": "15/12/2026"
+  },
+  "38949": {
+   "id": 38949,
+   "title": "NHPC Apprentice Online Form 2026 for 136 Post",
+   "link": "https://rojgarresult.com/nhpc-apprentice-2026/",
+   "date": "2026-12-14T22:43:17",
+   "modified": "2026-12-15T09:40:56",
+   "excerpt": "National Hydroelectric Power Corporation Recruitment 2026 Apply for Apprentice 136 Post Post Update Date: 14-12-2026 Short Description : National Hydroelectric Power Corporation Limited has released notification for NHPC",
+   "sections": [
+    "jobs"
+   ],
+   "org": "National Hydroelectric Power Corporation Limited",
+   "vacancy": "136 Post",
+   "last_date": "05/01/2027"
+  },
+  "38957": {
+   "id": 38957,
+   "title": "PGIMER Chandigarh Group B and C Online Form 2026",
+   "link": "https://rojgarresult.com/pgimer-chandigarh-group-b-c-2026/",
+   "date": "2026-12-14T20:10:41",
+   "modified": "2026-12-14T20:53:52",
+   "excerpt": "PGIMER Chandigarh Recruitment 2026 Apply for PGIMER Chandigarh Group B and C 47 Post Post Update Date: 14-12-2026 Short Description : Postgraduate Institute of Medical Education & Research has released notification for P",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Postgraduate Institute of Medical Education & Research",
+   "vacancy": "47 Post",
+   "last_date": "30/01/2027"
+  },
+  "38941": {
+   "id": 38941,
+   "title": "RLBCAU Jhansi Teaching Post Online Form 2026 For 82 Post",
+   "link": "https://rojgarresult.com/rlbcau-jhansi-teaching-2026/",
+   "date": "2026-12-14T14:35:17",
+   "modified": "2026-12-14T14:55:04",
+   "excerpt": "RLBCAU Jhansi Recruitment 2026 Apply for Teaching 82 Post Post Date: 14-12-2026 Short Description : Rani Lakshmi Bai Central Agricultural University has released notification for RLBCAU Jhansi Teaching Post in which ther",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Rani Lakshmi Bai Central Agricultural University",
+   "vacancy": "82 Post",
+   "last_date": "24/12/2026"
+  },
+  "38933": {
+   "id": 38933,
+   "title": "508 Army Base Workshop Prayagraj Recruitment 2026",
+   "link": "https://rojgarresult.com/508-army-base-workshop-2026/",
+   "date": "2026-12-14T12:20:29",
+   "modified": "2026-12-14T16:28:19",
+   "excerpt": "508 Army Base Workshop Apprentice Recruitment 2026 Post Update Date: 14-12-2026 Short Description : 508 Army Base Workshop Chheoki Prayagraj has released notification for 508 Army Base Workshop Apprentice in which there ",
+   "sections": [
+    "jobs"
+   ],
+   "org": "508 Army Base Workshop Chheoki Prayagraj",
+   "vacancy": "N/A",
+   "last_date": "27/12/2026"
+  },
+  "38924": {
+   "id": 38924,
+   "title": "Indian Navy 10+2 B.Tech Cadet Entry Online Form 2027",
+   "link": "https://rojgarresult.com/indian-navy-b-tech-cadet-entry-2027/",
+   "date": "2026-12-14T11:06:11",
+   "modified": "2026-12-14T11:43:03",
+   "excerpt": "Indian Navy B.Tech Cadet Entry Recruitment 2027 Apply for Online Form Post Date: 14-12-2026 Short Description : Join Indian Navy has released notification for 10+2 B.Tech Cadet Entry Scheme July 2027 in which there are 6",
+   "sections": [
+    "jobs",
+    "upcoming"
+   ],
+   "org": "Join Indian Navy",
+   "vacancy": "60 Post",
+   "last_date": "11/01/2027"
+  },
+  "35980": {
+   "id": 35980,
+   "title": "Assam Rifle Rally Online Form 2026 for 354 Post",
+   "link": "https://rojgarresult.com/assam-rifle-rally-2026/",
+   "date": "2026-12-14T11:00:43",
+   "modified": "2026-12-14T11:09:54",
+   "excerpt": "Assam Rifle Group C Rally Recruitment 2026 Apply Online for 354 Post Post Update Date: 12-12-2026 Short Description : Assam Rifle has released notification for Assam Rifle Rally in which there are 354 Post . Eligible can",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Assam Rifle",
+   "vacancy": "354 Post",
+   "last_date": "14/12/2026"
+  },
+  "38870": {
+   "id": 38870,
+   "title": "NIPER Hyderabad Various Post Online Form 2026",
+   "link": "https://rojgarresult.com/niper-various-post-2026/",
+   "date": "2026-12-14T10:50:34",
+   "modified": "2026-12-14T11:21:08",
+   "excerpt": "NIPER Hyderabad Recruitment 2026 Apply for Various 07 Post Post Date: 14-12-2026 Short Description : National Institute of Pharmaceutical Education & Research (NIPER) has released notification for NIPER Hyderabad Various",
+   "sections": [
+    "jobs"
+   ],
+   "org": "National Institute of Pharmaceutical Education & Research (NIPER)",
+   "vacancy": "07 Post",
+   "last_date": "10/01/2027"
+  },
+  "38857": {
+   "id": 38857,
+   "title": "Sainik Bank Junior Officer Online Form 2026",
+   "link": "https://rojgarresult.com/sainik-bank-junior-officer-2026/",
+   "date": "2026-12-12T18:00:42",
+   "modified": "2026-12-12T18:24:29",
+   "excerpt": "Sainik Bank Recruitment 2026 Apply for Junior Officer 43 Post Post Date: 12-12-2026 Short Description : Col RD Nikam Sainik Sahakari Bank Limited has released notification for Junior Officer in which there are 43 Post . ",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Col RD Nikam Sainik Sahakari Bank Limited",
+   "vacancy": "43 Post",
+   "last_date": "31/12/2026"
+  },
+  "38846": {
+   "id": 38846,
+   "title": "Ordnance Factory Khamaria Tenure Based DBW Recruitment 2026",
+   "link": "https://rojgarresult.com/ordnance-factory-khamaria-tenure-based-dbw-2026/",
+   "date": "2026-12-12T15:00:28",
+   "modified": "2026-12-12T18:30:06",
+   "excerpt": "OFK Tenure Based DBW Recruitment 2026 Apply Offline for 54 Post Post Date: 12-12-2026 Short Description : Ordnance Factory Khamaria has released notification for Tenure Based DBW in which there are 54 Post . Eligible can",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Ordnance Factory Khamaria",
+   "vacancy": "54 Post",
+   "last_date": "01/01/2027"
+  },
+  "37496": {
+   "id": 37496,
+   "title": "Invest UP General Manager Online Form 2026",
+   "link": "https://rojgarresult.com/invest-up-general-manager-nov-2026/",
+   "date": "2026-12-12T14:20:38",
+   "modified": "2026-12-12T14:28:48",
+   "excerpt": "Invest UP Recruitment 2026: Apply Online for 04 Post Post Update Date: 12-12–2026 Short Description : Invest UP General Manager Online Form 2026 | Invest UP has invited online applications for the Post of Recruitment 202",
+   "sections": [
+    "jobs"
+   ],
+   "last_date": "14/12/2026 (06:00 PM)"
+  },
+  "37096": {
+   "id": 37096,
+   "title": "Exim Bank Management Trainee, Manager Online Form 2026 for 120 Post",
+   "link": "https://rojgarresult.com/exim-bank-mt-manager-2026/",
+   "date": "2026-12-12T14:15:16",
+   "modified": "2026-12-13T17:42:19",
+   "excerpt": "India Exim Bank Management Trainee MT & Manager Recruitment 2026 Apply Online for 120 Post Post Update Date: 12-12-2026 Short Description : India Exim Bank has released notification for Exim Bank Management Trainee, Mana",
+   "sections": [
+    "jobs"
+   ],
+   "org": "India Exim Bank",
+   "vacancy": "120 Post",
+   "last_date": "20/12/2026 (Extended)"
+  },
+  "37721": {
+   "id": 37721,
+   "title": "ECIL Apprentice Online Form 2026 for 242 Post",
+   "link": "https://rojgarresult.com/ecil-apprentice-2026/",
+   "date": "2026-12-12T12:55:14",
+   "modified": "2026-12-12T13:03:09",
+   "excerpt": "ECIL Recruitment 2026 Apply Online for Apprentice 242 Post Post Update Date: 12-12-2026 Short Description : Electronics Corporation of India Limited (ECIL) has released notification for Electronics Corporation of India L",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Electronics Corporation of India Limited (ECIL)",
+   "vacancy": "242 Post",
+   "last_date": "13/12/2026"
+  },
+  "38805": {
+   "id": 38805,
+   "title": "DRDO ARDE Apprentice Online Form 2026",
+   "link": "https://rojgarresult.com/drdo-arde-apprentice-2026/",
+   "date": "2026-12-12T10:50:46",
+   "modified": "2026-12-12T19:52:51",
+   "excerpt": "DRDO Recruitment 2026 Apply for Apprentice 38 Post Post Update Date: 12-12-2026 Short Description : Defence Research and Development Organisation has released notification for DRDO ARDE Apprentice in which there are 38 P",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Defence Research and Development Organisation",
+   "vacancy": "38 Post",
+   "last_date": "01/01/2027"
+  },
+  "38781": {
+   "id": 38781,
+   "title": "IFFCO Management Trainee MT Online Form 2026",
+   "link": "https://rojgarresult.com/iffco-management-trainee-2026/",
+   "date": "2026-12-11T20:27:13",
+   "modified": "2026-12-12T12:28:06",
+   "excerpt": "IFFCO Recruitment 2026 Apply for Management Trainee Post Update Date: 11-12-2026 Short Description :Indian Farmers Fertilizer Cooperative Limited (IFFCO New Delhi) has released notification for IFFCO Management Trainee i",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Indian Farmers Fertilizer Cooperative Limited",
+   "last_date": "25/12/2026"
+  },
+  "38780": {
+   "id": 38780,
+   "title": "IOCL Mathura Refinery Apprentice Online Form 2026",
+   "link": "https://rojgarresult.com/iocl-mathura-refinery-apprentice-2026/",
+   "date": "2026-12-11T19:40:39",
+   "modified": "2026-12-11T22:46:08",
+   "excerpt": "Indian Oil Corporation Limited Recruitment 2026 Apply for Apprentice 59 Post Post Update Date: 11-12-2026 Short Description : Indian Oil Corporation Limited has released notification for IOCL Mathura Refinery Apprentice ",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Indian Oil Corporation Limited",
+   "vacancy": "59 Post",
+   "last_date": "23/12/2026"
+  },
+  "38744": {
+   "id": 38744,
+   "title": "BIADA Various Post Online Form 2026 For 92 Post",
+   "link": "https://rojgarresult.com/biada-various-post-2026/",
+   "date": "2026-12-11T19:10:44",
+   "modified": "2026-12-11T23:19:29",
+   "excerpt": "Bihar Industrial Area Development Authority Recruitment 2026 Apply for Various 92 Post Post Date: 11-12-2026 Short Description : Bihar Industrial Area Development Authority has released notification for BIADA Various Pos",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Bihar Industrial Area Development Authority",
+   "vacancy": "92 Post",
+   "last_date": "31/12/2026"
+  },
+  "38437": {
+   "id": 38437,
+   "title": "IOCL Panipat Refinery Apprentice Online Form 2026 For 324 Post",
+   "link": "https://rojgarresult.com/iocl-panipat-refinery-apprentice-2026/",
+   "date": "2026-12-11T17:30:41",
+   "modified": "2026-12-11T17:35:37",
+   "excerpt": "Indian Oil Corporation Limited Apprentice Recruitment 2026 Apply Online for IOCL Panipat Refinery Apprentice 324 Post Post Update Date: 11-12-2026 Short Description : Indian Oil Corporation Limited has released notificat",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Indian Oil Corporation Limited",
+   "vacancy": "324 Post",
+   "last_date": "20/12/2026"
+  },
+  "38623": {
+   "id": 38623,
+   "title": "NSCL Various Post Online Form 2026 For 177 Post",
+   "link": "https://rojgarresult.com/nscl-various-post-2026/",
+   "date": "2026-12-11T17:25:50",
+   "modified": "2026-12-12T17:43:57",
+   "excerpt": "National Seeds Various Post Recruitment 2026 Apply for 177 Post Post Date: 11-12-2026 Short Description : National Seeds Corporation Limited has released notification for NSCL Various Post in which there are 177 Post . E",
+   "sections": [
+    "jobs"
+   ],
+   "org": "National Seeds Corporation Limited",
+   "vacancy": "177 Post",
+   "last_date": "08/01/2027"
+  },
+  "38413": {
+   "id": 38413,
+   "title": "UP Police SI Sub Inspector Online Form 2026 for 1668 Post",
+   "link": "https://rojgarresult.com/up-police-si-2026/",
+   "date": "2026-12-11T12:09:23",
+   "modified": "2026-12-11T17:12:47",
+   "excerpt": "UP Police SI Recruitment 2026 Apply Online for Sub Inspector 1668 Post Post Update Date: 11-12-2026 Short Description : Uttar Pradesh Police Recruitment & Promotion Board has released notification for UP Police SI Sub In",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Uttar Pradesh Police Recruitment & Promotion Board",
+   "vacancy": "1668 Post",
+   "last_date": "04/01/2027"
+  },
+  "38701": {
+   "id": 38701,
+   "title": "UP Police Constable Online Form 2026 for 2954 Post",
+   "link": "https://rojgarresult.com/up-police-constable-2026/",
+   "date": "2026-12-11T11:35:32",
+   "modified": "2026-12-11T23:25:43",
+   "excerpt": "UP Police Constable Recruitment 2026 Apply Online for 2954 Post Post Date: 11-12-2026 Short Description : Uttar Pradesh Police Recruitment & Promotion Board has released notification for UP Police Constable in which ther",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Uttar Pradesh Police Recruitment & Promotion Board",
+   "vacancy": "2954 Post",
+   "last_date": "10/01/2027"
+  },
+  "38721": {
+   "id": 38721,
+   "title": "CSIR Delhi Various Post Online Form 2026",
+   "link": "https://rojgarresult.com/csir-delhi-various-post-2026/",
+   "date": "2026-12-11T11:30:12",
+   "modified": "2026-12-11T12:56:12",
+   "excerpt": "Council of Scientific & Industrial Research Delhi Recruitment 2026 Apply Online for Various Post 29 Post Post Date: 11-12-2026 Short Description : Council of Scientific & Industrial Research Delhi has released notificati",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Council of Scientific & Industrial Research Delhi",
+   "vacancy": "29 Post",
+   "last_date": "21/12/2026"
+  },
+  "37531": {
+   "id": 37531,
+   "title": "SIDBI Assistant Manager Online Form 2026 For 68 Post",
+   "link": "https://rojgarresult.com/sidbi-assistant-manager-2026/",
+   "date": "2026-12-11T11:10:32",
+   "modified": "2026-12-11T11:13:38",
+   "excerpt": "SIDBI Recruitment 2026 Apply Online for 68 Post Post Update Date: 11-12-2026 Short Description : SIDBI has released notification for Assistant Manager in which there are 68 Post . Eligible candidates can apply online bet",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Small Industries Development Bank of India",
+   "vacancy": "68 Post",
+   "last_date": "11/12/2026"
+  },
+  "37010": {
+   "id": 37010,
+   "title": "DSSSB Junior Engineer, MTS Online Form 2026 | Adv No. 06/2026",
+   "link": "https://rojgarresult.com/dsssb-junior-engineer-mts-2026/",
+   "date": "2026-12-11T11:09:04",
+   "modified": "2026-12-13T17:41:41",
+   "excerpt": "DSSSB Junior Engineer (JE Electrical) & Multi-Tasking Staff (MTS) Recruitment 2026 Apply Online for 1260 Post Post Update Date: 11-12-2026 Short Description : Delhi Subordinate Services Selection Board (DSSSB) has releas",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Delhi Subordinate Services Selection Board (DSSSB)",
+   "vacancy": "1260 Post",
+   "last_date": "11/12/2026"
+  },
+  "37019": {
+   "id": 37019,
+   "title": "AFCAT 01/2027 Online Form",
+   "link": "https://rojgarresult.com/afcat-01-2027/",
+   "date": "2026-12-11T11:08:39",
+   "modified": "2026-12-12T12:29:31",
+   "excerpt": "Indian Airforce AFCAT 01/2027 Batch Recruitment 2026 Apply for Online Form Post Update Date: 11-12-2026 Short Description : Indian Air Force (IAF) has released notification for AFCAT 01/2027 in which there are No Post . ",
+   "sections": [
+    "jobs"
+   ],
+   "org": "India Air Force (IAF)",
+   "vacancy": "No Post",
+   "last_date": "18/12/2026 Extended"
+  },
+  "38284": {
+   "id": 38284,
+   "title": "Kerala High Court Assistant Online Form 2026 for 59 Post",
+   "link": "https://rojgarresult.com/kerala-high-court-assistant-2026/",
+   "date": "2026-12-10T21:35:04",
+   "modified": "2026-12-12T14:18:20",
+   "excerpt": "High Court of Kerala Assistant Recruitment 2026: Apply Online For 59 Post Post Update Date: 10-12-2026 Short Description: High Court of Kerala has released notification for Kerala High Court Assistant in which there are ",
+   "sections": [
+    "jobs"
+   ],
+   "org": "High Court of Kerala",
+   "vacancy": "59 Post",
+   "last_date": "26/12/2026"
+  },
+  "37188": {
+   "id": 37188,
+   "title": "MANIT Bhopal Non Teaching Online Form 2026",
+   "link": "https://rojgarresult.com/manit-bhopal-non-teaching-2026/",
+   "date": "2026-12-10T18:35:22",
+   "modified": "2026-12-10T18:39:24",
+   "excerpt": "Maulana Azad National Institute of Technology Bhopal Recruitment 2026 Post Update Date: 10/12/2026 Short Description : Maulana Azad National Institute of Technology Bhopal has released notification for Manit Non Teaching",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Maulana Azad National Institute of Technology Bhopal",
+   "vacancy": "55 Post",
+   "last_date": "18.12.2026"
+  },
+  "36911": {
+   "id": 36911,
+   "title": "CPCL Executive Online Form 2026 for 41 Post",
+   "link": "https://rojgarresult.com/cpcl-executive-2026/",
+   "date": "2026-12-10T12:35:31",
+   "modified": "2026-12-10T13:40:55",
+   "excerpt": "CPCL Executive Recruitment 2026 Apply Online for 41 Post Post Update Date: 10-12-2026 Short Description : Chennai Petroleum Corporation Limited has released notification for CPCL Executive in which there are 41 Post . El",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Chennai Petroleum Corporation Limited",
+   "vacancy": "41 Post",
+   "last_date": "10/12/2026"
+  },
+  "38671": {
+   "id": 38671,
+   "title": "UPBOCW Computer Operator Online Form 2026",
+   "link": "https://rojgarresult.com/upbocw-computer-operator-dec-2026/",
+   "date": "2026-12-09T19:50:43",
+   "modified": "2026-12-09T19:53:49",
+   "excerpt": "UPBOCW Computer Operator Outsourcing Recruitment 2026 Apply Online for 36 Post Post Update Date: 09-12-2026 Short Description : UP Rojgar Sangam (Sewayojan) Portal has released a new Outsourcing Recruitment 2026 for UPBO",
+   "sections": [
+    "jobs"
+   ],
+   "org": "Uttar Pradesh Building and Other Construction Workers Welfare Board UPBOCW",
+   "vacancy": "Total 36 Post",
+   "last_date": "17/12/2026"
+  },
+  "37474": {
+   "id": 37474,
+   "title": "SBI SCO Specialist Cadre Officer Online Form 2026",
+   "link": "https://rojgarresult.com/sbi-sco-2026-2/",
+   "date": "2026-12-09T19:42:43",
+   "modified": "2026-12-09T19:53:28",
+   "excerpt": "SBI SCO Specialist Cadre Officer Recruitment 2026 Apply Online for 20 Post Post Update Date: 09-12-2026 Short Description : State Bank of India (SBI) has released notification for SBI SCO Specialist Cadre Officer in whic",
+   "sections": [
+    "jobs"
+   ],
+   "org": "State Bank of India",
+   "vacancy": "20 Post",
+   "last_date": "10/12/2026"
+  },
+  "28358": {
+   "id": 28358,
+   "title": "UP ECCE Educator Online Form 2026 | Balrampur, Varanasi, Mahoba,",
+   "link": "https://rojgarresult.com/up-ecce-educator-2026/",
+   "date": "2026-12-09T19:15:01",
+   "modified": "2026-12-09T19:25:37",
+   "excerpt": "UP Shiksha Vibhag ECCE Educator Recruitment 2026 Apply Online Form Post Update Date: 09-12-2026 Short Description : Uttar Pradesh Sewayojan Portal has released UP ECCE Educator Recruitment 2026 Notification on the offici",
+   "sections": [
+    "jobs"
+   ],
+   "org": "UP Basic Shiksha Vibhag (Samvida Jobs)",
+   "vacancy": "District Wise Jobs",
+   "last_date": "District Wise"
+  },
+  "26196": {
+   "id": 26196,
+   "title": "UPCISB UP Cooperative Bank Final Result 2026",
+   "link": "https://rojgarresult.com/upcisb-2026/",
+   "date": "2026-12-15T19:40:31",
+   "modified": "2026-12-15T19:44:00",
+   "excerpt": "UPCISB Final Result 2026 Download – UP Cooperative Bank Various Post Post Update Date: 15-12-2026 Short Description : UPCISB UP Cooperative Bank Various Post Admit Card has been released today : The exam dates for variou",
+   "sections": [
+    "results"
+   ],
+   "last_date": "15/04/2026"
+  },
+  "20240": {
+   "id": 20240,
+   "title": "UPSC EPFO EO | AO | APFC Final Result 2025 for 230 Post",
+   "link": "https://rojgarresult.com/upsc-epfo-2025/",
+   "date": "2026-12-15T19:20:46",
+   "modified": "2026-12-15T19:27:38",
+   "excerpt": "UPSC EPFO EO / AO / APFC Recruitment 2025: Result for 230 Post Post Update Date: 15-12-2026 Short Description: UPSC EPFO Recruitment 2025 Result : UPSC EPFO Online Form 2025, Notification has been released on the website",
+   "sections": [
+    "results"
+   ]
+  },
+  "31457": {
+   "id": 31457,
+   "title": "IBPS SO Specialist Officers XVI Score Card 2026 for 1035 Post",
+   "link": "https://rojgarresult.com/ibps-so-2026/",
+   "date": "2026-12-15T17:00:20",
+   "modified": "2026-12-15T17:05:28",
+   "excerpt": "IBPS Recruitment 2026 Score Card for Specialist Officers SO XVI Post : Out Post Update Date: 15-12-2026 Short Description : IBPS SO Recruitment 2026 Mains Result , Institute of Banking Personal Selection (IBPS CRP) has r",
+   "sections": [
+    "results"
+   ],
+   "org": "Institute of Banking Personal Selection",
+   "vacancy": "1035 Post",
+   "last_date": "26/07/2026"
+  },
+  "23053": {
+   "id": 23053,
+   "title": "UPTET 2026 | UP TET Teacher Eligibility Test | Revised Result",
+   "link": "https://rojgarresult.com/uptet-2026/",
+   "date": "2026-12-14T20:00:35",
+   "modified": "2026-12-14T20:04:43",
+   "excerpt": "UPTET Certificate Download Now | Revised Result Post Update Date: 14-12-2026 Short Description : UPTET Certificate 2026 will be Released on the official website of Uttar Pradesh Education Service Selection Commission. Th",
+   "sections": [
+    "results"
+   ],
+   "last_date": "03/05/2026"
+  },
+  "18854": {
+   "id": 18854,
+   "title": "SSC Combined Hindi Translator Final Result 2026",
+   "link": "https://rojgarresult.com/ssc-combined-hindi-translator/",
+   "date": "2026-12-14T18:50:03",
+   "modified": "2026-12-14T18:58:29",
+   "excerpt": "SSC CHT 2025 Final Result 2026 Post Update Date: 14-12-2026 Short Description: SSC Combined Hindi Translator Exam 2025 Final Result 2026 : Combined Hindi Translators Examination, 2025 (Paper-I): Uploading of Marks and Fi",
+   "sections": [
+    "results"
+   ],
+   "vacancy": "Click Here"
+  },
+  "10259": {
+   "id": 10259,
+   "title": "DSSSB Result 2026 for Welfare Officer Post Code 801/23",
+   "link": "https://rojgarresult.com/dsssb-result/",
+   "date": "2026-12-11T17:20:09",
+   "modified": "2026-12-11T17:29:00",
+   "excerpt": "DSSSB Various Post Result 2026 Post Update Date: 11-12-2026 Short Description : Delhi Subordinate Service Selection Board DSSSB Result 2026 has been released on the website @http://dsssb.delhi.gov.in/ for DSSSB Post. Get",
+   "sections": [
+    "results"
+   ],
+   "org": "Delhi Subordinate Service Selection Board"
+  },
+  "21869": {
+   "id": 21869,
+   "title": "CBSE KVS NVS Principal and Vice Principal Final Result 2026",
+   "link": "https://rojgarresult.com/cbse-kvs-nvs-various-post-2025/",
+   "date": "2026-12-11T17:00:11",
+   "modified": "2026-12-11T17:05:44",
+   "excerpt": "CBSE KVS NVS 2026 Final Result for Principal & Vice Principal Post Update Date: 11-12-2026 Short Description : CBSE KVS NVS Tier II Answer Key 2026: Kendriya Vidyalaya Sangathan KVS & Navodaya Vidyalaya Samiti NVS Teachi",
+   "sections": [
+    "results"
+   ],
+   "last_date": "11/12/2025",
+   "vacancy": "Click Here"
+  },
+  "20145": {
+   "id": 20145,
+   "title": "RPSC Assistant Agriculture Engineer Final Answer Key and Result Marks 2026",
+   "link": "https://rojgarresult.com/rpsc-assistant-agriculture-engineer-aae-2025/",
+   "date": "2026-12-10T16:40:31",
+   "modified": "2026-12-10T16:45:44",
+   "excerpt": "RPSC AAE Recruitment Final Answer Key and Result Marks 2026 Download Now Latest Update: The RPSC Assistant Agriculture Engineer (AAE) 2025 admit card has been released on the official website. Candidates can now download",
+   "sections": [
+    "results",
+    "answer"
+   ],
+   "last_date": "General / Other State : Rs. 600/- OBC / BC : Rs. 400/- SC / ST : Rs. 400/- Pay the Examination Fee Through Online Mode."
+  },
+  "21792": {
+   "id": 21792,
+   "title": "Rajasthan RSSB REET Upper Primary Teacher Level 2 Final Result 2026",
+   "link": "https://rojgarresult.com/rajasthan-rssb-reet-2025/",
+   "date": "2026-12-09T16:45:00",
+   "modified": "2026-12-09T17:51:25",
+   "excerpt": "Rajasthan REET Upper Primary Teacher Final Result 2026 Post Update Date: 09-12-2026 Short Description: Rajasthan RSSB REET Upper Primary Teacher Final Result 2026 : Rajasthan Staff Selection Board (RSSB) Official Notific",
+   "sections": [
+    "results"
+   ]
+  },
+  "23841": {
+   "id": 23841,
+   "title": "UPSC ISS, IES Final Result 2026 for 44 Post",
+   "link": "https://rojgarresult.com/upsc-ies-iss-2026/",
+   "date": "2026-12-09T16:20:08",
+   "modified": "2026-12-09T16:29:35",
+   "excerpt": "UPSC IES ISS Recruitment 2026 Final Result Post Update Date: 09-12-2026 Short Description : Union Public Service Commission UPSC has released UPSC IES ISS Answer Key 2026 Notification on the official website. Those candi",
+   "sections": [
+    "results"
+   ],
+   "org": "Union Public Service Commission",
+   "vacancy": "44",
+   "last_date": "03/03/2026"
+  },
+  "27084": {
+   "id": 27084,
+   "title": "NCL Various Post Score Card 2026 for 577 Post",
+   "link": "https://rojgarresult.com/ncl-various-post-2026/",
+   "date": "2026-12-08T10:10:20",
+   "modified": "2026-12-08T10:14:46",
+   "excerpt": "NCL Result 2026 for Various 577 Post – Out Post Update Date: 08-12-2026 Short Description : NCL Various Post Result 2026 is released Soon on the official website of Northern Coalfields Limited, its exam was held on 06 Ju",
+   "sections": [
+    "results"
+   ],
+   "last_date": "01/05/2026"
+  },
+  "33037": {
+   "id": 33037,
+   "title": "SKAU Non Teaching Post Result 2026",
+   "link": "https://rojgarresult.com/skau-non-teaching-2026/",
+   "date": "2026-12-08T08:45:02",
+   "modified": "2026-12-08T08:47:37",
+   "excerpt": "Shri Krishna Ayush University Recruitment 2026: Result Post Update Date: 08-12-2026 Short Description : SKAU Non Teaching Post Result 2026 Released on the official website of the Shri Krishna Ayush University (SKAU). Can",
+   "sections": [
+    "results"
+   ],
+   "org": "Shri Krishna Ayush University Kurukshetra Haryana",
+   "vacancy": "60 Post",
+   "last_date": "21/08/2026"
+  },
+  "32451": {
+   "id": 32451,
+   "title": "Union Bank SO Specialist Officer Result 2026",
+   "link": "https://rojgarresult.com/union-bank-so-2026/",
+   "date": "2026-12-05T09:30:07",
+   "modified": "2026-12-05T09:56:32",
+   "excerpt": "Union Bank of India SO Result 2026 for 395 Post Post Update Date: 05-12-2026 Short Description : Union Bank SO Result 2026 Released on the official website of the Union Bank of India. Candidates who applied for this recr",
+   "sections": [
+    "results"
+   ],
+   "org": "Union Bank of India",
+   "vacancy": "395 Post",
+   "last_date": "15/08/2026 (Date Extended)"
+  },
+  "30866": {
+   "id": 30866,
+   "title": "NBEMS Group A, B, C Various Post Result 2026",
+   "link": "https://rojgarresult.com/nbems-various-post-2026/",
+   "date": "2026-12-04T11:30:25",
+   "modified": "2026-12-04T11:34:34",
+   "excerpt": "NBEMS NAT Board Group A, B, C Various Post Result for 53 Post Post Update Date: 04-12-2026 Short Description : NBEMS NAT Board Group A, B, C Result 2026 Released Soon on the official website of the National Board of Exam",
+   "sections": [
+    "results"
+   ],
+   "org": "National Board of Examination (NBE)",
+   "vacancy": "53 Post",
+   "last_date": "31/07/2026"
+  },
+  "12846": {
+   "id": 12846,
+   "title": "BSF Water Wing 2024 Phase 3rd Result 2026",
+   "link": "https://rojgarresult.com/bsf-water-wing-admit-card/",
+   "date": "2026-12-04T11:20:51",
+   "modified": "2026-12-04T11:27:53",
+   "excerpt": "BSF Water Wing 2024 Phase III Result Post Update Date: 04-12-2026 Short Details: BSF Water Wing Result 2026 will be issued . For Border Security Force Recruitment Admit Card Available Soon, in which there were total 164 ",
+   "sections": [
+    "results"
+   ],
+   "org": "Border Security Force"
+  },
+  "31867": {
+   "id": 31867,
+   "title": "Cotton Corporation CCI Various Result with Score Card 2026 for 148 Post",
+   "link": "https://rojgarresult.com/cci-various-post-2026/",
+   "date": "2026-12-02T17:00:51",
+   "modified": "2026-12-02T17:06:29",
+   "excerpt": "Cotton Corporation Recruitment 2026 Result with Score Card for Various 148 Post Post Update Date: 02-12-2026 Short Description : The Cotton Corporation of India Limited has released notification for Cotton Corporation Va",
+   "sections": [
+    "results"
+   ],
+   "org": "The Cotton Corporation of India Limited",
+   "vacancy": "148 Post",
+   "last_date": "24/07/2026"
+  },
+  "32857": {
+   "id": 32857,
+   "title": "IBPS Clerk XVI Pre Result 2026 for 11403 Post",
+   "link": "https://rojgarresult.com/ibps-clerk-xvi-2026/",
+   "date": "2026-12-02T11:50:44",
+   "modified": "2026-12-02T12:47:11",
+   "excerpt": "IBPS Recruitment 2026 Pre Result for Clerk XVI Post Update Date: 02-12-2026 Short Description : Institute of Banking Personal Selection has released Soon the IBPS Clerk XVI Result 2026 for 11403 Posts. Candidates who app",
+   "sections": [
+    "results"
+   ],
+   "org": "Institute of Banking Personal Selection",
+   "vacancy": "11403 Post",
+   "last_date": "28/08/2026"
+  },
+  "36295": {
+   "id": 36295,
+   "title": "UCO Bank Apprentice Result 2026 for 530 Post",
+   "link": "https://rojgarresult.com/uco-bank-apprentice-2026/",
+   "date": "2026-12-02T01:10:33",
+   "modified": "2026-12-02T01:12:09",
+   "excerpt": "UCO Bank Recruitment 2026 Resut for Apprentice 530 Post Post Update Date: 02-12-2026 Short Description : UCO Bank Apprentice Result 2026 is Released on the official website of UCO Bank, its Exam was held on 07/11/2026 an",
+   "sections": [
+    "results"
+   ],
+   "org": "UCO Bank",
+   "vacancy": "530 Post",
+   "last_date": "29/10/2026"
+  },
+  "14495": {
+   "id": 14495,
+   "title": "UPSSSC Health Worker Female ANM 2024 Final Result 2026 | Advt No 11-Exam/2024",
+   "link": "https://rojgarresult.com/upsssc-health-worker-female-2024/",
+   "date": "2026-12-01T20:35:29",
+   "modified": "2026-12-01T20:39:11",
+   "excerpt": "UPSSSC Health Worker Female 2024 Final Result 2026 for 5272 Post Post Update Date: 01-12-2026 Short Description: UPSSSC Health Worker Female Result 2026: Uttar Pradesh Subordinate Service Selection Commission has announc",
+   "sections": [
+    "results"
+   ],
+   "last_date": "27 November 2024"
+  },
+  "8228": {
+   "id": 8228,
+   "title": "UPSSSC Exam Calendar 2026 : 01/01/2027 to 31/03/2027",
+   "link": "https://rojgarresult.com/upsssc-admit-card/",
+   "date": "2026-12-01T18:50:14",
+   "modified": "2026-12-01T18:52:27",
+   "excerpt": "UPSSSC 2026 Exam Calendar Post Update Date: 01-12-2026 Short Details: UPSSSC Exam Calendar 2026: UPSSSC Instructor Admit Card 202026 has been released on official website @http://upsssc.gov.in/ and Exam Date is Print on ",
+   "sections": [
+    "results"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission"
+  },
+  "14096": {
+   "id": 14096,
+   "title": "Bihar BPSC PCS Pre 71th DV Schedule 2026",
+   "link": "https://rojgarresult.com/bihar-bpsc-pcs-pre/",
+   "date": "2026-11-30T18:20:22",
+   "modified": "2026-11-30T18:31:44",
+   "excerpt": "Bihar BPSC 71th 2025 Mains Exam DV Schedule 2026 Post Update Date: 06-11-2026 Short Description : Bihar BPSC PCS Mains Admit Card 2026 | Bihar Public Service Commission has announced recruitment for 1250 Posts of Bihar B",
+   "sections": [
+    "results"
+   ],
+   "last_date": "30/06/2025",
+   "vacancy": "Click Here"
+  },
+  "34904": {
+   "id": 34904,
+   "title": "UPESSC UP Special TET E-Certificate 2026",
+   "link": "https://rojgarresult.com/upessc-up-special-tet-2026/",
+   "date": "2026-11-28T19:00:43",
+   "modified": "2026-11-28T19:08:45",
+   "excerpt": "UP Special TET 2026 Primary & Junior E-Certificate Post Update Date: 28-11-2026 Short Description : UPESSC UP Special TET Result 2026 Released on the official website of the Uttar Pradesh Education Service Selection Comm",
+   "sections": [
+    "results"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+   "last_date": "04/10/2026"
+  },
+  "23872": {
+   "id": 23872,
+   "title": "Join Indian Army Agniveer Final Result 2026",
+   "link": "https://rojgarresult.com/join-indian-army-agniveer-2026/",
+   "date": "2026-11-28T12:10:08",
+   "modified": "2026-11-28T12:18:43",
+   "excerpt": "Join Indian Army Agniveer Rally Final Result 2026 Post Update Date: 28-11-2026 Short Description : Join Indian Army Agniveer Admit Card 2026 | Bhartiya Sena Join Indian Army has invited online applications for the Post o",
+   "sections": [
+    "results"
+   ],
+   "last_date": "10/04/2026"
+  },
+  "31452": {
+   "id": 31452,
+   "title": "IBPS PO Probationary Officer XVI Mains Score Card 2026",
+   "link": "https://rojgarresult.com/ibps-po-2026/",
+   "date": "2026-11-27T17:55:20",
+   "modified": "2026-11-27T18:01:26",
+   "excerpt": "IBPS PO Mains Score Card 2026 – Out Post Update Date: 27-11-2026 Short Description : IBPS PO Mains Result 2026 is Released on the official website of Institute of Banking Personal Selection, its Exam was held on 23/08/20",
+   "sections": [
+    "results"
+   ],
+   "org": "Institute of Banking Personal Selection",
+   "vacancy": "7365 Post",
+   "last_date": "26/07/2026"
+  },
+  "33532": {
+   "id": 33532,
+   "title": "SBI Junior Associates Clerk Backlog Mains Result 2026 for 1538 Post",
+   "link": "https://rojgarresult.com/sbi-junior-associates-clerk-2026/",
+   "date": "2026-11-25T21:00:50",
+   "modified": "2026-11-25T21:02:53",
+   "excerpt": "SBI Clerk JAC Backlog Recruitment 2026 Mains Result for 1538 Post Post Update Date: 25-11-2026 Short Description : State Bank of India has released Backlog notification for SBI Junior Associates Clerk in which there are ",
+   "sections": [
+    "results"
+   ],
+   "org": "State Bank of India",
+   "vacancy": "1538 Post",
+   "last_date": "27/08/2026"
+  },
+  "20404": {
+   "id": 20404,
+   "title": "SBI Junior Associates Clerk Mains Result 2026 | Second Waiting List for 5180 Post",
+   "link": "https://rojgarresult.com/sbi-junior-associate-clerk-august-2025/",
+   "date": "2026-11-25T20:22:30",
+   "modified": "2026-11-25T20:27:59",
+   "excerpt": "SBI Junior Associates (Customer Support & Sales) Clerk 2025 Result 2026 for 5180 Post Post Update Date: 25-11-2026 Short Description: SBI Junior Associates Clerk Mains Result 2026 Second Waiting List for 5180 Post: State",
+   "sections": [
+    "results"
+   ]
+  },
+  "20638": {
+   "id": 20638,
+   "title": "RPSC PGT Result 2025 | Maths",
+   "link": "https://rojgarresult.com/rpsc-school-lecturer-pgt-teacher-aug25/",
+   "date": "2026-11-25T18:30:22",
+   "modified": "2026-11-25T18:41:19",
+   "excerpt": "RPSC School Lecturer PGT Result 2025 : Maths Post Date: 25-11-2026 Short Description: RPSC School Lecturer PGT Teacher Recruitment 2025 Result : Rajasthan Public Service Commission RPSC PGT Teacher Online Form 2025, Noti",
+   "sections": [
+    "results"
+   ],
+   "last_date": "General / Other State : Rs. 600/- OBC / BC : Rs. 400/- SC / ST : Rs. 400/- Pay the Examination Fee Through Online Mode."
+  },
+  "30458": {
+   "id": 30458,
+   "title": "Rajasthan State Eligibility Test SET Score Card 2026",
+   "link": "https://rojgarresult.com/rajasthan-set-2026/",
+   "date": "2026-11-24T19:10:24",
+   "modified": "2026-11-24T19:16:20",
+   "excerpt": "Rajasthan State Eligibility Test SET 2026 Result Marks Post Update Date: 24-11-2026 Short Description : University of Kota Rajasthan (UOK) has released the State Eligibility Test SET 2026 Result . Those Candidates are In",
+   "sections": [
+    "results"
+   ],
+   "last_date": "10/08/2026 (Extended)"
+  },
+  "18760": {
+   "id": 18760,
+   "title": "BPSC DSO Assistant Director Final Result 2026",
+   "link": "https://rojgarresult.com/bpsc-dso/",
+   "date": "2026-11-23T18:10:31",
+   "modified": "2026-11-23T18:12:05",
+   "excerpt": "BPSC DSO Final Result 2026 Post Update Date: 23-11-2026 Short Description: BPSC DSO Mains Result 2026 : BPSC DSO Online Form 2025, Notification has been released on the website @https://bpsc.bihar.gov.in/ & Application F",
+   "sections": [
+    "results"
+   ],
+   "last_date": "24 June 2025",
+   "org": "Bihar Public Service Commission",
+   "vacancy": "Total 47 Post"
+  },
+  "32320": {
+   "id": 32320,
+   "title": "National Insurance NICL Assistant Score Card 2026 for 500 Post",
+   "link": "https://rojgarresult.com/nicl-assistant-2026/",
+   "date": "2026-11-23T18:00:33",
+   "modified": "2026-11-23T18:12:11",
+   "excerpt": "National Insurance NICL Assistant 2026 Score Card – Out Post Update Date: 23-11-2026 Short Description: National Insurance NICL Assistant Result 2026 is released on the official website of National Insurance Company Limi",
+   "sections": [
+    "results"
+   ],
+   "org": "National Insurance Company Limited (NICL)",
+   "vacancy": "500 Post",
+   "last_date": "07/08/2026"
+  },
+  "32575": {
+   "id": 32575,
+   "title": "UPESSC Principal Result 2026 for 111 Post",
+   "link": "https://rojgarresult.com/upessc-principal-2026/",
+   "date": "2026-11-20T19:50:39",
+   "modified": "2026-11-20T19:55:16",
+   "excerpt": "UPESSC Principal 2026 Result Post Update Date: 20-11-2026 Short Description : Uttar Pradesh Education Service Selection Commission has released notification for UPESSC Principal in which there are 111 Post . Eligible can",
+   "sections": [
+    "results"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission",
+   "vacancy": "111 Post",
+   "last_date": "20/08/2026"
+  },
+  "23146": {
+   "id": 23146,
+   "title": "BPSC Research Officer Result 2026",
+   "link": "https://rojgarresult.com/bpsc-research-officer-2026/",
+   "date": "2026-11-20T14:40:03",
+   "modified": "2026-11-20T14:47:08",
+   "excerpt": "BPSC Research Officer Recruitment 2026: Result for 03 Post Post Update Date: 20-11-2026 Short Description: BPSC Research Officer Recruitment 2026: Bihar Public Service Commission (BPSC) has released Advertisement No. 08/",
+   "sections": [
+    "results"
+   ]
+  },
+  "24395": {
+   "id": 24395,
+   "title": "BPSC Prosecution Officer Result 2026 for 300 Post",
+   "link": "https://rojgarresult.com/bpsc-prosecution-officer-2026/",
+   "date": "2026-11-19T18:20:39",
+   "modified": "2026-11-19T18:24:56",
+   "excerpt": "Bihar BPSC Prosecution Officer 2026: Result for 300 Post Post Update Date: 19-11-2026 Short Description : BPSC Prosecution Officer Result 2026 for 300 Post : Bihar Public Service Commission (BPSC) Online Form 2026 | BPSC",
+   "sections": [
+    "results"
+   ],
+   "last_date": "20/03/2026"
+  },
+  "17360": {
+   "id": 17360,
+   "title": "ISRO VSSC Result 2026",
+   "link": "https://rojgarresult.com/isro-vssc/",
+   "date": "2026-11-19T15:15:58",
+   "modified": "2026-11-19T15:18:06",
+   "excerpt": "ISRO VSSC Various Post Result 2025 Post Update Date: 19-11-2026 Short Description: ISRO VSSC Result 2025: Indian Space Research Organization Official Notification is released and Result Now 19/11/2026 For 64 Post. ISRO V",
+   "sections": [
+    "results"
+   ],
+   "last_date": "16 June 2025",
+   "org": "Indian Space Research Organization",
+   "vacancy": "Total 64 Post"
+  },
+  "20007": {
+   "id": 20007,
+   "title": "UPPSC Assistant Teacher LT Grade Mains Result 2026 Music, Mathematics",
+   "link": "https://rojgarresult.com/uppsc-assistant-teacher-july-2025/",
+   "date": "2026-11-18T20:20:08",
+   "modified": "2026-11-18T20:25:56",
+   "excerpt": "UP LT Grade Assistant Teacher Mains Result 2026 Mathematics / Music Post Update Date: 18-11-2026 Short Description : UPPSC Assistant Teacher LT Grade Result 2026 : Uttar Pradesh Public Service Commission UPPSC Advt No A-",
+   "sections": [
+    "results"
+   ],
+   "last_date": "28/08/2025"
+  },
+  "22186": {
+   "id": 22186,
+   "title": "UPSC NDA I Result Marks 2026 for 394 Post",
+   "link": "https://rojgarresult.com/upsc-nda-i-exam-2026/",
+   "date": "2026-11-18T20:16:22",
+   "modified": "2026-11-18T20:19:21",
+   "excerpt": "UPSC NDA I Result marks 2026 Post Update Date: 18-11-2026 Short Description : UPSC NDA Result Marks 2026 | UPSC National Defence Academy (NDA) and Naval Academy (NA) Examination (I), 2026 is a prestigious national-level ",
+   "sections": [
+    "results"
+   ],
+   "last_date": "30/12/2025"
+  },
+  "33715": {
+   "id": 33715,
+   "title": "SBI Junior Associates Clerk Result 2026 | Mains Admit Card 2026 for 9124 Post",
+   "link": "https://rojgarresult.com/sbi-junior-associates-clerk-jca-2026/",
+   "date": "2026-11-18T20:15:56",
+   "modified": "2026-11-18T20:24:14",
+   "excerpt": "SBI JCA Recruitment 2026 Mains Admit Card for Junior Associates 9124 Post Post Update Date: 18-11-2026 Short Description : State Bank of India has released Admit Card for SBI Junior Associates Clerk in which there are 91",
+   "sections": [
+    "results"
+   ],
+   "org": "State Bank of India",
+   "vacancy": "9124 Post",
+   "last_date": "31/08/2026"
+  },
+  "19348": {
+   "id": 19348,
+   "title": "SSC CHSL 2025 Marks 2026",
+   "link": "https://rojgarresult.com/ssc-chsl-june-2025/",
+   "date": "2026-11-18T07:40:38",
+   "modified": "2026-11-18T07:43:41",
+   "excerpt": "SSC CHSL Final Result 2026 Post Update Date: 18-11-2026 Short Description : SSC CHSL 2025 Final Result 2026 : Staff Selection Commission SSC Official Notification is released and Online Form Now Started on 23 June 2025 t",
+   "sections": [
+    "results"
+   ],
+   "last_date": "18/07/2025",
+   "vacancy": "18/06/2026"
+  },
+  "23039": {
+   "id": 23039,
+   "title": "RRB Railway Group D Result 2026 | Score Card for 22195",
+   "link": "https://rojgarresult.com/rrb-group-d-2026/",
+   "date": "2026-11-16T19:50:22",
+   "modified": "2026-11-17T01:00:05",
+   "excerpt": "RRB Railway Group D CEN 09/2025 Result 2026 Post Update Date: 16-11-2026 Short Description : RRB Railway Group D Result 2026 will be released on the official website by the Railway Recruitment Board (RRB). Candidates who",
+   "sections": [
+    "results"
+   ],
+   "last_date": "09/03/2026"
+  },
+  "22472": {
+   "id": 22472,
+   "title": "UP Police Constable Score Card 2026 | Marks",
+   "link": "https://rojgarresult.com/up-police-constable-32679/",
+   "date": "2026-11-16T17:55:20",
+   "modified": "2026-11-16T18:00:03",
+   "excerpt": "UP Police Constable 2026 Score Card / Marks Post Update Date: 16-11-2026 Short Description : UP Police Constable Score Card / Marks 2026 Released on the official website of the Uttar Pradesh Police Recruitment & Promotio",
+   "sections": [
+    "results"
+   ],
+   "last_date": "30/01/2026"
+  },
+  "28434": {
+   "id": 28434,
+   "title": "UPCISB UP Cooperative Bank Various Post Typing Test Admit Card 2026 for 2085 Post",
+   "link": "https://rojgarresult.com/upcisb-up-cooperative-2026/",
+   "date": "2026-12-15T19:50:51",
+   "modified": "2026-12-15T19:53:20",
+   "excerpt": "UPCISB UP Cooperative Bank Recruitment 2026 Typing Test Admit Card Post Update Date: 15-12-2026 Short Description : UPCISB UP Cooperative Bank Various Post Admit Card 2026 Released on the official website of the Uttar Pr",
+   "sections": [
+    "admit"
+   ],
+   "org": "Uttar Pradesh Co-Operative Institutional Service Board",
+   "vacancy": "2085 Post",
+   "last_date": "15/05/2026"
+  },
+  "34667": {
+   "id": 34667,
+   "title": "IBPS RRB XV Gramin Bank Scale II and III Admit Card 2026",
+   "link": "https://rojgarresult.com/ibps-rrb-xv-2026/",
+   "date": "2026-12-15T16:50:37",
+   "modified": "2026-12-15T16:53:29",
+   "excerpt": "IBPS RRB 15th Gramin Bank Recruitment 2026 Scale – II and III Admit Card Post Update Date: 15-12-2026 Short Description : Institute of Banking Personal Selection (IBPS RRB) has released Admit Card for IBPS RRB XV Gramin ",
+   "sections": [
+    "admit"
+   ],
+   "org": "Institute of Banking Personal Selection (IBPS RRB)",
+   "vacancy": "13706 Post",
+   "last_date": "27/09/2026"
+  },
+  "30170": {
+   "id": 30170,
+   "title": "CISF ASI Paramedical Staff Exam City 2026",
+   "link": "https://rojgarresult.com/cisf-paramedical-staff-2026/",
+   "date": "2026-12-15T16:10:59",
+   "modified": "2026-12-15T16:15:59",
+   "excerpt": "CISF Recruitment 2026 Exam City for ASI Paramedical Staff 24 Post Post Update Date: 15-12-2026 Short Description : Central Industrial Security Force (CISF) has released notification for CISF Paramedical Staff in which th",
+   "sections": [
+    "admit"
+   ],
+   "org": "Central Industrial Security Force (CISF)",
+   "vacancy": "24 Post",
+   "last_date": "07/07/2026"
+  },
+  "32495": {
+   "id": 32495,
+   "title": "GATE 2027 Graduate Aptitude Test in Engineering Exam Schedule",
+   "link": "https://rojgarresult.com/gate-2027/",
+   "date": "2026-12-14T19:00:39",
+   "modified": "2026-12-14T19:06:51",
+   "excerpt": "IIT GATE Admission 2027 Exam Schedule Post Update Date: 14-12-2026 Short Description : Indian Institute of Technology IIT Madras has released the Information Brochure for Graduate Aptitude Test in Engineering GATE 2027. ",
+   "sections": [
+    "admit"
+   ],
+   "last_date": "05/10/2026 (Extended)"
+  },
+  "36142": {
+   "id": 36142,
+   "title": "National Insurance NICL AO Mains Admit Card 2026 for 321 Post",
+   "link": "https://rojgarresult.com/national-insurance-nicl-ao-2026/",
+   "date": "2026-12-14T18:50:36",
+   "modified": "2026-12-14T18:51:32",
+   "excerpt": "NICL Administrative Officer AO Recruitment 2026 Mains Admit Card : Out Post Update Date: 14-12-2026 Short Description : National Insurance NICL AO Admit Card 2026 Released on the official website of the National Insuranc",
+   "sections": [
+    "admit"
+   ],
+   "org": "National Insurance Company Limited",
+   "vacancy": "321 Post",
+   "last_date": "28/10/2026"
+  },
+  "36405": {
+   "id": 36405,
+   "title": "CWC Assistant Manager Admit Card 2026 for 327 Post",
+   "link": "https://rojgarresult.com/cwc-assistant-manager-2026/",
+   "date": "2026-12-14T08:50:18",
+   "modified": "2026-12-14T10:17:19",
+   "excerpt": "Central Warehousing Corporation Assistant Manager & Junior Executive Recruitment 2026 Admit Card for 327 Post Post Update Date: 14-12-2026 Short Description : Central Warehousing Corporation (CWC) has released notificati",
+   "sections": [
+    "admit"
+   ],
+   "org": "Central Warehousing Corporation",
+   "vacancy": "327 Post",
+   "last_date": "15/11/2026"
+  },
+  "35772": {
+   "id": 35772,
+   "title": "Railway RRB NTPC Graduate Level Exam City 2026 for 3548 Post",
+   "link": "https://rojgarresult.com/railway-rrb-ntpc-graduate-level-06-2026/",
+   "date": "2026-12-12T19:30:16",
+   "modified": "2026-12-13T00:25:48",
+   "excerpt": "Railway RRB NTPC Graduate Level CEN 06/2026: Exam City – OUT Post Update Date: 12-12-2026 Short Description : Railway Recruitment Board (RRB) has released RRB Railway NTPC Graduate Level Notification 2026 for in which th",
+   "sections": [
+    "admit"
+   ],
+   "org": "Railway Recruitment Board",
+   "vacancy": "3548 Post",
+   "last_date": "08/11/2026"
+  },
+  "36573": {
+   "id": 36573,
+   "title": "UPESSC UP TGT Exam City 2026 for 17735 Post",
+   "link": "https://rojgarresult.com/upessc-up-tgt-2026/",
+   "date": "2026-12-12T19:00:12",
+   "modified": "2026-12-12T22:25:47",
+   "excerpt": "UP TGT Teacher Recruitment 2026 Exam City for Trained Graduate Assistant Teacher 17735 Post Post Update Date: 12-12-2026 Short Description : UPESSC UP TGT Admit Card 2026 Released Soon on the official website of the Utta",
+   "sections": [
+    "admit"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+   "vacancy": "17735 Post",
+   "last_date": "28/11/2026 (Extended)"
+  },
+  "36146": {
+   "id": 36146,
+   "title": "Railway RRB NTPC Under Graduate 10+2 Application Status 2026",
+   "link": "https://rojgarresult.com/railway-rrb-ntpc-under-graduate-2026/",
+   "date": "2026-12-12T12:20:40",
+   "modified": "2026-12-12T12:26:40",
+   "excerpt": "RRB Railway NTPC 10+2 Under Graduate Recruitment 2026 Application Status for 1688 Post Post Update Date: 12-12-2026 Short Description : Railway Recruitment Board has released notification for Railway RRB NTPC Under Gradu",
+   "sections": [
+    "admit"
+   ],
+   "org": "Railway Recruitment Board",
+   "vacancy": "1688 Post",
+   "last_date": "15/11/2026"
+  },
+  "35535": {
+   "id": 35535,
+   "title": "UPESSC UP PGT Teacher Admit Card 2026 for 2607 Post",
+   "link": "https://rojgarresult.com/upessc-up-pgt-teacher-2026/",
+   "date": "2026-12-12T09:10:13",
+   "modified": "2026-12-12T14:25:35",
+   "excerpt": "UP PGT Teacher Recruitment 2026 Admit Card for Post Graduate Teacher 2607 Post Post Update Date: 12-12-2026 Short Description : Uttar Pradesh Education Service Selection Commission (UPESSC) has released notification for ",
+   "sections": [
+    "admit"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+   "vacancy": "2607 Post",
+   "last_date": "17/10/2026"
+  },
+  "34031": {
+   "id": 34031,
+   "title": "MPESB Primary and Secondary Teachers MSPSTET Admit Card 2026",
+   "link": "https://rojgarresult.com/mpesb-mspstet-2026/",
+   "date": "2026-12-11T20:50:03",
+   "modified": "2026-12-12T12:25:42",
+   "excerpt": "MPESB Middle School and Primary School Teacher MSPSTET 2026 Admit Card Post Update Date: 11-12-2026 Short Description : Madhya Pradesh Employees Selection Board (MPESB) has released notification for MPESB Primary and Sec",
+   "sections": [
+    "admit"
+   ],
+   "org": "Madhya Pradesh Employees Selection Board",
+   "vacancy": "No Post",
+   "last_date": "05/10/2026 (Extended)"
+  },
+  "36154": {
+   "id": 36154,
+   "title": "NTA CSIR UGC NET December 2026 Exam City Details",
+   "link": "https://rojgarresult.com/nta-csir-ugc-net-december-2026/",
+   "date": "2026-12-11T18:50:22",
+   "modified": "2026-12-12T12:26:32",
+   "excerpt": "NTA CSIR UGC NET Admit Card 2026 | December Examination Post Update Date: 11-12-2026 Short Description : NTA CSIR UGC NET December 2026 Admit Card Released Soon on the official website of the Council of Scientific & Indu",
+   "sections": [
+    "admit"
+   ],
+   "org": "Council of Scientific & Industrial Research CSIR",
+   "last_date": "05/11/2026"
+  },
+  "22647": {
+   "id": 22647,
+   "title": "UPPSC Swasthya Shiksha Adhikari & Other Post Exam City Details 2026",
+   "link": "https://rojgarresult.com/uppsc-advt-no-d-6-e-1-2025/",
+   "date": "2026-12-11T18:45:59",
+   "modified": "2026-12-11T19:10:12",
+   "excerpt": "UPPSC Swasthya Shiksha Adhikari SSA & Other Various Post Direct Recruitment 2025: Exam City Details for 2158 Post Post Update :09-12-2026 Short Description: UPPSC Various Post Direct (Advt No D-6/E-1/2025 ) Exam Date 202",
+   "sections": [
+    "admit"
+   ],
+   "last_date": "UR / EWS / OBC : 105/- SC / ST : 65/- PH : 25/- Pay the Exam Fee Through Online / Offline Fee Mode Only"
+  },
+  "29893": {
+   "id": 29893,
+   "title": "UPSSSC Auditor and Assistant Accountant Mains Exam City Details 2026 for 1957 Post",
+   "link": "https://rojgarresult.com/upsssc-auditor-and-assistant-accountant-2026/",
+   "date": "2026-12-11T18:05:02",
+   "modified": "2026-12-11T18:08:59",
+   "excerpt": "UPSSSC Auditor & Assistant Accountant Mains Exam City Details 2026 Post Date: 11-12-2026 Short Description : Uttar Pradesh Subordinate Service Selection Commission has released notification for UPSSSC Auditor and Assista",
+   "sections": [
+    "admit"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission",
+   "vacancy": "1957 Post",
+   "last_date": "03/08/2026"
+  },
+  "27303": {
+   "id": 27303,
+   "title": "UPSSSC Vidhan Bhavan Rakshak Guard Mains Exam City Details 2026 for 170 Post",
+   "link": "https://rojgarresult.com/upsssc-vidhan-bhavan-rakshak-2026/",
+   "date": "2026-12-11T18:00:01",
+   "modified": "2026-12-11T18:10:56",
+   "excerpt": "UPSSSC Vidhan Bhavan Guard and Fire Guard Rakshak 2026 Mains Exam City Details Post Update Date: 11-12-2026 Short Description : UPSSSC Vidhan Bhavan Rakshak Guard Eligibility Result 2026 | Uttar Pradesh Subordinate Servi",
+   "sections": [
+    "admit"
+   ],
+   "last_date": "29/06/2026"
+  },
+  "33679": {
+   "id": 33679,
+   "title": "UPSSSC Livestock Extension Officer Mains Exam City Details 2026 for 1251 Post",
+   "link": "https://rojgarresult.com/upsssc-livestock-extension-2026/",
+   "date": "2026-12-11T17:50:01",
+   "modified": "2026-12-11T17:57:28",
+   "excerpt": "UPSSSC Livestock Extension 2026 Mains Exam City Details for 1251 Post Post Update Date: 11-12-2026 Short Description : Uttar Pradesh Subordinate Service Selection Commission has released Eligibility Result for UPSSSC Liv",
+   "sections": [
+    "admit"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission",
+   "vacancy": "1251 Post",
+   "last_date": "29/09/2026"
+  },
+  "33865": {
+   "id": 33865,
+   "title": "UPSSSC Veterinary Pharmacist Mains Exam City Details 2026 for 1308 Post",
+   "link": "https://rojgarresult.com/upsssc-veterinary-pharmacist-2026/",
+   "date": "2026-12-11T17:35:10",
+   "modified": "2026-12-11T18:00:11",
+   "excerpt": "UPSSSC Recruitment 2026 Mains Exam City Details for Veterinary Pharmacist 1308 Post Post Date: 11-12-2026 Short Description : UPSSSC Veterinary Pharmacist Eligibility Result 2026 is Released on the official website of Ut",
+   "sections": [
+    "admit"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission",
+   "vacancy": "1308 Post",
+   "last_date": "05/10/2026"
+  },
+  "34977": {
+   "id": 34977,
+   "title": "UPSSSC Computer Cadre Mains Exam City Details 2026",
+   "link": "https://rojgarresult.com/upsssc-computer-cadre-2026/",
+   "date": "2026-12-11T17:34:39",
+   "modified": "2026-12-11T17:39:12",
+   "excerpt": "UPSSSC Advocate General’s Office Computer Cadre Recruitment 2026 Mains Exam City Details for 12 Post Post Update Date: 11-12-2026 Short Description : Uttar Pradesh Subordinate Service Selection Commission (UPSSSC) has re",
+   "sections": [
+    "admit"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission",
+   "vacancy": "12 Post",
+   "last_date": "28/09/2026"
+  },
+  "28999": {
+   "id": 28999,
+   "title": "CTET December 2026 Admit Card",
+   "link": "https://rojgarresult.com/ctet-september-2026/",
+   "date": "2026-12-11T17:00:18",
+   "modified": "2026-12-11T17:09:55",
+   "excerpt": "CTET September 2026 Admit Card Post Update Date: 11-12-2026 Short Description : CTET December 2026 has released the Admit Card for Central Teacher Eligibility Test for CTET 2026. Central Teacher Eligibility Test. Those C",
+   "sections": [
+    "admit"
+   ],
+   "last_date": "10/06/2026"
+  },
+  "34233": {
+   "id": 34233,
+   "title": "UPSC EPFO APFC Admit Card 2026",
+   "link": "https://rojgarresult.com/upsc-epfo-apfc-2026/",
+   "date": "2026-12-11T12:00:16",
+   "modified": "2026-12-11T17:13:43",
+   "excerpt": "UPSC EPFO Assistant Provident Fund Commissioner APFC Recruitment 2026 Admit Card : Out Post Update Date: 11-12-2026 Short Description : UPSC EPFO APFC Admit Card 2026 Released on the official website of the Union Public ",
+   "sections": [
+    "admit"
+   ],
+   "org": "Union Public Service Commission",
+   "vacancy": "80 Post",
+   "last_date": "14/09/2026"
+  },
+  "22797": {
+   "id": 22797,
+   "title": "Rajasthan RSSB LDC, Jr Assistant Typing Test Exam Schedule 2026 for 10644 Post",
+   "link": "https://rojgarresult.com/rajasthan-ldc-online-form/",
+   "date": "2026-12-10T18:20:19",
+   "modified": "2026-12-10T18:30:15",
+   "excerpt": "Rajasthan RSSB LDC / Jr Assistant Typing Test Exam Schedule 2026 – Out Post Update Date: 10-12-2026 Short Description: Rajasthan RSSB LDC, Jr Assistant Typing Test Exam Schedule 2026 is Released on the official website o",
+   "sections": [
+    "admit"
+   ]
+  },
+  "34610": {
+   "id": 34610,
+   "title": "Punjab and Haryana High Court Frash Interview Admit Card 2026",
+   "link": "https://rojgarresult.com/punjab-and-haryana-high-court-frash-2026/",
+   "date": "2026-12-08T13:30:30",
+   "modified": "2026-12-08T13:38:09",
+   "excerpt": "Punjab and Haryana High Court Frash Recruitment 2026 Interview Admit Card for 31 Post Post Update Date: 08-12-2026 Short Description : High Court of Punjab and Haryana (PHHC). has released notification for Punjab and Har",
+   "sections": [
+    "admit"
+   ],
+   "org": "Punjab and Haryana High Court PHHC",
+   "vacancy": "31 Post",
+   "last_date": "18/09/2026"
+  },
+  "36797": {
+   "id": 36797,
+   "title": "BEL Probationary Engineer Admit Card 2026 for 350 Post",
+   "link": "https://rojgarresult.com/bel-probationary-engineer-2026/",
+   "date": "2026-12-08T12:30:33",
+   "modified": "2026-12-08T12:39:19",
+   "excerpt": "Bharat Electronics Limited Probationary Engineer Electronics & Mechanical Recruitment 2026 Admit Card for 350 Post Post Update Date: 08-12-2026 Short Description : Bharat Electronics Limited (BEL) Recruitment 2026. Those",
+   "sections": [
+    "admit"
+   ],
+   "org": "Bharat Electronics Limited (BEL)",
+   "vacancy": "350 Post",
+   "last_date": "18/11/2026"
+  },
+  "36173": {
+   "id": 36173,
+   "title": "NTA UGC NET JRF December 2026 Admit Card",
+   "link": "https://rojgarresult.com/nta-ugc-net-jrf-december-2026/",
+   "date": "2026-12-08T12:00:42",
+   "modified": "2026-12-08T12:09:39",
+   "excerpt": "NTA UGC NET Admit Card 2026 Post Update Date: 08-12-2026 Short Description : NTA UGC NET Admit Card 2026 Released on the official website of the University Grant Commission (UGC). Candidates who applied for this Applicat",
+   "sections": [
+    "admit"
+   ],
+   "org": "University Grant Commission (UGC)",
+   "last_date": "31/10/2026"
+  },
+  "29523": {
+   "id": 29523,
+   "title": "RPSC School Lecturer Special Education Admit Card 2026 for 121 Post",
+   "link": "https://rojgarresult.com/rpsc-school-lecturer-special-education-2026/",
+   "date": "2026-12-07T19:40:32",
+   "modified": "2026-12-08T08:51:07",
+   "excerpt": "RPSC Recruitment 2026 Admit Card for School Lecturer Special Education 121 Post Post Update Date: 07-12-2026 Short Description : Rajasthan Public Service Commission has released notification for School Lecturer Special E",
+   "sections": [
+    "admit"
+   ],
+   "org": "Rajasthan Public Service Commission",
+   "vacancy": "121 Post",
+   "last_date": "30/06/2026"
+  },
+  "20715": {
+   "id": 20715,
+   "title": "BPSC AES Assistant Environmental Scientist Documents Notice 2026 Adv No 88/2025",
+   "link": "https://rojgarresult.com/bpsc-aes-2025/",
+   "date": "2026-12-07T17:50:58",
+   "modified": "2026-12-07T17:59:40",
+   "excerpt": "BPSC AES Assistant Environmental Scientist Documents Notice 2026 Post Date: 07-12-2026 Short Description: BPSC AES Recruitment 2025 Result : BPSC Assistant Environmental Scientist Online Form 2025, Notification has been ",
+   "sections": [
+    "admit"
+   ]
+  },
+  "27139": {
+   "id": 27139,
+   "title": "CRPF Constable Tradesman PET / PST Admit Card 2026 for 9175 Post",
+   "link": "https://rojgarresult.com/crpf-constable-tradesman-2026/",
+   "date": "2026-12-04T18:40:13",
+   "modified": "2026-12-05T18:10:34",
+   "excerpt": "CRPF Constable Tradesman Recruitment 2026 Admit Card for 9175 Post Post Update Date: 04-12-2026 Short Description : The Central Reserve Police Force (CRPF) has released the CRPF Constable Tradesman Recruitment 2026 notif",
+   "sections": [
+    "admit"
+   ],
+   "org": "Central Reserve Police Force",
+   "vacancy": "9175",
+   "qualification": "10th Pass",
+   "last_date": "19/05/2026"
+  },
+  "15309": {
+   "id": 15309,
+   "title": "Bihar Board Time Table 2027 | 10th 12th OUT",
+   "link": "https://rojgarresult.com/bihar-board-time-table/",
+   "date": "2026-12-03T18:25:42",
+   "modified": "2026-12-03T18:27:22",
+   "excerpt": "BSEB Time Table 2027 OUT for High School, Intermediate Post Update Date: 03-12-2026 Short Details: Bihar Board Time Table 2027 Released : Bihar Board Class 10th & 12th Exam Date Released 01 February 2027 to 26 February 2",
+   "sections": [
+    "admit"
+   ],
+   "org": "Bihar School Examination Board BSEB"
+  },
+  "35272": {
+   "id": 35272,
+   "title": "MPESB MP Police Constable Admit Card 2026 for 7500 Post",
+   "link": "https://rojgarresult.com/mpesb-constable-2026/",
+   "date": "2026-12-03T06:45:36",
+   "modified": "2026-12-03T17:03:36",
+   "excerpt": "MPESB MP Police Constable General Duty GD Recruitment 2026 Admit Card for 7500 Post Post Update Date: 03-12-2026 Short Description : MPESB MP Police Constable GD Admit Card 2026 Released on the official website of the Ma",
+   "sections": [
+    "admit"
+   ],
+   "org": "Madhya Pradesh Employees Selection Board",
+   "vacancy": "7500 Post",
+   "last_date": "06/10/2026"
+  },
+  "27041": {
+   "id": 27041,
+   "title": "UPSSSC Excise Constable PET Admit Card 2026",
+   "link": "https://rojgarresult.com/upsssc-excise-constable-2026/",
+   "date": "2026-12-02T17:55:49",
+   "modified": "2026-12-02T17:59:06",
+   "excerpt": "UPSSSC Excise Constable Recruitment 2026: PET Admit Card Details for 722 Post Post Update Date: 02-12-2026 Short Description : Uttar Pradesh Subordinate Service Selection Commission (UPSSSC) Has Released UPSSSC Excise Co",
+   "sections": [
+    "admit"
+   ],
+   "last_date": "24/06/2026"
+  },
+  "32827": {
+   "id": 32827,
+   "title": "SPMCIL Assistant Manager Admit Card 2026",
+   "link": "https://rojgarresult.com/spmcil-assistant-manager-2026/",
+   "date": "2026-12-02T14:15:00",
+   "modified": "2026-12-02T14:18:21",
+   "excerpt": "SPMCIL Recruitment 2026 Admit Card for Assistant Manager 24 Post Post Date: 02-12-2026 Short Description : Security Printing & Minting Corporation of India Limited (SPMCIL) has released notification for SPMCIL Assistant ",
+   "sections": [
+    "admit"
+   ],
+   "org": "Security Printing & Minting Corporation of India Limited (SPMCIL)",
+   "vacancy": "24 Post",
+   "last_date": "24/08/2026"
+  },
+  "35504": {
+   "id": 35504,
+   "title": "UKSSSC Scaler Group C Admit Card 2026",
+   "link": "https://rojgarresult.com/uksssc-scaler-2026/",
+   "date": "2026-12-02T14:00:56",
+   "modified": "2026-12-02T14:10:09",
+   "excerpt": "UKSSSC Group C Scaler Recruitment 2026 Admit Card for 200 Post Post Update Date: 02-12-2026 Short Description : Uttarakhand Subordinate Service Selection Commission (UKSSSC) has released notification for UKSSSC Scaler Gr",
+   "sections": [
+    "admit"
+   ],
+   "org": "Uttarakhand Subordinate Service Selection Commission",
+   "vacancy": "200 Post",
+   "last_date": "22/10/2026"
+  },
+  "23646": {
+   "id": 23646,
+   "title": "HSSC CET Group C Post Exam Notice 2026 Re Open",
+   "link": "https://rojgarresult.com/hssc-cet-group-c-2026/",
+   "date": "2026-12-02T10:35:29",
+   "modified": "2026-12-02T10:49:03",
+   "excerpt": "HSSC Haryana CET Group C Post Recruitment 2026 : Apply Exam Notice for 4227 Post Re-Open Post Update Date: 02-12-2026 Short Description: HSSC Haryana CET Group C Post Recruitment 2026 Apply Online Form : Online applicati",
+   "sections": [
+    "admit"
+   ],
+   "last_date": "Other State Category 0/- General / OBC / EWS: 0/- SC / ST : 0/- No Application Fees for All Candidates"
+  },
+  "23651": {
+   "id": 23651,
+   "title": "HSSC CET Stenographer Skill Test Exam Notice 2026",
+   "link": "https://rojgarresult.com/hssc-cet-stenographer-2026/",
+   "date": "2026-12-02T10:25:23",
+   "modified": "2026-12-02T10:38:13",
+   "excerpt": "Haryana HSSC Stenographer Advt No 03/2026 Various Post Recruitment 2026 Skill Test Exam Notice for 1952 Post Post Update Date: 02-12-2026 Short Description: HSSC Haryana CET Stenographer Recruitment 2026 Apply Online For",
+   "sections": [
+    "admit"
+   ],
+   "last_date": "Other State Category 0/- General / OBC / EWS: 0/- SC / ST : 0/- No Application Fees for All Candidates"
+  },
+  "30705": {
+   "id": 30705,
+   "title": "Haryana HSSC Group D CET Exam Notice 2026",
+   "link": "https://rojgarresult.com/hssc-group-d-cet-2026/",
+   "date": "2026-12-02T10:05:01",
+   "modified": "2026-12-02T10:19:16",
+   "excerpt": "Haryana Staff Selection Commission HSSC 10+2 Common Eligibility Test CET 2026 Exam Notice Post Update Date: 02-12-2026 Short Description :Haryana Staff Selection Commission (HSSC) has released the Common Eligibility Test",
+   "sections": [
+    "admit"
+   ],
+   "last_date": "05/07/2026 Extended"
+  },
+  "34481": {
+   "id": 34481,
+   "title": "HPPSC HPAS Admit Card 2026",
+   "link": "https://rojgarresult.com/hppsc-hpas-2026/",
+   "date": "2026-12-01T18:40:28",
+   "modified": "2026-12-01T18:46:42",
+   "excerpt": "HPPSC HPAS Recruitment 2026 Admit Card for 22 Post Post Update Date: 01-12-2026 Short Description : HPPSC HPAS Admit Card 2026 Released on the official website of the Himachal Pradesh Public Service Commission. Candidate",
+   "sections": [
+    "admit"
+   ],
+   "org": "Himachal Pradesh Public Service Commission",
+   "vacancy": "22 Post",
+   "last_date": "22/09/2026"
+  },
+  "33250": {
+   "id": 33250,
+   "title": "RCFL Management Trainee Admit Card 2026",
+   "link": "https://rojgarresult.com/rcfl-management-trainee-2026/",
+   "date": "2026-12-01T16:44:16",
+   "modified": "2026-12-01T18:25:07",
+   "excerpt": "RCFL Management Trainee Recruitment 2026 Admit Card for 94 Post Post Update Date: 01-12-2026 Short Description : RCFL Management Trainee Admit Card 2026 Released on the official website of the Rashtriya Chemicals and Fer",
+   "sections": [
+    "admit"
+   ],
+   "org": "Rashtriya Chemicals and Fertilizers Limited",
+   "vacancy": "94 Post",
+   "last_date": "24/08/2026"
+  },
+  "34799": {
+   "id": 34799,
+   "title": "NTA RIMCEE 2027 Admit Card",
+   "link": "https://rojgarresult.com/nta-rimcee-2027/",
+   "date": "2026-12-01T10:30:05",
+   "modified": "2026-12-01T11:53:04",
+   "excerpt": "Rashtriya Indian Military College Entrance Examination RIMCEE Class VIII Admissions 2027 : Admit Card Details Post Update Date: 01-12-2026 Short Description : National Testing Agency NTA Rashtriya Indian Military College",
+   "sections": [
+    "admit"
+   ],
+   "last_date": "30/09/2026"
+  },
+  "36064": {
+   "id": 36064,
+   "title": "Delhi DSSSB Various Post Vacancy Increase 2026 for 927 Post",
+   "link": "https://rojgarresult.com/delhi-dsssb-various-post-adv-no-04-2026/",
+   "date": "2026-11-30T18:10:19",
+   "modified": "2026-12-01T00:25:09",
+   "excerpt": "DSSSB Recruitment 2026 Vacancy Increase for 04/2026 for 927 Post Post Update Date: 30-11-2026 Short Description : Delhi Subordinate Services Selection Board (DSSSB) has released notification for DSSSB Various Post in whi",
+   "sections": [
+    "admit"
+   ],
+   "org": "Delhi Subordinate Services Selection Board (DSSSB)",
+   "vacancy": "927 Post",
+   "last_date": "04/11/2026"
+  },
+  "35128": {
+   "id": 35128,
+   "title": "SSC CHSL 10+2 Admit Card 2026 for 2536 Post",
+   "link": "https://rojgarresult.com/ssc-chsl-2026/",
+   "date": "2026-11-30T13:24:11",
+   "modified": "2026-11-30T13:27:20",
+   "excerpt": "SSC 10+2 CHSL Recruitment 2026 Admit Card Post Update Date: 30-11-2026 Short Description : SSC CHSL Admit Card 2026 Released on the official website of the Staff Selection Commission (SSC). Candidates who applied for thi",
+   "sections": [
+    "admit"
+   ],
+   "org": "Staff Selection Commission (SSC)",
+   "vacancy": "2536 Post",
+   "last_date": "07/10/2026"
+  },
+  "31405": {
+   "id": 31405,
+   "title": "UPSSSC PET Revised Answer Key 2026 | Preliminary Eligibility Test",
+   "link": "https://rojgarresult.com/upsssc-pet-2026/",
+   "date": "2026-12-15T18:30:48",
+   "modified": "2026-12-15T18:35:51",
+   "excerpt": "UPSSSC Preliminary Eligibility Test PET Exam Revised Answer Key 2026 Post Update Date: 15-11-2026 Short Description : UPSSSC PET Result 2026 is Released Soon on the official website of Uttar Pradesh Subordinate Service S",
+   "sections": [
+    "answer"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission",
+   "vacancy": "NA",
+   "last_date": "07/09/2026 (Extended)"
+  },
+  "35326": {
+   "id": 35326,
+   "title": "SSC CPO SI Answer Key 2026 for 1871 Post",
+   "link": "https://rojgarresult.com/ssc-cpo-si-2026/",
+   "date": "2026-12-15T18:20:30",
+   "modified": "2026-12-15T18:44:37",
+   "excerpt": "SSC Sub Inspector CPO SI Paper-1 Answer Key 2026 for 1871 Post Post Update Date: 15-12-2026 Short Description : Staff Selection Commission has released the SSC CPO SI Answer Key 2027 for 1871 Posts. Candidates who applie",
+   "sections": [
+    "answer"
+   ],
+   "org": "Staff Selection Commission",
+   "vacancy": "1871 Post",
+   "last_date": "30/09/2026"
+  },
+  "23758": {
+   "id": 23758,
+   "title": "NCL Assistant Foreman Re-Exam Answer Key 2026",
+   "link": "https://rojgarresult.com/ncl-assistant-foreman-2026/",
+   "date": "2026-12-15T15:25:19",
+   "modified": "2026-12-15T15:31:27",
+   "excerpt": "NCL Northern Coalfield Limited Recruitment 2026: Re-Exam Answer Key for 270 Post Post Update Date: 15-12-2026 Short Description: Northern Coalfield Limited (NCL) has released the NCL invites online applications from Indi",
+   "sections": [
+    "answer"
+   ]
+  },
+  "36513": {
+   "id": 36513,
+   "title": "BHEL Artisan Answer Key 2026 for 660 Post",
+   "link": "https://rojgarresult.com/bhel-artisan-2026/",
+   "date": "2026-12-15T11:00:10",
+   "modified": "2026-12-15T11:03:19",
+   "excerpt": "Bharat Heavy Electricals Limited BHEL Artisan Recruitment 2026 Answer Key for 660 Post Post Update Date: 15-12-2026 Short Description : Bharat Heavy Electricals Limited (BHEL) has released notification for BHEL Artisan P",
+   "sections": [
+    "answer"
+   ],
+   "org": "Bharat Heavy Electricals Limited",
+   "vacancy": "660 Post",
+   "last_date": "18/11/2026"
+  },
+  "21204": {
+   "id": 21204,
+   "title": "Bihar SSC BSSC Stenographer Exam Answer Key 2026 for 432 Post",
+   "link": "https://rojgarresult.com/bssc-stenographer-432-post/",
+   "date": "2026-12-14T16:40:03",
+   "modified": "2026-12-14T16:46:47",
+   "excerpt": "Bihar SSC Office Stenographer Answer Key 2026 for 432 Post Post Update Date: 14-12-2026 Short Description: Bihar BSSC Stenographer Recruitment 2025 Exam Notice 2026 : Bihar Staff Selection Commission Bihar BSSC Stenograp",
+   "sections": [
+    "answer"
+   ]
+  },
+  "34559": {
+   "id": 34559,
+   "title": "ISRO ICRB Scientist Engineer SC Final Answer Key 2026",
+   "link": "https://rojgarresult.com/isro-icrb-scientist-engineer-sc-2026/",
+   "date": "2026-12-14T16:00:46",
+   "modified": "2026-12-14T16:06:04",
+   "excerpt": "ISRO ICRB Scientist Engineer Recruitment 2026 Final Answer Key for 175 Post Post Update Date: 28-08-2026 Short Description : Indian Space Research Organization (ISRO) Centralised Recruitment Board ICRB has released Scien",
+   "sections": [
+    "answer"
+   ],
+   "org": "Indian Space Research Organization (ISRO) Centralised Recruitment Board ICRB",
+   "vacancy": "175 Post",
+   "last_date": "16/09/2026"
+  },
+  "29739": {
+   "id": 29739,
+   "title": "Allahabad High Court ARO, RO, & Computer Assistant Answer Key 2026",
+   "link": "https://rojgarresult.com/allahabad-high-court-aro-ro-2026/",
+   "date": "2026-12-14T10:40:36",
+   "modified": "2026-12-14T11:57:14",
+   "excerpt": "Allahabad High Court RO ARO Answer Key 2026 Post Update Date: 14-12-2026 Short Description : Allahabad High Court (AHC) has released Answer Key 2026 and Exam Schedule for AHC ARO, RO & Computer Assistant in which there a",
+   "sections": [
+    "answer"
+   ],
+   "org": "Allahabad High Court",
+   "vacancy": "543 Post",
+   "last_date": "21/06/2026"
+  },
+  "31168": {
+   "id": 31168,
+   "title": "UPPSC Pre Answer Key 2026 for 500 Post",
+   "link": "https://rojgarresult.com/uppsc-pre-2026/",
+   "date": "2026-12-12T17:35:42",
+   "modified": "2026-12-12T17:56:54",
+   "excerpt": "UPPSC PCS Pre 2026 Answer Key – Out Post Update Date: 12-12-2026 Short Description : Uttar Pradesh Public Service Commission has released Soon the UPPSC PCS Pre Answer Key 2026 for 500 Posts. Candidates who applied for t",
+   "sections": [
+    "answer"
+   ],
+   "org": "Uttar Pradesh Public Service Commission",
+   "vacancy": "500 Post",
+   "last_date": "03/08/2026"
+  },
+  "33048": {
+   "id": 33048,
+   "title": "CLAT Admission 2027 Answer Key",
+   "link": "https://rojgarresult.com/clat-2026/",
+   "date": "2026-12-10T09:20:24",
+   "modified": "2026-12-10T09:44:04",
+   "excerpt": "CLAT Common Law Admission Answer Key 2027 Post Update Date: 10-12-2026 Short Description : Consortium of National Law Universities has released the online application for admission 2026 will start from 03 August 2026 and",
+   "sections": [
+    "answer"
+   ],
+   "last_date": "31/10/2026"
+  },
+  "34826": {
+   "id": 34826,
+   "title": "SSC JE Junior Engineer Paper I Telecommunication Answer Key 2026 for 1748 Post",
+   "link": "https://rojgarresult.com/ssc-je-junior-engineer-2026/",
+   "date": "2026-12-09T18:15:58",
+   "modified": "2026-12-09T19:14:08",
+   "excerpt": "SBI JE Recruitment 2026 Telecommunication Answer Key for Junior Engineer 1748 Post Post Update Date: 09-12-2026 Short Description : SSC JE Junior Engineer Answer Key 2026 Released Soon on the official website of the Staf",
+   "sections": [
+    "answer"
+   ],
+   "org": "Staff Selection Commission",
+   "vacancy": "1748 Post",
+   "last_date": "22/09/2026"
+  },
+  "29147": {
+   "id": 29147,
+   "title": "NFL Management Trainee Answer Key 2026",
+   "link": "https://rojgarresult.com/nfl-management-trainee-2026/",
+   "date": "2026-12-09T12:00:33",
+   "modified": "2026-12-09T12:07:46",
+   "excerpt": "NFL Recruitment 2026 Answer Key for Management Trainee MT 21 Post Post Update Date: 09-12-2026 Short Description : National Fertilizer Limited NFL has released the Management Trainee MT 2026 Exam Notification. Those Cand",
+   "sections": [
+    "answer"
+   ],
+   "org": "National Fertilizer Limited NFL",
+   "vacancy": "21 Post",
+   "last_date": "12/06/2026"
+  },
+  "36457": {
+   "id": 36457,
+   "title": "Supreme Court of India Court Master Answer Key 2026",
+   "link": "https://rojgarresult.com/supreme-court-of-india-court-master-2026/",
+   "date": "2026-12-09T08:50:44",
+   "modified": "2026-12-09T08:54:12",
+   "excerpt": "Supreme Court of India SCI Court Master Recruitment 2026 Answer Key Post Update Date: 09-12-2026 Short Description : Supreme Court of India (SCI) has released notification for Court Master in which there are 20 Post . El",
+   "sections": [
+    "answer"
+   ],
+   "org": "Supreme Court of India (SCI)",
+   "vacancy": "20 Post",
+   "last_date": "15/11/2026"
+  },
+  "36278": {
+   "id": 36278,
+   "title": "Supreme Court of India Senior Personal Assistant SPA Answer Key 2026",
+   "link": "https://rojgarresult.com/sca-senior-personal-assistant-oct26/",
+   "date": "2026-12-08T17:50:47",
+   "modified": "2026-12-08T17:51:50",
+   "excerpt": "Supreme Court of India SCI SPA Recruitment 2026 Answer Key for 65 Post Post Update Date: 08-12-2026 Short Description : Supreme Court of India Senior Personal Assistant SPA Admit Card 2026 Released on the official websit",
+   "sections": [
+    "answer"
+   ],
+   "org": "Supreme Court of India (SCI)",
+   "vacancy": "65 Post (Tentative)",
+   "last_date": "10/11/2026"
+  },
+  "33793": {
+   "id": 33793,
+   "title": "Bihar STET Answer Key 2026 | Teacher Eligibility Test",
+   "link": "https://rojgarresult.com/bihar-stet-2026/",
+   "date": "2026-12-08T16:30:57",
+   "modified": "2026-12-08T16:38:51",
+   "excerpt": "Bihar BSEB State Teacher Eligibility Test STET 2026 Answer Key: Out Post Update Date: 08-12-2026 Short Description : Bihar STET Answer Key 2026 | Teacher Eligibility Test Released Soon: The Bihar School Examination Board",
+   "sections": [
+    "answer"
+   ],
+   "org": "Bihar School Examination Board (BESB)",
+   "last_date": "22/09/2026"
+  },
+  "33651": {
+   "id": 33651,
+   "title": "GIMS Staff Nurse Answer Key 2026 for 100 Post",
+   "link": "https://rojgarresult.com/gims-staff-nurse-2026/",
+   "date": "2026-12-08T12:50:41",
+   "modified": "2026-12-08T12:51:44",
+   "excerpt": "GIMS Staff Nurse Recruitment 2026 Answer Key for 100 Post Post Update Date: 08-12-2026 Short Description : Government Institute of Medical Sciences (GIMS) has released notification for GIMS Staff Nurse in which there are",
+   "sections": [
+    "answer"
+   ],
+   "org": "Government Institute of Medical Sciences (GIMS)",
+   "vacancy": "100 Post",
+   "last_date": "07/10/2026"
+  },
+  "35180": {
+   "id": 35180,
+   "title": "RRB Railway Paramedical Answer Key 2026 for 590 Post",
+   "link": "https://rojgarresult.com/rrb-railway-paramedical-2026/",
+   "date": "2026-12-08T11:15:42",
+   "modified": "2026-12-08T11:17:13",
+   "excerpt": "RRB Railway Paramedical Recruitment 2026 Answer Key for 590 Post Post Update Date: 08-12-2026 Short Description : RRB Railway Paramedical Answer Key 2026 Released on the official website of the Railway Recruitment Board.",
+   "sections": [
+    "answer"
+   ],
+   "org": "Railway Recruitment Board",
+   "vacancy": "590 Post",
+   "last_date": "14/10/2026"
+  },
+  "36087": {
+   "id": 36087,
+   "title": "Supreme Court of India Junior Court Assistant Revised Answer Key 2026 for 250 Post",
+   "link": "https://rojgarresult.com/supreme-court-of-india-jca-oct26/",
+   "date": "2026-12-07T18:00:21",
+   "modified": "2026-12-07T18:11:05",
+   "excerpt": "SCI Junior Court Assistant JCA Recruitment 2026 Revised Answer Key 2026 Post Update Date: 14-11-2026 Short Description : Supreme Court of India (SCI) has released notification for Junior Court Assistant in which there ar",
+   "sections": [
+    "answer"
+   ],
+   "org": "Supreme Court of India (SCI)",
+   "vacancy": "250 Post",
+   "last_date": "28/10/2026"
+  },
+  "35423": {
+   "id": 35423,
+   "title": "NCRTC Various Post Answer Key 2026",
+   "link": "https://rojgarresult.com/ncrtc-various-post-2026/",
+   "date": "2026-12-07T12:30:50",
+   "modified": "2026-12-07T12:36:13",
+   "excerpt": "NCRTC Operations & Maintenance Staff Various Post Recruitment 2026 Answer Key Post Update Date: 07-12-2026 Short Description : National Capital Region Transport Corporation (NCRTC) has released notification for NCRTC Ope",
+   "sections": [
+    "answer"
+   ],
+   "org": "National Capital Region Transport Corporation",
+   "vacancy": "90 Post",
+   "last_date": "09/10/2026"
+  },
+  "20186": {
+   "id": 20186,
+   "title": "BSF Constable Tradesman CBT Exam Answer Key 2026 for 3588 Post",
+   "link": "https://rojgarresult.com/bsf-constable-tradesman-july-2025/",
+   "date": "2026-12-07T10:18:45",
+   "modified": "2026-12-07T10:22:49",
+   "excerpt": "Border Security Force BSF Constable Tradesman CBT Exam Answer Key 2026 Post Update Date: 07-12-2026 Short Description: Border Security Force BSF Constable Tradesman (Male & Female) Recruitment 2025 : BSF Constable Trades",
+   "sections": [
+    "answer"
+   ]
+  },
+  "29662": {
+   "id": 29662,
+   "title": "Rajasthan RPSC RAS Pre Answer Key 2026 for 607 Post",
+   "link": "https://rojgarresult.com/rajasthan-rpsc-ras-2026/",
+   "date": "2026-12-06T20:15:03",
+   "modified": "2026-12-06T20:20:28",
+   "excerpt": "RPSC RAS State Service Exam 2026 Pre Answer Key : Out Post Update Date: 06-12-2026 Short Description : Rajasthan RPSC RAS Pre Answer Key 2026 | Rajasthan Public Service Commission has released notification for RPSC RAS P",
+   "sections": [
+    "answer"
+   ],
+   "org": "Rajasthan Public Service Commission",
+   "vacancy": "607 Post",
+   "last_date": "03/07/2026"
+  },
+  "31087": {
+   "id": 31087,
+   "title": "Rajasthan RSSB CET Senior Secondary Answer Key 2026",
+   "link": "https://rojgarresult.com/rssb-cet-2026/",
+   "date": "2026-12-05T18:30:23",
+   "modified": "2026-12-05T18:33:55",
+   "excerpt": "RSSB Common Eligibility Test CET Senior Secondary Level 2026 Answer Key Release Post Update Date: 05-12-2026 Short Description : Rajasthan Staff Selection Board (RSSB) has released the Common Eligibility Test CET 2026 Ex",
+   "sections": [
+    "answer"
+   ],
+   "last_date": "23/07/2026"
+  },
+  "9936": {
+   "id": 9936,
+   "title": "SSC CPO SI 2025 Tier II Answer Key 2026",
+   "link": "https://rojgarresult.com/ssc-cpo-si-result/",
+   "date": "2026-12-04T18:10:58",
+   "modified": "2026-12-04T18:20:54",
+   "excerpt": "SSC Sub Inspector CAPF CPO SI 2025 Tier – 2 Answer Key 2026 Post Update Date: 04-12-2026 Short Description : SSC CPO SI Tier – 2 Answer Key 2026 : The result for the 2026 recruitment conducted by the SSC CPO SI has been ",
+   "sections": [
+    "answer"
+   ],
+   "org": "Staff Selection Commission"
+  },
+  "15911": {
+   "id": 15911,
+   "title": "CISF Constable Driver Answer Key 2026",
+   "link": "https://rojgarresult.com/cisf-constable-driver-2025/",
+   "date": "2026-12-04T10:02:38",
+   "modified": "2026-12-04T10:12:58",
+   "excerpt": "CISF Constable / Driver (DCPO) 2025 Answer Key for 1124 Post Post Update Date: 04-12-2026 Short Description: CISF Constable Driver Admit Card 2025: Central Industrial Security Force Official Notification is released and ",
+   "sections": [
+    "answer"
+   ],
+   "last_date": "04 March 2025"
+  },
+  "14426": {
+   "id": 14426,
+   "title": "CISF Constable Fire Answer Key 2026",
+   "link": "https://rojgarresult.com/cisf-constable-fire-admit-card/",
+   "date": "2026-12-04T10:01:38",
+   "modified": "2026-12-04T10:12:10",
+   "excerpt": "CISF Constable Fire 2024 CBT Answer Key Post Update Date: 04-12-2026 Short Description : CISF Constable Fire Answer Key 2026 has been Released by the Central Industrial Security Force on its official website @ https://ci",
+   "sections": [
+    "answer"
+   ],
+   "org": "Central Industrial Security Force"
+  },
+  "16889": {
+   "id": 16889,
+   "title": "CISF Constable Tradesman CBT Answer Key 2026",
+   "link": "https://rojgarresult.com/cisf-constable-tradesman/",
+   "date": "2026-12-04T10:00:11",
+   "modified": "2026-12-04T10:11:08",
+   "excerpt": "CISF Constable Tradesman 2025 Answer Key 2026 Post Update Date: 04-12-2026 Short Description: CISF Constable Tradesman Answer Key 2026: Central Industrial Security Force has announced recruitment for 1048 Posts of CISF C",
+   "sections": [
+    "answer"
+   ],
+   "last_date": "03 April 2025"
+  },
+  "33059": {
+   "id": 33059,
+   "title": "IIM CAT Answer Key 2026",
+   "link": "https://rojgarresult.com/iim-cat-2026/",
+   "date": "2026-12-03T15:22:08",
+   "modified": "2026-12-03T15:24:47",
+   "excerpt": "IIM Common Admission Test CAT Admission 2026 Answer Key Post Update Date: 03-12-2026 Short Description : IIM Indian Institute of Management IIM has released Common Admission Test CAT Admit Card 2026. Those candidates who",
+   "sections": [
+    "answer"
+   ],
+   "last_date": "22/09/2026 (Extended)"
+  },
+  "34181": {
+   "id": 34181,
+   "title": "AIBE All India Bar Exam XXII Answer Key 2026",
+   "link": "https://rojgarresult.com/aibe-xxii-2026/",
+   "date": "2026-12-02T19:15:36",
+   "modified": "2026-12-03T10:34:34",
+   "excerpt": "All India Bar Examination AIBE 22th 2026 Answer Key Post Update Date: 02-12-2026 Short Description : All India Bar Exam (AIBE) has released Answer Key for AIBE All India Bar Exam XXII in which there are Bar Examination .",
+   "sections": [
+    "answer"
+   ],
+   "last_date": "27/10/2026"
+  },
+  "35288": {
+   "id": 35288,
+   "title": "UKPSC Upper PCS Pre Answer Key 2026",
+   "link": "https://rojgarresult.com/ukpsc-upper-pcs-2026/",
+   "date": "2026-12-01T12:20:55",
+   "modified": "2026-12-01T17:37:55",
+   "excerpt": "UKPSC Combined State Civil/Upper Subordinate Services Answer Key 2026 Post Update Date: 01-12-2026 Short Description : UKPSC Upper PCS Pre Uttarakhand Combined State Civil/Upper Subordinate Services Admit Card 2026 Relea",
+   "sections": [
+    "answer"
+   ],
+   "org": "Uttarakhand Public Service Commission",
+   "vacancy": "67 Post",
+   "last_date": "29/09/2026"
+  },
+  "37434": {
+   "id": 37434,
+   "title": "UPSSSC Moharir 2022 Answer Key 2026 for 92 Post",
+   "link": "https://rojgarresult.com/upsssc-moharir-07-2022/",
+   "date": "2026-11-30T18:55:10",
+   "modified": "2026-11-30T19:00:05",
+   "excerpt": "UPSSSC Recruitment 2022 Answer Key for Moharir 92 Post Post Update Date: 30-11-2026 Short Description : UPSSSC Moharir Exam City 2022 | Uttar Pradesh Subordinate Service Selection Commission (UPSSSC) Uttar Pradesh Subord",
+   "sections": [
+    "answer"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission (UPSSSC)",
+   "vacancy": "92 Post",
+   "last_date": "18/11/2022"
+  },
+  "29093": {
+   "id": 29093,
+   "title": "UPSSSC Cane Supervisor Answer Key 2026 for 1182 Post",
+   "link": "https://rojgarresult.com/upsssc-cane-supervisor-2026/",
+   "date": "2026-11-30T18:50:53",
+   "modified": "2026-11-30T18:56:23",
+   "excerpt": "UPSSSC Recruitment 2026 Answer Key for Cane Supervisor 1182 Post Post Update Date: 30-11-2026 Short Description : UPSSSC Cane Supervisor Exam City 2026 | Uttar Pradesh Subordinate Service Selection Commission (UPSSSC) ha",
+   "sections": [
+    "answer"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission (UPSSSC)",
+   "vacancy": "1182 Post",
+   "last_date": "28/07/2026"
+  },
+  "34711": {
+   "id": 34711,
+   "title": "CONCOR MT Assistant Officer Answer Key 2026",
+   "link": "https://rojgarresult.com/concor-mt-assistant-officer-2026/",
+   "date": "2026-11-26T17:20:52",
+   "modified": "2026-11-27T18:06:31",
+   "excerpt": "CONCOR Management Trainee MT Assistant Officer AO Recruitment 2026 Answer Key for 77 Post Post Update Date: 26-11-2026 Short Description : Container Corporation of India Limited (CONCOR). has released Exam Notice for MT ",
+   "sections": [
+    "answer"
+   ],
+   "org": "Container Corporation of India Limited CONCOR (Indian Railway)",
+   "vacancy": "77 Post",
+   "last_date": "30/09/2026"
+  },
+  "33914": {
+   "id": 33914,
+   "title": "MP High Court Assistant Grade III Answer Key 2026 for 1174 Post",
+   "link": "https://rojgarresult.com/mp-high-court-assistant-grade-iii-2026/",
+   "date": "2026-11-25T19:40:10",
+   "modified": "2026-11-25T19:46:01",
+   "excerpt": "MP High Court Assistant Recruitment 2026: Answer Key Out Post Update Date: 25-11-2026 Short Description: High Court of Madhya Pradesh (MPHC) has released notification for MP High Court Assistant Grade III in which there ",
+   "sections": [
+    "answer"
+   ],
+   "org": "High Court of Madhya Pradesh, Jabalpur",
+   "vacancy": "1174 Post",
+   "last_date": "30/09/2026"
+  },
+  "11956": {
+   "id": 11956,
+   "title": "DSSSB Answer Key 2026 for Various Post",
+   "link": "https://rojgarresult.com/dsssb-answer-key/",
+   "date": "2026-11-24T18:30:39",
+   "modified": "2026-11-24T18:37:48",
+   "excerpt": "Delhi DSSSB Answer Key 2026 Post Update Date: 14-09-2026 Short Details: DSSSB Answer Key 2026: Delhi Subordinate Services Selection Board DSSSB Answer Key 2026 has been released on the website @https://dsssb.delhi.gov.in",
+   "sections": [
+    "answer"
+   ],
+   "org": "Delhi Subordinate Services Selection Board"
+  },
+  "27530": {
+   "id": 27530,
+   "title": "UPSSSC Havaldar Instructor Answer Key 2026 for 209 Post",
+   "link": "https://rojgarresult.com/upsssc-havaldar-instructor-2026/",
+   "date": "2026-11-24T17:14:53",
+   "modified": "2026-11-24T17:24:52",
+   "excerpt": "UPSSSC Havaldar Instructor Recruitment 2026: Answer Key for 209 Post Post Update Date: 24-11-2026 Short Description : UPSSSC Havaldar Instructor Admit Card 2026 is released on the official website of Uttar Pradesh Subord",
+   "sections": [
+    "answer"
+   ],
+   "last_date": "09/07/2026"
+  },
+  "27537": {
+   "id": 27537,
+   "title": "UPSSSC Platoon Commander, Block Organizer Answer Key 2026 for 295 Post",
+   "link": "https://rojgarresult.com/upsssc-platoon-commander-block-organizer-2026/",
+   "date": "2026-11-24T17:14:16",
+   "modified": "2026-11-24T17:20:23",
+   "excerpt": "UPSSSC Platoon Commander / Block Organizer Recruitment 2026 Answer Key Post Update Date: 24-11-2026 Short Description : UPSSSC Platoon Commander, Block Organizer Answer Key Card 2026 is released on the official website o",
+   "sections": [
+    "answer"
+   ],
+   "last_date": "06/07/2026"
+  },
+  "35634": {
+   "id": 35634,
+   "title": "MPESB MP Police ASI Subedar Answer Key 2026 for 655 Post",
+   "link": "https://rojgarresult.com/mpesb-mp-police-asi-subedar-2026/",
+   "date": "2026-11-23T18:20:59",
+   "modified": "2026-11-23T18:29:34",
+   "excerpt": "MP Police MPESB Subedar Steno & ASI Ministerial Recruitment 2026 Answer Key for 655 Post Post Update Date: 23-11-2026 Short Description : Madhya Pradesh Employees Selection Board (MPESB) has released notification for MPE",
+   "sections": [
+    "answer"
+   ],
+   "org": "Madhya Pradesh Employees Selection Board",
+   "vacancy": "655 Post",
+   "last_date": "08/10/2026"
+  },
+  "25372": {
+   "id": 25372,
+   "title": "Allahabad High Court Private Secretary Answer Key 2026",
+   "link": "https://rojgarresult.com/allahabad-high-court-private-secretary-2026/",
+   "date": "2026-11-20T11:15:15",
+   "modified": "2026-11-20T11:25:53",
+   "excerpt": "Allahabad High Court AHC Private Secretary Grade I Answer Key for 195 Post Post Update Date: 20-11-2026 Short Description : Allahabad High Court Private Secretary Answer Key 2026 Released on the official website of the A",
+   "sections": [
+    "answer"
+   ],
+   "last_date": "01/04/2026"
+  },
+  "26757": {
+   "id": 26757,
+   "title": "UPSSSC Lower PCS Mains 2026 Revised Answer Key",
+   "link": "https://rojgarresult.com/upsssc-lower-pcs-2026/",
+   "date": "2026-11-13T17:45:22",
+   "modified": "2026-11-13T17:48:11",
+   "excerpt": "UPSSSC UP Lower PCS 2026: Answer Key, Download Link Here Post Update Date: 13-11-2026 Short Description : UPSSSC Lower PCS Mains Answer Key 2026 will be released on the official website by the Uttar Pradesh Subordinate S",
+   "sections": [
+    "answer"
+   ],
+   "last_date": "25/06/2026 Extended",
+   "vacancy": "Click Here"
+  },
+  "32527": {
+   "id": 32527,
+   "title": "RRB JE Junior Engineer Answer Key 2026 for 3993 Post",
+   "link": "https://rojgarresult.com/rrb-junior-engineer-2026/",
+   "date": "2026-11-11T11:40:30",
+   "modified": "2026-11-11T11:52:31",
+   "excerpt": "RRB Railway Junior Engineer Recruitment 2026 Answer Key : Out Post Update Date: 11-11-2026 Short Description : RRB JE Junior Engineer Answer Key 2026 Released The Railway Recruitment Board (RRB) has released the RRB JE J",
+   "sections": [
+    "answer"
+   ],
+   "org": "Railway Recruitment Board",
+   "vacancy": "3993 Post",
+   "last_date": "13/09/2026"
+  },
+  "38097": {
+   "id": 38097,
+   "title": "BSEB Bihar DELED Admission Form 2027",
+   "link": "https://rojgarresult.com/bihar-deled-2027/",
+   "date": "2026-12-10T17:50:53",
+   "modified": "2026-12-14T10:18:41",
+   "excerpt": "BSEB Bihar Diploma in Elementary Education Admission Form 2027 Post Update Date: 10-12-2026 Short Description : Bihar School Examination Board (BSEB) has released the online application for admission 2027-29 will start f",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "16/12/2026 Extended"
+  },
+  "38497": {
+   "id": 38497,
+   "title": "FSM PGDM Admission Form 2027",
+   "link": "https://rojgarresult.com/fsm-pgdm-2027/",
+   "date": "2026-12-07T14:55:57",
+   "modified": "2026-12-07T14:55:57",
+   "excerpt": "Fore School of Management Apply Online for FSM PGDM Admission 2027 Post Date: 07-12-2026 Short Description : Fore School of Management has released notification for FSM PGDM Admission 2027. Eligible candidates can apply ",
+   "sections": [
+    "admission"
+   ],
+   "org": "Fore School of Management",
+   "last_date": "15/12/2026"
+  },
+  "38490": {
+   "id": 38490,
+   "title": "XIM University Post Graduate Programs Admission 2027",
+   "link": "https://rojgarresult.com/xim-university-2027/",
+   "date": "2026-12-07T12:00:50",
+   "modified": "2026-12-14T10:19:42",
+   "excerpt": "XIM University Post Graduate MBA/PGD MX/MMS-BF Admission 2027 Apply for Online Form Post Date: 07-12-2026 Short Description : Xavier Institute of Management XIM University has released notification for Post Graduate Prog",
+   "sections": [
+    "admission"
+   ],
+   "org": "Xavier Institute of Management (XIM)",
+   "last_date": "15/12/2026"
+  },
+  "36873": {
+   "id": 36873,
+   "title": "NTA All India Sainik School AISSEE 2027 Online Form 2026 Date Extended",
+   "link": "https://rojgarresult.com/nta-all-india-sainik-school-aissee-2027/",
+   "date": "2026-12-02T19:30:27",
+   "modified": "2026-12-02T19:41:05",
+   "excerpt": "NTA All India Sainik Schools Entrance Exam AISSEE 2027 Admission Online Form 2026 Post Date: 02-12-2026 Short Description : NTA All India Sainik Schools Entrance Exam AISSEE 2027 has released notification for AISSEE Exam",
+   "sections": [
+    "admission"
+   ],
+   "org": "All India Sainik School Entrance Exam",
+   "last_date": "02/12/2026"
+  },
+  "38001": {
+   "id": 38001,
+   "title": "UP Polytechnic JEECUP Online Form 2027",
+   "link": "https://rojgarresult.com/up-polytechnic-jeecup-2027/",
+   "date": "2026-12-01T13:55:36",
+   "modified": "2026-12-07T17:34:11",
+   "excerpt": "UP Polytechnic JEECUP Admissions 2027: Apply Link Post Update Date: 01-12-2027 Short Description : JEECUP UP Polytechnic Online Form 2027 | Uttar Pradesh Polytechnic has invited online applications for the Admission of P",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "20/04/2027"
+  },
+  "36415": {
+   "id": 36415,
+   "title": "NTA NIFTEE Admission 2027 Correction / Edit Form",
+   "link": "https://rojgarresult.com/nta-niftee-admission-2027/",
+   "date": "2026-11-30T15:45:49",
+   "modified": "2026-11-30T15:51:02",
+   "excerpt": "NTA NIFTEE Admissions 2027 Correction / Edit Form Post Update Date: 30-11-2026 Short Description : National Testing Agency NTA has released the National Institute of Fashion Technology NIFTEE 2027. Various Institute are ",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "29/11/2026 Extended"
+  },
+  "36643": {
+   "id": 36643,
+   "title": "NTA JEE MAINS 2027 Session 1 Correction Form",
+   "link": "https://rojgarresult.com/nta-jee-mains-2027-session-1/",
+   "date": "2026-11-27T17:35:01",
+   "modified": "2026-11-27T17:41:43",
+   "excerpt": "NTA JEE Main Admission 2027 Correction Form Post Update Date: 27-11-2026 Short Description : National Testing Agency has released notification for NTA JEE Mains 2027 in which there are BE / B.Tech / B.Arch / B.Planning C",
+   "sections": [
+    "admission"
+   ],
+   "org": "National Testing Agency",
+   "last_date": "22/11/2026"
+  },
+  "37345": {
+   "id": 37345,
+   "title": "UP TET Online Form 2026 Teacher Eligibility Test | February 2027 Exam",
+   "link": "https://rojgarresult.com/up-tet-feb-2027/",
+   "date": "2026-11-25T12:05:59",
+   "modified": "2026-12-04T01:04:08",
+   "excerpt": "UPTET Teacher Eligibility Test Online Form 2026 for February 2027 Examination Post Update Date: 25-11-2026 Short Description : UPTET Online Form 2026 Released Short Notification on the official website of Uttar Pradesh E",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "23/12/2026"
+  },
+  "37692": {
+   "id": 37692,
+   "title": "NTA CMAT Admission 2027 | Online Form",
+   "link": "https://rojgarresult.com/cmat-2027/",
+   "date": "2026-11-24T10:45:47",
+   "modified": "2026-11-25T16:50:57",
+   "excerpt": "NTA CMAT Entrance Examination Admissions 2027 : Apply for Online Form Post Update Date: 24-11-2026 Short Description : National Testing Agency NTA Common Management Admission Test (CMAT) has released the online applicati",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "20/12/2026"
+  },
+  "37449": {
+   "id": 37449,
+   "title": "Atal Awasiya Vidyalaya Admission 2027-28 For the 142 Seats",
+   "link": "https://rojgarresult.com/atal-awasiya-vidyalaya-admission-2027/",
+   "date": "2026-11-20T11:30:43",
+   "modified": "2026-11-20T18:58:48",
+   "excerpt": "Atal Awasiya Vidyalaya Belhat Tehsil Koraon Prayagraj Admissions 2027-28: Post Update Date: 20-11-2026 Short Description :Atal Awasiya Vidyalaya Belhat Koraon Prayagraj Atal Awasiya Vidyalaya Admissions 2027-28. Those ca",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "05/01/2027"
+  },
+  "37170": {
+   "id": 37170,
+   "title": "NTA SHRESTHA (NETS) Admission 2027 Online Form",
+   "link": "https://rojgarresult.com/nta-shrestha-nets-admission-2027/",
+   "date": "2026-11-16T22:10:40",
+   "modified": "2026-11-22T08:10:05",
+   "excerpt": "NTA The Scheme for Residential for Students in High Schools in Targeted Areas SHRESTHA (NETS) Admissions 2027 Apply Online Post Date: 16-11-2026 Short Description : National Testing Agency NTA has released the The Scheme",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "30/11/2026 Upto 23:50 PM"
+  },
+  "32804": {
+   "id": 32804,
+   "title": "UP Scholarship Online Form 2026",
+   "link": "https://rojgarresult.com/up-scholarship-2026/",
+   "date": "2026-11-12T14:25:33",
+   "modified": "2026-11-29T14:50:11",
+   "excerpt": "UP Scholarship 2026 Apply Online for Pre-Matric, Post Matric & Other Courses Post Update Date: 12-11-2026 Short Description : UP SWD Social Welfare Department, Uttar Pradesh has released the notification of UP Scholarshi",
+   "sections": [
+    "admission",
+    "yojna"
+   ],
+   "org": "UP SWD Social Welfare Department, Uttar Pradesh",
+   "last_date": "13/11/2026"
+  },
+  "31835": {
+   "id": 31835,
+   "title": "NVS Class 6th Admissions 2026 Admit Card",
+   "link": "https://rojgarresult.com/nvs-class-6th-admissions/",
+   "date": "2026-10-28T17:45:05",
+   "modified": "2026-10-28T17:56:37",
+   "excerpt": "Navodaya Vidyalaya Samiti NVS Class VI Admissions 2027-28 : Admit Card Post Update Date: 28-10-2026 Short Description : Jawahar Navodaya Vidyalaya JNV has released the online application for admission 2027-28 will start ",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "10/08/2026 (Extended)"
+  },
+  "7948": {
+   "id": 7948,
+   "title": "NSP National Scholarship Online Form 2026",
+   "link": "https://rojgarresult.com/nsp-national-scholarship/",
+   "date": "2026-10-23T09:09:08",
+   "modified": "2026-10-23T09:10:57",
+   "excerpt": "NSP Scholarship 2026 Registration Online Form Post Update Date: 23-10-2026 Short Description : NSP National Scholarship Portal Online Form 2026 : Apply Online for NSP Scholarship Fresh, Renewal, Login. Candidates who wan",
+   "sections": [
+    "admission",
+    "yojna"
+   ],
+   "org": "National Scholarship Portal",
+   "last_date": "31 October 2026"
+  },
+  "34844": {
+   "id": 34844,
+   "title": "LIC Golden Jubilee Scholarship Online Form 2026",
+   "link": "https://rojgarresult.com/lic-golden-jubilee-scholarship-2026/",
+   "date": "2026-09-19T18:55:20",
+   "modified": "2026-09-19T18:59:13",
+   "excerpt": "LIC Golden Jubilee Scholarship 2026 Apply Online Post Update Date: 19-09-2026 Short Description : life insurance corporation of india (LIC) has released the notification of LIC Golden Jubilee Scholarship 2026- Uttar Prad",
+   "sections": [
+    "admission"
+   ],
+   "org": "Life Insurance Corporation of India",
+   "last_date": "30/09/2026"
+  },
+  "31711": {
+   "id": 31711,
+   "title": "UP ANM Training Result / Merit List 2026 for 1800 Seats",
+   "link": "https://rojgarresult.com/up-anm-2026/",
+   "date": "2026-09-18T09:45:22",
+   "modified": "2026-09-18T09:49:07",
+   "excerpt": "UP DGMHUP ANM Training Program 2026 Result / Merit List Post Update Date: 18-09-2026 Short Description : Uttar Pradesh Department of Medical Health & Family Welfare Merit List / Result 2026 has released the advertisement",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "31/07/2026"
+  },
+  "35601": {
+   "id": 35601,
+   "title": "UPRTOU PHD Admission 2026 Apply Online Form",
+   "link": "https://rojgarresult.com/uprtou-phd-admission-2026/",
+   "date": "2026-09-17T17:46:56",
+   "modified": "2026-09-17T18:06:24",
+   "excerpt": "UPRTOU PHD Admissions 2026 : Apply Online for Entrance Exam & Exempted Entrance Exam Post Update Date: 17-09-2026 Short Description :Uttar Pradesh Rajarshi Tandon Open University (UPRTOU) UPRTOU PHD Admissions 2026-27. T",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "14/10/2026"
+  },
+  "34158": {
+   "id": 34158,
+   "title": "IIT JAM 2027 Online Form – Apply Now",
+   "link": "https://rojgarresult.com/iit-jam-2027/",
+   "date": "2026-09-15T08:45:25",
+   "modified": "2026-10-15T13:25:22",
+   "excerpt": "Indian Institute of Technology IIT Kharagpur JAM Admission 2027 Apply for Online Form 2026 Post Update Date: 15-09-2026 Short Description : Indian Institute of Technology (IIT Kharagpur) has released the Information Broc",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "12/10/2026"
+  },
+  "34732": {
+   "id": 34732,
+   "title": "Allahabad University PHD Admission 2026 Online Form",
+   "link": "https://rojgarresult.com/allahabad-university-phd-2026/",
+   "date": "2026-09-03T22:05:18",
+   "modified": "2026-09-04T07:42:20",
+   "excerpt": "Allahabad University Admission 2026 : Apply for PHD Course Online Form Post Update Date: 03-09-2026 Short Description : The University of Allahabad announces the Under Graduate Admission Test (UG) for the academic sessio",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "25/09/2026"
+  },
+  "22715": {
+   "id": 22715,
+   "title": "NTA NEET UG 2026 Allotment Result – OUT",
+   "link": "https://rojgarresult.com/nta-neet-ug-2026/",
+   "date": "2026-08-21T10:59:59",
+   "modified": "2026-08-21T11:03:39",
+   "excerpt": "NEET UG 2026 Allotment Result – Declared Post Update Date: 21-08-2026 Short Description : NTA NEET UG Allotment Result 2026 will be Released on the official website of National Eligibility Cum Entrance Test. The exam was",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "11/03/2026"
+  },
+  "34051": {
+   "id": 34051,
+   "title": "MP Rojgar Panjiyan Registration Online Form 2026",
+   "link": "https://rojgarresult.com/mp-rojgar-panjiyan-registration/",
+   "date": "2026-08-18T11:53:59",
+   "modified": "2026-08-27T19:55:55",
+   "excerpt": "Madhya Pradesh MP Rojgar Panjiyan Online Form Post Date: 18-08-2026 Short Description : Registration (Panjiyan) for the New Employement and Renew Online, Those Candidates Are Interested to Registration in MP Rojgar Offic",
+   "sections": [
+    "admission"
+   ],
+   "org": "Madhya Pradesh Rojgar Portal",
+   "last_date": "No Last Date"
+  },
+  "33591": {
+   "id": 33591,
+   "title": "UP Nursing Council Registration Online Form 2026",
+   "link": "https://rojgarresult.com/up-nursing-council-registration/",
+   "date": "2026-08-08T12:40:04",
+   "modified": "2026-08-09T00:37:35",
+   "excerpt": "U.P. Nurses & Midwives Council Registration Apply Online for B.Sc, M.Sc, Post Basic B.Sc Nursing & Other Courses Post Date: 08-08-2026 Short Description : The UP Nurses & Midwives Council Registration Form 2026 is an off",
+   "sections": [
+    "admission"
+   ],
+   "org": "U.P. Nurses & Midwives Council",
+   "last_date": "No Last Date"
+  },
+  "23720": {
+   "id": 23720,
+   "title": "NIELIT CCC Online Form 2026 | September Examination Date Extended",
+   "link": "https://rojgarresult.com/nielit-ccc-2026/",
+   "date": "2026-07-31T18:00:31",
+   "modified": "2026-08-08T01:09:07",
+   "excerpt": "NIELIT CCC Application Form 2026: Apply for Course on Computer Concepts Post Update Date: 31-07-2026 Short Description : NIELIT CCC Online Form 2026 : NIELIT CCC Application Form 2026 has been issued by National Institut",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "05/08/2026 Extended"
+  },
+  "19958": {
+   "id": 19958,
+   "title": "MPESB PSTST MP Primary School Teacher Counseling 2026",
+   "link": "https://rojgarresult.com/mpesb-pstst-primary-school-july25/",
+   "date": "2026-07-20T11:40:54",
+   "modified": "2026-07-20T11:47:49",
+   "excerpt": "MPESB PSTST Special DELED Document Upload 2026 Post Update Date: 20-07-2026 Short Description: MPESB Primary School Teacher PSTST Special Teacher Document Upload 2026 : MP Employees Selection Board MPESB Primary School T",
+   "sections": [
+    "admission"
+   ],
+   "qualification": "Click Here"
+  },
+  "31937": {
+   "id": 31937,
+   "title": "UPRTOU BEd, BEd (SE) Entrance Online Form 2026",
+   "link": "https://rojgarresult.com/uprtou-bed-bed-se-entrance-2026/",
+   "date": "2026-07-08T19:14:56",
+   "modified": "2026-07-08T19:14:56",
+   "excerpt": "UPRTOU BEd, BEd (Special Education) Admissions 2026 : Apply Online for Entrance Exam Post Update Date: 08-07-2026 Short Description :Uttar Pradesh Rajarshi Tandon Open University (UPRTOU) BEd, BEd (SE) Admissions 2026-27",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "17/07/2026"
+  },
+  "26705": {
+   "id": 26705,
+   "title": "UP CNET Counselling 2026 2nd Round",
+   "link": "https://rojgarresult.com/up-cnet-2026/",
+   "date": "2026-07-08T17:40:38",
+   "modified": "2026-07-08T17:43:42",
+   "excerpt": "UP Common Nursing Entrance Test CNET 2026 Counselling Post Update Date: 08-07-2026 Short Description : UP CNET Result 2026 Atal Bihari Vajpayee Medical University (ABVMU), Uttar Pradesh has released the UP Common Nursing",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "20/05/2026"
+  },
+  "31768": {
+   "id": 31768,
+   "title": "Allahabad University UG Admission 2026",
+   "link": "https://rojgarresult.com/au-ug-2026/",
+   "date": "2026-07-06T11:11:21",
+   "modified": "2026-07-06T11:11:51",
+   "excerpt": "Allahabad University Admission 2026 : Apply for Under Graduate Course Online Form Post Update Date: 06-07-2026 Short Description : The University of Allahabad announces the Under Graduate Admission Test (UG) for the acad",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "16/07/2026"
+  },
+  "23409": {
+   "id": 23409,
+   "title": "UP B.Ed Counselling 2026",
+   "link": "https://rojgarresult.com/up-bed-2026/",
+   "date": "2026-07-01T19:32:30",
+   "modified": "2026-07-01T19:35:37",
+   "excerpt": "UPBEd Admissions 2026 Counselling Post Date: 01-07-2026 Short Description : Uttar Pradesh UP B.Ed Counselling 2026 | UPBEd has invited online applications for the Admission of Uttar Pradesh B.Ed. Joint Entrance Examinati",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "30/04/2026"
+  },
+  "28538": {
+   "id": 28538,
+   "title": "Allahabad University PGAT Result 2026",
+   "link": "https://rojgarresult.com/allahabad-university-pgat-2026/",
+   "date": "2026-06-27T10:40:44",
+   "modified": "2026-06-27T11:11:38",
+   "excerpt": "Allahabad University Post Graduate Admission Test PGAT Admission 2026 : Result Post Update Date: 27-06-2026 Short Description : The University of Allahabad announces the Postgraduate Admission Test (PGAT) for the academi",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "28/05/2026 (Extended)"
+  },
+  "30933": {
+   "id": 30933,
+   "title": "Maharaja Suhel Dev University Azamgarh Admission 2026",
+   "link": "https://rojgarresult.com/msdu-admission-2026/",
+   "date": "2026-06-22T12:41:25",
+   "modified": "2026-06-22T13:58:40",
+   "excerpt": "Maharaja Suhel Dev University Admission 2026 Apply Online for UG/PG Course Post Update Date: 22-06-2026 Short Description : Maharaja Suhel Dev University Azamgarh announces the UG/PG Course Admission for the academic ses",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "07/07/2026"
+  },
+  "30680": {
+   "id": 30680,
+   "title": "UPRTOU MA Yoga Entrance Online Form 2026",
+   "link": "https://rojgarresult.com/uprtou-ma-yoga-2026/",
+   "date": "2026-06-18T20:37:54",
+   "modified": "2026-06-19T08:31:55",
+   "excerpt": "UPRTOU MA Yoga Admissions 2026 : Apply Online for Entrance Exam Post Update Date: 18-06-2026 Short Description :Uttar Pradesh Rajarshi Tandon Open University (UPRTOU) MA Yoga Admissions 2026-27. Those candidates who are ",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "22/07/2026"
+  },
+  "30408": {
+   "id": 30408,
+   "title": "MMM University of Technology Admission 2026 Online Form",
+   "link": "https://rojgarresult.com/mmmut-admission-2026/",
+   "date": "2026-06-12T12:00:48",
+   "modified": "2026-06-12T12:04:30",
+   "excerpt": "MMM University of Technology Admission 2026 : Apply Online for B.Tech 1st Years Course Through JEE MAIN Post Update Date: 12-06-2026 Short Description : Madan Mohan Malaviya University of Technology Gorakhpur (MMMUT) Ann",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "20/06/2026"
+  },
+  "30402": {
+   "id": 30402,
+   "title": "VKSU Ara UG Admission 2026 Online Form",
+   "link": "https://rojgarresult.com/vksu-ug-admission-2026/",
+   "date": "2026-06-12T11:00:25",
+   "modified": "2026-06-12T11:12:40",
+   "excerpt": "VKSU Ara Bihar Admission 2026 : Apply Online for Under Graduate Course Post Update Date: 12-06-2026 Short Description : Veer Kunwar Singh University Ara Bhojpur Bihar (VKSU) Announces the Admission Form Under Graduate Co",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "16/06/2026"
+  },
+  "30187": {
+   "id": 30187,
+   "title": "JRDSU Admission 2026 Online Form",
+   "link": "https://rojgarresult.com/jrdsu-admission-2026/",
+   "date": "2026-06-06T12:37:47",
+   "modified": "2026-06-06T16:32:03",
+   "excerpt": "JRDSU Admission 2026 : Apply Online for UG/PG/Diploma/Certificate Course Post Update Date: 06-06-2026 Short Description : Jagadguru Rambhadracharya Divyang State University (JRDSU) Announces the Admission Form UG/PG/Dipl",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "20/06/206"
+  },
+  "29810": {
+   "id": 29810,
+   "title": "UPTAC Admission 2026 Online Form",
+   "link": "https://rojgarresult.com/uptac-admission-2026/",
+   "date": "2026-06-02T19:01:31",
+   "modified": "2026-06-04T11:41:15",
+   "excerpt": "UPTAC Admission 2026 : Apply for B.Tech & Integrated M.Tech Post Update Date: 02-06-2026 Short Description : Uttar Pradesh Technical Admission Counselling (UPTAC) Announces the Admission Form B.Tech & Integrated M.Tech A",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "15/06/2026"
+  },
+  "29200": {
+   "id": 29200,
+   "title": "Rajju Bhaiya State University Admission Online Form 2026",
+   "link": "https://rojgarresult.com/rajju-bhaiya-state-university-admission/",
+   "date": "2026-06-02T15:15:56",
+   "modified": "2026-06-02T15:20:42",
+   "excerpt": "Prof Rajendra Singh Rajju Bhaiya State University Prayagraj Apply Online Form : Admission 2026 Post Update Date: 02-06-2026 Short Description : Prof Rajendra Singh Rajju Bhaiya State University Prayagraj has released the",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "Course Wise"
+  },
+  "29586": {
+   "id": 29586,
+   "title": "CCS University Admission 2026 Online Form",
+   "link": "https://rojgarresult.com/ccs-university-admission-2026/",
+   "date": "2026-05-23T18:25:22",
+   "modified": "2026-05-23T20:00:51",
+   "excerpt": "CCS University Meerut Admission 2026 : Apply for Entrance Form LLM, MED, BPED, MPED Post Update Date: 23-05-2026 Short Description : CCS University Admission 2026 Announces the Entrance Exam LLM MED BPED MPED Admission T",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "19/06/2026"
+  },
+  "29569": {
+   "id": 29569,
+   "title": "Dr B R Ambedkar University Delhi UG/PG Admission 2026 Online Form",
+   "link": "https://rojgarresult.com/dr-b-r-ambedkar-university-delhi-admission/",
+   "date": "2026-05-23T11:34:21",
+   "modified": "2026-05-23T11:34:21",
+   "excerpt": "Dr B R Ambedkar University UG/PG Admission 2026 : Apply for Online Form Post Update Date: 23-05-2026 Short Description : Dr B R Ambedkar University UG/PG Admission 2026 Announces the Under Graduate / Post Graduate Admiss",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "Notified on University Website"
+  },
+  "29517": {
+   "id": 29517,
+   "title": "Jiwaji University Gwalior UG/PG Admission 2026 Online Form",
+   "link": "https://rojgarresult.com/jiwaji-university-admission/",
+   "date": "2026-05-22T12:44:05",
+   "modified": "2026-05-22T12:44:05",
+   "excerpt": "Jiwaji University UG/PG Admission 2026 : Apply Online for Entrance Exam Post Update Date: 22-05-2026 Short Description : Jiwaji University UG/PG Admission 2026 Announces the Under Graduate / Post Graduate Admission Test ",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "18/06/2026"
+  },
+  "29430": {
+   "id": 29430,
+   "title": "Patliputra University UG Admission 2026 Online Form",
+   "link": "https://rojgarresult.com/patliputra-university-ug-admission-2026/",
+   "date": "2026-05-20T12:46:59",
+   "modified": "2026-05-20T12:46:59",
+   "excerpt": "Patliputra University Patna Under Graduate (UG) Online Form 2026 : Admission Post Update Date: 20-05-2026 Short Description :Patliputra University UG Admission 2026 Announces the Under Graduate Admission Test for the aca",
+   "sections": [
+    "admission"
+   ],
+   "last_date": "31/05/2026"
+  },
+  "35747": {
+   "id": 35747,
+   "title": "UPESSC UP Primary Teacher PRT Syllabus 2026 | PDF Hindi",
+   "link": "https://rojgarresult.com/upessc-up-primary-teacher-prt-syllabus-2026/",
+   "date": "2026-09-21T00:33:42",
+   "modified": "2026-09-21T00:33:42",
+   "excerpt": "UPESSC UP PRT Primary Teacher 2026 Syllabus in Hindi PDF Post Date: 21-09-2026 Short Description : UPESSC UP Primary Teacher PRT Syllabus 2026: The Uttar Pradesh Education Service Selection Commission (UPESSC) has releas",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+   "vacancy": "12405 Post"
+  },
+  "10393": {
+   "id": 10393,
+   "title": "SSC CPO SI Syllabus 2026 | PDF | Paper-1 | Paper-2",
+   "link": "https://rojgarresult.com/ssc-cpo-si-syllabus/",
+   "date": "2026-09-12T21:35:30",
+   "modified": "2026-09-12T21:38:37",
+   "excerpt": "SSC CPO SI Sub Inspector 2026 Syllabus – Paper-1 and Paper-2 Post Update Date: 12-09-2026 Short Description : SSC CPO SI Syllabus 2026: The Staff Selection Commission has released a job notification for 1871 Posts with R",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Staff Selection Commission",
+   "vacancy": "1871 Post"
+  },
+  "31641": {
+   "id": 31641,
+   "title": "MPESB Agriculture Extension Officer Admit Card 2026 for 2784 Post",
+   "link": "https://rojgarresult.com/mpesb-agriculture-extension-officer-2026/",
+   "date": "2026-09-10T18:50:06",
+   "modified": "2026-09-13T08:52:02",
+   "excerpt": "MPESB Krishi Vistar Adhikari Admit Card 2026 2784 Post Post Update Date: 10-09-2026 Short Description : MPESB Agriculture Extension Officer Admit Card 2026 Released on the official website of the Madhya Pradesh Employees",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Madhya Pradesh Employees Selection Board",
+   "vacancy": "2784 Post",
+   "last_date": "17/07/2026"
+  },
+  "35225": {
+   "id": 35225,
+   "title": "UPESSC UP Assistant Professor Syllabus 2026 | Exam Pattern",
+   "link": "https://rojgarresult.com/upessc-up-assistant-professor-syllabus-2026/",
+   "date": "2026-09-09T01:19:06",
+   "modified": "2026-09-09T01:20:42",
+   "excerpt": "UPESSC Assistant Professor 2026 Syllabus Post Date: 09-09-2026 Short Description : UPESSC Assistant Professor Syllabus 2026: The Uttar Pradesh Education Service Selection Commission (UPESSC) has released a job notificati",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+   "vacancy": "1936 Post"
+  },
+  "35138": {
+   "id": 35138,
+   "title": "SSC CHSL 10+2 Syllabus 2026 | Tier-1 & Tier-2",
+   "link": "https://rojgarresult.com/ssc-chsl-syllabus-2026/",
+   "date": "2026-09-08T00:00:34",
+   "modified": "2026-09-08T00:01:01",
+   "excerpt": "SSC CHSL 2026 Syllabus for Combined Higher Secondary (10+2) Level Examination, 2026 Post Date: 07-09-2026 Short Description : SSC CHSL Syllabus 2026: The Staff Selection Commission has released a job notification for Com",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Staff Selection Commission",
+   "vacancy": "2536 Post"
+  },
+  "35071": {
+   "id": 35071,
+   "title": "United India UIIC AO Administrative Officer Syllabus 2026",
+   "link": "https://rojgarresult.com/united-india-uiic-ao-syllabus-2026/",
+   "date": "2026-09-07T12:59:27",
+   "modified": "2026-09-07T12:59:27",
+   "excerpt": "UIIC United India AO 2026 Syllabus Post Date: 07-09-2026 Short Description : United India UIIC AO Administrative Officer Syllabus 2026: The United India Insurance Company (UIIC) has released a job notification for 225 Po",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "United India Insurance Company (UIIC)",
+   "vacancy": "2784 Post"
+  },
+  "34834": {
+   "id": 34834,
+   "title": "SSC JE Junior Engineer Syllabus 2026 | PDF Download | Paper I and II",
+   "link": "https://rojgarresult.com/ssc-je-junior-engineer-syllabus-2026/",
+   "date": "2026-09-02T19:01:20",
+   "modified": "2026-09-02T19:03:29",
+   "excerpt": "SSC Junior Engineer JE 2026 Syllabus for Paper 1 and Paper 2 Post Date: 02-09-2026 Short Description : SSC JE Junior Engineer Syllabus 2026: The Staff Selection Commission has released a job notification for 1748 Posts w",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Staff Selection Commission",
+   "vacancy": "1748 Post"
+  },
+  "34801": {
+   "id": 34801,
+   "title": "UPESSC UP Super TET Primary & Junior Level Syllabus 2026",
+   "link": "https://rojgarresult.com/upessc-super-tet-2026/",
+   "date": "2026-09-02T09:54:34",
+   "modified": "2026-09-03T19:24:33",
+   "excerpt": "Uttar Pradesh Education Service Selection Commission UPESSC UP Super TET (Assistant Teaching) Recruitment 2026 : Primary and Junior Level Syllabus Post Update Date: 02-09-2026 Short Description : Uttar Pradesh Education ",
+   "sections": [
+    "syllabus"
+   ],
+   "last_date": "As Per Schedule"
+  },
+  "34783": {
+   "id": 34783,
+   "title": "MP Police SI Sub Inspector, Subedar Syllabus 2026",
+   "link": "https://rojgarresult.com/mp-police-si-sub-inspector-subedar-syllabus-2026/",
+   "date": "2026-09-01T20:02:03",
+   "modified": "2026-09-01T20:02:03",
+   "excerpt": "MPESB MP Police SI Subedar 2026 Syllabus | Exam Pattern Post Date: 01-09-2026 Short Description : MP Police SI Sub Inspector, Subedar Syllabus 2026: The Madhya Pradesh Employees Selection Board has released a job notific",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Madhya Pradesh Employees Selection Board",
+   "vacancy": "507 Post"
+  },
+  "34115": {
+   "id": 34115,
+   "title": "Bihar STET Syllabus 2026 | Exam Pattern | Hindi PDF",
+   "link": "https://rojgarresult.com/bihar-stet-syllabus-2026/",
+   "date": "2026-08-19T12:16:54",
+   "modified": "2026-08-19T12:18:28",
+   "excerpt": "Bihar STET 2026 Syllabus Post Date: 19-08-2026 Short Description : Bihar STET Syllabus 2026 : The Bihar School Examination Board (BESB) – Bihar State Teacher Eligibility Test STET has released a notification for Primary ",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Bihar School Examination Board (BESB) – Bihar State Teacher Eligibility Test STET"
+  },
+  "33906": {
+   "id": 33906,
+   "title": "UPSSSC Junior Engineer Agriculture Syllabus 2026 (Hindi & English)",
+   "link": "https://rojgarresult.com/upsssc-junior-engineer-agriculture-syllabus-2026/",
+   "date": "2026-08-15T00:13:15",
+   "modified": "2026-08-15T00:13:15",
+   "excerpt": "UPSSSC Junior Engineer Agriculture 2026 Syllabus | Exam Pattern (PDF) Post Date: 03-08-2026 Short Description : UPSSSC Junior Engineer Agriculture Syllabus 2026: The Uttar Pradesh Subordinate Service Selection Commission",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission",
+   "vacancy": "134 Post"
+  },
+  "33687": {
+   "id": 33687,
+   "title": "UPSSSC Livestock Extension Officer Syllabus 2026 : PDF Download",
+   "link": "https://rojgarresult.com/upsssc-livestock-extension-syllabus-2026/",
+   "date": "2026-08-10T23:44:39",
+   "modified": "2026-08-10T23:48:37",
+   "excerpt": "UPSSSC Livestock Extension Officer 2026 Syllabus | Exam Pattern Post Date: 10-08-2026 Short Description : UPSSSC Livestock Extension Officer Syllabus 2026: The Uttar Pradesh Subordinate Service Selection Commission has r",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission",
+   "vacancy": "1251 Post"
+  },
+  "33504": {
+   "id": 33504,
+   "title": "JSSC JILCCE Inter Level Syllabus 2026",
+   "link": "https://rojgarresult.com/jssc-jilcce-inter-level-syllabus-2026/",
+   "date": "2026-08-07T08:52:37",
+   "modified": "2026-08-07T08:52:37",
+   "excerpt": "JSSC JILCCE Inter Level 2026 Syllabus Post Date: 07-08-2026 Short Description : JSSC JILCCE Inter Level Syllabus 2026: The Jharkhand Staff Selection Comission has released a job notification for 326 Posts with Advt No. 0",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Jharkhand Staff Selection Comission",
+   "vacancy": "326 Post"
+  },
+  "33470": {
+   "id": 33470,
+   "title": "Bank of Baroda SO Syllabus 2026 | Exam Pattern | Selection Procedure",
+   "link": "https://rojgarresult.com/bank-of-baroda-so-syllabus-2026/",
+   "date": "2026-08-06T13:53:39",
+   "modified": "2026-08-06T13:53:39",
+   "excerpt": "Bank of Baroda Specialist Officer SO 2026 Syllabus Post Date: 06-08-2026 Short Description : Bank of Baroda SO Syllabus 2026: The Bank of Baroda (BOB) has released a job notification for 206 Posts with Advt No. BOB/HRM/R",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Bank of Baroda (BOB)",
+   "vacancy": "206 Post"
+  },
+  "33417": {
+   "id": 33417,
+   "title": "UPSSSC Technical Assistant Group C AGTA Syllabus 2026",
+   "link": "https://rojgarresult.com/upsssc-technical-assistant-group-c-agta-syllabus-2026/",
+   "date": "2026-08-05T14:33:00",
+   "modified": "2026-08-05T14:33:00",
+   "excerpt": "UPSSSC AGTA Technical Assistant Syllabus 2026 | Exam Pattern Post Date: 05-08-2026 Short Description : UPSSSC Technical Assistant Group C AGTA Syllabus 2026: The Uttar Pradesh Subordinate Service Selection Commission has",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission",
+   "vacancy": "2759 Post"
+  },
+  "33349": {
+   "id": 33349,
+   "title": "UPESSC UP TGT, UP PGT Syllabus 2026",
+   "link": "https://rojgarresult.com/up-tgt-pgt-syllabus-2026/",
+   "date": "2026-08-04T09:38:02",
+   "modified": "2026-08-05T10:46:11",
+   "excerpt": "Uttar Pradesh UPESSC UP TGT & UP PGT 2026 Syllabus Post Date: 04-08-2026 Short Description : Uttar Pradesh Education Service Selection Commission (UPESSC) has released the Uttar Pradesh Upcoming Trained Graduate Teacher ",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission"
+  },
+  "33339": {
+   "id": 33339,
+   "title": "UPPSC Architectural Assistant and Other Post 2026 Syllabus",
+   "link": "https://rojgarresult.com/uppsc-architectural-syllabus-2026/",
+   "date": "2026-08-03T23:41:00",
+   "modified": "2026-08-03T23:41:00",
+   "excerpt": "UPPSC Architectural Assistant and Other Post 2026 Syllabus, Exam Pattern Hindi-English Post Date: 03-08-2026 Short Description : UPPSC Architectural Assistant and Other Post Syllabus 2026: The Uttar Pradesh Public Servic",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Public Service Commission",
+   "vacancy": "37 Post"
+  },
+  "33331": {
+   "id": 33331,
+   "title": "UPPSC Computer Operator, Programmer Syllabus 2026",
+   "link": "https://rojgarresult.com/uppsc-computer-operator-programmer-syllabus-2026/",
+   "date": "2026-08-03T21:50:31",
+   "modified": "2026-08-03T22:06:14",
+   "excerpt": "UPPSC Computer Operator, Programmer 2026 Syllabus and Exam Pattern in Hindi – English Post Date: 03-08-2026 Short Description : UPPSC Computer Operator, Programmer Syllabus 2026: Uttar Pradesh Public Service Commission (",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Public Service Commission (UPPSC)",
+   "vacancy": "10 Post"
+  },
+  "33240": {
+   "id": 33240,
+   "title": "UPSSSC PET Syllabus 2026 – Exam Pattern",
+   "link": "https://rojgarresult.com/upsssc-pet-syllabus-2026/",
+   "date": "2026-08-01T19:40:20",
+   "modified": "2026-08-02T00:42:31",
+   "excerpt": "UPSSSC Preliminary Eligibility Test PET 2026 Syllabus Post Date: 01-08-2026 Short Description : UPSSSC PET Syllabus 2026: Uttar Pradesh Subordinate Service Selection Commission has released the Exam form for Preliminary ",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission"
+  },
+  "33215": {
+   "id": 33215,
+   "title": "UPSC Principal & Vice Principal Syllabus 2026",
+   "link": "https://rojgarresult.com/upsc-principal-vice-principal-syllabus-2026/",
+   "date": "2026-08-01T12:23:04",
+   "modified": "2026-08-01T12:56:18",
+   "excerpt": "UPSC Principal & Vice Principal 2026 Syllabus | Exam Pattern Post Date: 01-08-2026 Short Description : UPSC Principal & Vice Principal Syllabus 2026: Union Public Service Commission (UPSC) has released the Job form for 8",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Union Public Service Commission (UPSC)",
+   "vacancy": "828 Post"
+  },
+  "33180": {
+   "id": 33180,
+   "title": "IBPS Clerk Syllabus 2026 for 11403 Post | Exam Pattern : Pre & Mains",
+   "link": "https://rojgarresult.com/ibps-clerk-syllabus-2026/",
+   "date": "2026-08-01T01:16:00",
+   "modified": "2026-08-01T01:16:08",
+   "excerpt": "IBPS Clerk 2026 Syllabus | Exam Pattern Post Date: 01-08-2026 Short Description : IBPS Clerk XVI Syllabus 2026 & Exam Pattern for Pre & Mains Examination : Institute of Banking Personal Selection has released the Job for",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Institute of Banking Personal Selection",
+   "vacancy": "11403 Post"
+  },
+  "33164": {
+   "id": 33164,
+   "title": "Rajasthan RSSB CET Graduate Level Syllabus 2026",
+   "link": "https://rojgarresult.com/rajasthan-rssb-cet-graduate-level-syllabus-2026/",
+   "date": "2026-07-31T23:57:59",
+   "modified": "2026-07-31T23:57:59",
+   "excerpt": "Rajasthan RSSB CET Graduate Level 2026 Syllabus Post Date: 31-07-2026 Short Description : Rajasthan RSSB CET Graduate Level Syllabus 2026: Rajasthan Staff Selection Board has released the Job form for CET Graduate Level ",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Rajasthan Staff Selection Board",
+   "vacancy": "CET Graduate Level Post"
+  },
+  "31599": {
+   "id": 31599,
+   "title": "Rajasthan RSSB CET Graduate Level Online Form 2026",
+   "link": "https://rojgarresult.com/rajasthan-rssb-cet-graduate-level-2026/",
+   "date": "2026-07-31T23:55:11",
+   "modified": "2026-08-01T01:16:50",
+   "excerpt": "RSSB Rajasthan Graduate Level CET Recruitment 2026 Apply for Online Form Post Update Date: 31-07-2026 Short Description : Rajasthan Staff Selection Board has released notification for RSSB CET Graduate Level in which the",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Rajasthan Staff Selection Board",
+   "vacancy": "N/A",
+   "last_date": "02/08/2026"
+  },
+  "33070": {
+   "id": 33070,
+   "title": "SSC CGL Syllabus 2026 | Combined Graduate Level",
+   "link": "https://rojgarresult.com/ssc-cgl-syllabus-2026/",
+   "date": "2026-07-30T12:15:47",
+   "modified": "2026-07-30T12:15:47",
+   "excerpt": "SSC CGL Combined Graduate Level 2026 Syllabus, Exam Pattern Post Date: 30-07-2026 Short Description : SSC CGL Syllabus 2026: Staff Selection Commission has released the Job form for 12256 Post and the last date to apply ",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Staff Selection Commission",
+   "vacancy": "12256 Post"
+  },
+  "33047": {
+   "id": 33047,
+   "title": "SKAU Non Teaching Post Syllabus 2026",
+   "link": "https://rojgarresult.com/skau-non-teaching-post-syllabus-2026/",
+   "date": "2026-07-30T11:32:09",
+   "modified": "2026-07-30T11:32:09",
+   "excerpt": "Shri Krishna Ayush University Recruitment 2026 Syllabus & Exam Pattern Post Date: 30-07-2026 Short Description : SKAU Non Teaching Post Syllabus 2026: Shri Krishna Ayush University Kurukshetra Haryana has released the Jo",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Shri Krishna Ayush University Kurukshetra Haryana",
+   "vacancy": "60 Post"
+  },
+  "32965": {
+   "id": 32965,
+   "title": "RRB Railway Technician Syllabus 2026 for 6557 Post",
+   "link": "https://rojgarresult.com/rrb-railway-technician-syllabus-2026/",
+   "date": "2026-07-29T00:34:19",
+   "modified": "2026-07-29T00:35:29",
+   "excerpt": "RRB Railway Technician 02/2026 Syllabus – PDF Available Post Date: 29-07-2026 Short Description : RRB Railway Technician Syllabus 2026: Railway Recruitment Board has released the Job form for 6557 Post for the Advertisem",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Railway Recruitment Board",
+   "vacancy": "6557 Post"
+  },
+  "32811": {
+   "id": 32811,
+   "title": "UPPSC PCS Pre Syllabus 2026 in Hindi",
+   "link": "https://rojgarresult.com/uppsc-pcs-pre-syllabus-2026/",
+   "date": "2026-07-25T12:37:11",
+   "modified": "2026-07-26T21:41:19",
+   "excerpt": "UPPSC Pre 2026 Syllabus – Available Post Date: 25-07-2026 Short Description : UPPSC PCS Pre Syllabus 2026: Uttar Pradesh Public Service Commission has released the Job form for 500 Post and the last date to apply is 27/0",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Public Service Commission",
+   "vacancy": "500 Post"
+  },
+  "28187": {
+   "id": 28187,
+   "title": "Union Bank UBI Apprentices Result 2026 for 1865 Post",
+   "link": "https://rojgarresult.com/ubi-apprentices-2026/",
+   "date": "2026-07-25T09:44:46",
+   "modified": "2026-07-25T09:47:37",
+   "excerpt": "Union Bank of India UBI Apprentices Recruitment 2026 Result for 1865 Post Post Update Date: 25-07-2026 Short Description : Union Bank of India UBI has released UBI Apprentice Recruitment 2026 Notification on the official",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Union Bank of India",
+   "vacancy": "1865",
+   "last_date": "19/05/2026"
+  },
+  "32694": {
+   "id": 32694,
+   "title": "NMDC Steel Executive Trainee Syllabus 2026",
+   "link": "https://rojgarresult.com/nmdc-steel-executive-trainee-syllabus-2026/",
+   "date": "2026-07-23T12:23:25",
+   "modified": "2026-07-23T12:24:48",
+   "excerpt": "NMDC Steel Executive Trainee 2026 Syllabus | Selection Procedure | Exam Pattern Post Date: 23-07-2026 Short Description : NMDC Steel Executive Trainee Syllabus 2026: NMDC Steel Limited has released the Job form for 102 P",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "NMDC Steel Limited",
+   "vacancy": "102 Post"
+  },
+  "32630": {
+   "id": 32630,
+   "title": "Rajasthan High Court Stenographer Syllabus 2026",
+   "link": "https://rojgarresult.com/rajasthan-high-court-stenographer-syllabus-2026/",
+   "date": "2026-07-22T14:43:01",
+   "modified": "2026-07-22T14:43:12",
+   "excerpt": "Rajasthan High Court Stenographer 2026 Syllabus | Exam Pattern | Selection Procedure Post Date: 22-07-2026 Short Description : Rajasthan High Court Stenographer Syllabus 2026: Rajasthan High Court (RHC) has released the ",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Rajasthan High Court (RHC)",
+   "vacancy": "163 Post"
+  },
+  "32585": {
+   "id": 32585,
+   "title": "UPESSC Principal Syllabus 2026 | Exam Pattern",
+   "link": "https://rojgarresult.com/upessc-principal-syllabus-2026/",
+   "date": "2026-07-22T00:46:05",
+   "modified": "2026-07-22T00:49:26",
+   "excerpt": "UPESSC UP Principal 2026 Syllabus, Selection Procedure, Exam Pattern Post Date: 22-07-2026 Short Description : UPESSC Principal Syllabus 2026: Uttar Pradesh Education Service Selection Commission has released the Job for",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission",
+   "vacancy": "111 Post"
+  },
+  "32516": {
+   "id": 32516,
+   "title": "PNB Local Bank Officer LBO Syllabus 2026 | Selection Procedure",
+   "link": "https://rojgarresult.com/pnb-local-bank-officer-lbo-syllabus-2026/",
+   "date": "2026-07-21T09:51:45",
+   "modified": "2026-07-21T09:51:45",
+   "excerpt": "PNB LBO 2026 Syllabus | Exam Pattern | Selection Procedure Post Date: 21-07-2026 Short Description : PNB Local Bank Officer LBO Syllabus 2026 Selection Procedure: Punjab National Bank has released the Job form for 545 Po",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Punjab National Bank",
+   "vacancy": "545 Post"
+  },
+  "32503": {
+   "id": 32503,
+   "title": "MPESB Agriculture Extension Officer Syllabus 2026",
+   "link": "https://rojgarresult.com/mpesb-agriculture-extension-officer-syllabus-2026/",
+   "date": "2026-07-21T01:06:38",
+   "modified": "2026-07-21T01:06:38",
+   "excerpt": "MPESB Agriculture Extension Officer 2026 Syllabus Post Date: 21-07-2026 Short Description : MPESB Agriculture Extension Officer Syllabus 2026: Madhya Pradesh Employees Selection Board has released the Job form for 2784 P",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Madhya Pradesh Employees Selection Board",
+   "vacancy": "2784 Post"
+  },
+  "32489": {
+   "id": 32489,
+   "title": "RITES Assistant Manager Syllabus 2026",
+   "link": "https://rojgarresult.com/rites-assistant-manager-syllabus-2026/",
+   "date": "2026-07-20T20:51:15",
+   "modified": "2026-07-20T20:52:50",
+   "excerpt": "RITES Assistant Manager Recruitment 2026 Syllabus Post Date: 20-07-2026 Short Description : RITES Assistant Manager Syllabus 2026: RITES Limited has released the Job form for 24 Post and the last date to apply is 17/08/2",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "RITES Limited",
+   "vacancy": "24 Post"
+  },
+  "27490": {
+   "id": 27490,
+   "title": "RBI Junior Engineer JE Result 2026",
+   "link": "https://rojgarresult.com/rbi-junior-engineer-2026/",
+   "date": "2026-07-14T19:27:01",
+   "modified": "2026-07-14T19:29:46",
+   "excerpt": "RBI JE Junior Engineer 2026 Result Post Update Date: 14-07-2026 Short Description : RBI Junior Engineer (JE) Bharti 2026 has been officially announced RBI JE Result 2026. This is a golden opportunity for Diploma and Degr",
+   "sections": [
+    "syllabus"
+   ],
+   "org": "Reserve Bank of India (RBI)",
+   "vacancy": "11 Posts",
+   "last_date": "06 may 2026",
+   "qualification": "Diploma or Degree in Engineering"
+  },
+  "23372": {
+   "id": 23372,
+   "title": "NTA JEE MAIN Session 2 Paper II Result 2026 – Out",
+   "link": "https://rojgarresult.com/nta-jee-main-2026-session-2/",
+   "date": "2026-05-06T00:05:06",
+   "modified": "2026-05-06T00:12:56",
+   "excerpt": "NTA JEEMAIN 2026 Result for Session 2 Examination (April 2026) Latest Update: JEE Main 2026 Session 2 Result 2026. Out. 📢 JEE Main 2026 Session 2 exam 2–9 April se hoga.👉 Complete Syllabus Check Kare Post Update Date: 06",
+   "sections": [
+    "syllabus"
+   ],
+   "last_date": "25/02/2026"
+  },
+  "27050": {
+   "id": 27050,
+   "title": "Chandigarh Administration Clerk Online Form 2026 for 257 Post",
+   "link": "https://rojgarresult.com/chandigarh-administration-clerk-2026/",
+   "date": "2026-04-13T18:40:37",
+   "modified": "2026-04-13T18:47:33",
+   "excerpt": "Chandigarh Clerk & Steno Typist Recruitment 2026 Apply Online for 257 Post Post Update Date: 13-04-2026 Short Description : The Department of Personnel, Chandigarh Administration (hereinafter referred as “this Department",
+   "sections": [
+    "syllabus"
+   ],
+   "last_date": "26/04/2026"
+  },
+  "26782": {
+   "id": 26782,
+   "title": "Patna High Court Technical Assistant Online Form 2026",
+   "link": "https://rojgarresult.com/patna-high-court-technical-assistant-2026/",
+   "date": "2026-04-01T12:07:00",
+   "modified": "2026-04-01T23:38:20",
+   "excerpt": "Patna High Court Technical Assistant Recruitment 2026 Apply for 53 Post Post Update Date: 31-03-2026 Short Description : Patna High Court Technical Assistant Adv. No – PHC/01/2026 Recruitment Notification. Patna High Cou",
+   "sections": [
+    "syllabus"
+   ],
+   "last_date": "30/04/2026"
+  },
+  "24429": {
+   "id": 24429,
+   "title": "DSSSB Various Post Online Form 2026 for 216 Post",
+   "link": "https://rojgarresult.com/dsssb-various-post-2026/",
+   "date": "2026-03-23T23:10:53",
+   "modified": "2026-03-29T14:08:32",
+   "excerpt": "Delhi DSSSB Recruitment 2026 Apply Online for 216 Post Post Update Date: 23-03-2026 Short Description : Delhi Subordinate Service Selection Board (DSSSB) has relased Assistant Manager, Assistant Grade I, Radiographer, Op",
+   "sections": [
+    "syllabus"
+   ],
+   "last_date": "28/03/2026"
+  },
+  "21639": {
+   "id": 21639,
+   "title": "Rajasthan RSSB Jamadar Result 2026 | Grade II",
+   "link": "https://rojgarresult.com/rajasthan-rssb-jamadar-2025/",
+   "date": "2026-02-17T19:20:38",
+   "modified": "2026-02-17T19:20:38",
+   "excerpt": "Rajasthan RSSB Jamadar Grade II Result 2026 Post Update Date: 17-02-2026 Short Description: RSSB Jamadar Grade II Result 2026 for 72 Post: Rajasthan Staff Selection Board (RSSB) Official Notification is released Online F",
+   "sections": [
+    "syllabus"
+   ]
+  },
+  "38481": {
+   "id": 38481,
+   "title": "Exam Prep Karo App Walkthrough",
+   "link": "https://rojgarresult.com/exam-prep-karo-app/",
+   "date": "2026-12-07T19:54:31",
+   "modified": "2026-12-07T19:54:31",
+   "excerpt": "Plan Learn Doubts Tests Progress Exam On Exam Prep Karo App Post Date: 06-12-2026 Short Description : Exam Prep Karo is an initiative of the Ministry of Education that provides clear and well-organized support to every s",
+   "sections": [
+    "yojna"
+   ],
+   "org": "Ministry of Education"
+  },
+  "29782": {
+   "id": 29782,
+   "title": "UP Rojgar Mela Recruitment 2026 : Jaunpur, Hardoi, Fatehpur, Raebareli, Fatehpur, Hardoi, Barabanki",
+   "link": "https://rojgarresult.com/up-rojgar-mela-recruitment-2026/",
+   "date": "2026-11-11T12:20:29",
+   "modified": "2026-11-11T18:28:15",
+   "excerpt": "Uttar Pradesh Jobs Fair 2026 Rojgar Mela – उत्तर प्रदेश में रोजगार मेला Post Update Date: 11-11-2026 Short Description : Uttar Pradesh Employment Office has released a notification for the UP Rojgar Mela in Various Distr",
+   "sections": [
+    "yojna"
+   ],
+   "org": "Uttar Pradesh Employment Office",
+   "vacancy": "Post Wise"
+  },
+  "34295": {
+   "id": 34295,
+   "title": "KVS Samvida Sathi Portal Registration 2026 Apply Online Form",
+   "link": "https://rojgarresult.com/kvs-samvida-sathi-portal/",
+   "date": "2026-08-22T18:29:04",
+   "modified": "2026-08-22T18:34:56",
+   "excerpt": "KVS Samvida Sathi Portal Online Form 2026 Post Date: 22-08-2026 Short Description : KVS Samvida Sathi Portal Registration 2026 Apply Online Form Kendriya Vidyalaya Sangathan has released notification for KVS Samvida Sath",
+   "sections": [
+    "yojna"
+   ],
+   "org": "Kendriya Vidyalaya Sangathan",
+   "vacancy": "Post Wise",
+   "last_date": "N/A"
+  },
+  "25568": {
+   "id": 25568,
+   "title": "UP Free Scooty Yojana 2026 | Rani Lakshmi Bai Scooty Yojana",
+   "link": "https://rojgarresult.com/up-free-scooty-yojana/",
+   "date": "2026-08-01T08:50:46",
+   "modified": "2026-08-01T09:03:08",
+   "excerpt": "UP Free Scooty Yojana Registration 2026 Apply Online Form Post Update Date: 01-08-2026 Short Description : UP Free Scooty Yojana Registration 2026 Online Form | उत्तर प्रदेश की योगी सरकार ने मेधावी बेटियों की उच्च शिक्षा",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "N/A"
+  },
+  "30679": {
+   "id": 30679,
+   "title": "UP Private Jobs 2026 Online Form | New Update",
+   "link": "https://rojgarresult.com/up-private-jobs-2026/",
+   "date": "2026-07-24T10:20:19",
+   "modified": "2026-07-24T10:25:22",
+   "excerpt": "Uttar Pradesh Private Jobs Recruitment 2026 Apply Online Form Post Update Date: 24-07-2026 Short Description : UP Private Jobs 2026 – The private jobs available through Rojgar Sangam in Uttar Pradesh are private-sector o",
+   "sections": [
+    "yojna"
+   ],
+   "org": "Uttar Pradesh Private",
+   "vacancy": "Post Wise",
+   "last_date": "Post & Vacancy Wise"
+  },
+  "13420": {
+   "id": 13420,
+   "title": "UP Rojgar Mela Registration 2026 Online Form",
+   "link": "https://rojgarresult.com/up-rojgar-mela/",
+   "date": "2026-05-12T14:15:49",
+   "modified": "2026-05-12T20:23:51",
+   "excerpt": "Uttar Pradesh Rojgar Mela Recruitment 2026 Apply Online through Sewayojan Portal Post Update Date: 12-05-2026 Short Description : Uttar Pradesh Employment Office has released a notification for the UP Rojgar Mela Recruit",
+   "sections": [
+    "yojna"
+   ],
+   "org": "Uttar Pradesh Employment Office",
+   "vacancy": "Post Wise"
+  },
+  "28943": {
+   "id": 28943,
+   "title": "UP Janganana Self Enumeration Registration 2026 Online Form",
+   "link": "https://rojgarresult.com/up-janganana-self-enumeration-2026/",
+   "date": "2026-05-09T14:44:27",
+   "modified": "2026-05-09T14:54:44",
+   "excerpt": "UP Self Enumeration Online Form 2026 for UP Census Registration 2027 Post Date: 09-05-2026 Short Description : The Office of the Registrar General & Census Commissioner (UP Census) has issued a notification allowing resi",
+   "sections": [
+    "yojna"
+   ],
+   "org": "Office of the Registrar General & Census Commissioner UP Census",
+   "last_date": "21/05/2026"
+  },
+  "28090": {
+   "id": 28090,
+   "title": "ONGC Scholarship Registration 2026 Apply Online Form",
+   "link": "https://rojgarresult.com/ongc-scholarship-2026/",
+   "date": "2026-04-27T22:42:52",
+   "modified": "2026-04-28T14:50:35",
+   "excerpt": "ONGC Merit Scholarship Online Form 2026 Post Update Date: 28-04-2026 Short Description : ONGC Scholarship Registration 2026 Online Form | ONGC Merit Scholarship एक प्रतिष्ठित छात्रवृत्ति योजना है, जो आर्थिक रूप से कमजोर ",
+   "sections": [
+    "yojna"
+   ]
+  },
+  "14885": {
+   "id": 14885,
+   "title": "Bihar Rojgar Mela Registration 2026 | Bihar Job Fair Online Form 2026",
+   "link": "https://rojgarresult.com/bihar-rojgar-mela/",
+   "date": "2026-03-16T11:35:05",
+   "modified": "2026-03-16T12:06:02",
+   "excerpt": "Bihar Job Fair Rojgar Mela Registration 2026 Online Form Post Update Date: 16-03-2026 Short Description : Bihar Rojgar Mela , Bihar Job Fair Registration 2026 Online Form | बिहार सरकार द्वारा आयोजित एक रोजगार मेला (Job F",
+   "sections": [
+    "yojna"
+   ],
+   "org": "महिला एवं बाल विकास निगम, बिहार"
+  },
+  "25585": {
+   "id": 25585,
+   "title": "Mukhyamantri Pratigya Yojna Registration 2026 Online Form",
+   "link": "https://rojgarresult.com/mukhyamantri-pratigya-yojna/",
+   "date": "2026-03-15T13:57:11",
+   "modified": "2026-03-15T14:00:12",
+   "excerpt": "CM Pratigya Scheme Registration 2026 Apply Online Form Post Date: 15-03-2026 Short Description : Bihar Mukhyamantri Pratigya Scheme Registration 2026 Online Form | मुख्यमंत्री प्रतिज्ञा योजना (CM PRATIGYA Yojana) बिहार स",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "N/A"
+  },
+  "23778": {
+   "id": 23778,
+   "title": "Mukhyamantri Kanya Sumangala Yojana Online Form 2026",
+   "link": "https://rojgarresult.com/mukhyamantri-kanya-sumangala-yojana/",
+   "date": "2026-02-10T17:24:48",
+   "modified": "2026-02-10T17:24:48",
+   "excerpt": "Uttar Pradesh Mukhyamantri Kanya Sumangala Yojana 2026 Apply Online Form Post Update Date: 10-02-2026 Short Description: Mahila Avam Bal Vikas Vibhag Uttar Pradesh Sarkar, The Mukhyamantri Kanya Sumangala Yojana (MKSY) c",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "General/ OBC / EWS : 0/- SC / ST : 0/-"
+  },
+  "21845": {
+   "id": 21845,
+   "title": "UP Anganwadi Helper Online Form 2025 | All District",
+   "link": "https://rojgarresult.com/up-anganwadi-helper-online-form-2025/",
+   "date": "2025-12-15T20:07:40",
+   "modified": "2025-12-15T20:07:40",
+   "excerpt": "Uttar Pradesh UP ICDS Anganwadi Bharti Helper Recruitment 2025: Apply Online Form Post Date: 15-12-2025 Short Description: Uttar Pradesh Government UP Anganwadi Bharti (District Wise) : Recruitment Official Notification ",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "General / OBC / EWS : 0/- SC / ST / PH : 0/- No Application Fee for the All Candidates."
+  },
+  "21814": {
+   "id": 21814,
+   "title": "UP Anganwadi Worker AWW Online Form 2025 | District Wise Update",
+   "link": "https://rojgarresult.com/up-anganwadi-bharti-nov-2025/",
+   "date": "2025-11-21T12:00:44",
+   "modified": "2025-11-21T12:00:44",
+   "excerpt": "Uttar Pradesh UP ICDS Anganwadi Bharti Worker Recruitment 2025: Apply Online Form Post Date: 21-11-2025 Short Description: Uttar Pradesh Government UP Anganwadi Bharti (District Wise) : Recruitment Official Notification ",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "General / OBC / EWS : 0/- SC / ST / PH : 0/- No Application Fee for the All Candidates."
+  },
+  "11004": {
+   "id": 11004,
+   "title": "NTA CSIR UGC NET June 2025 E Certificate download",
+   "link": "https://rojgarresult.com/nta-csir-ugc-net/",
+   "date": "2025-08-20T19:20:52",
+   "modified": "2025-08-20T19:20:52",
+   "excerpt": "NTA CSIR UGC NET June 2025 E Certificate Download Post Update Date: 03-12-2025 Short Description: NTA CSIR NET Result / Score Card 2025 : NTA CSIR UGC NET Application Form 2025 has been issued by Council of Scientific & ",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "26 June 2025"
+  },
+  "15503": {
+   "id": 15503,
+   "title": "Pradhan Mantri Awas Yojana Registration 2025 | PMAY Urban 2.0",
+   "link": "https://rojgarresult.com/pradhan-mantri-awas-yojana/",
+   "date": "2025-05-29T00:35:04",
+   "modified": "2025-05-29T00:35:04",
+   "excerpt": "PMAY Awas Yojana Registration 2025 Online Form Post Update Date: 29-05-2025 Short Description: Pradhan Mantri Awas Yojana 2025 Apply Online Form : PMAY Pradhan Mantri Awas Yojana Online Form 2025, Notification has been r",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "PMAY Awas Yojana"
+  },
+  "9588": {
+   "id": 9588,
+   "title": "Haryana Mukhyamantri Awas Yojana Registration 2025 Online Form",
+   "link": "https://rojgarresult.com/haryana-mukhyamantri-awas-yojana/",
+   "date": "2025-05-11T19:10:17",
+   "modified": "2025-05-11T19:10:17",
+   "excerpt": "Housing Department of Haryana Registration 2025 Online Form Post Update Date: 11-05-2025 Short Description: Haryana Mukhyamantri Awas Yojana 2025 Apply Online Form : Housing Department of Haryana Online Form 2025, Offici",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Housing Department of Haryana"
+  },
+  "14314": {
+   "id": 14314,
+   "title": "UP Berojgari Bhatta Online Form 2025",
+   "link": "https://rojgarresult.com/up-berojgari-bhatta/",
+   "date": "2025-05-11T19:00:23",
+   "modified": "2025-05-11T19:00:23",
+   "excerpt": "Uttar Pradesh Berojgari Bhatta Registration 2025 Apply Online Form Post Update Date: 11-05-2025 Short Description: UP Berojgari Bhatta 2025 Apply Online Form : Uttar Pradesh UP Berojgari Bhata Yojana Online Form 2025, No",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Uttar Pradesh Berojgari Bhatta Yojana"
+  },
+  "8343": {
+   "id": 8343,
+   "title": "Mukhyamantri Balika Protsahan Yojana Online Form 2025 | Registration",
+   "link": "https://rojgarresult.com/mukhyamantri-balika-protsahan-yojana/",
+   "date": "2025-02-15T01:30:22",
+   "modified": "2025-02-15T01:30:22",
+   "excerpt": "Bihar Mukhyamantri Kanya Utthan Yojana Registration 2025: Online Form Post Update Date: 15-02-2025 Short Description: Mukhyamantri Balika Protsahan Yojana 2025 Apply Online Form : Bihar Mukhyamantri Kanya Utthan Yojana O",
+   "sections": [
+    "yojna"
+   ],
+   "org": "Bihar Mukhyamantri Kanya Utthan Yojana",
+   "last_date": "Notified Soon"
+  },
+  "13820": {
+   "id": 13820,
+   "title": "Subhadra Yojana Registration 2025 | हर साल मिलेंगें दस हजार",
+   "link": "https://rojgarresult.com/subhadra-yojana/",
+   "date": "2025-01-12T01:02:07",
+   "modified": "2025-01-12T01:02:07",
+   "excerpt": "Subhadra Yojana Registration 2025 Online Form Post Update Date: 12-01-2025 Short Description: Subhadra Yojana 2025 Apply Online Form : Subhadra Yojana Online Form 2025, Notification has been released on the website @http",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Odisha Government"
+  },
+  "9651": {
+   "id": 9651,
+   "title": "PM Vishwakarma Yojana Registration 2025 Online Form",
+   "link": "https://rojgarresult.com/pm-vishwakarma-yojana/",
+   "date": "2025-01-11T00:50:09",
+   "modified": "2025-01-11T00:50:09",
+   "excerpt": "PM Vishwakarma Kaushal Samman Yojana Online Form 2025 Post Update Date: 11-01-2025 Short Description: PM Vishwakarma Yojna 2025 Apply Online Form : Prime Minister Vishwakarma Kaushal Samman Yojana Online Form 2025, Notif",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Prime Minister Vishwakarma Kaushal Samman Yojana"
+  },
+  "13980": {
+   "id": 13980,
+   "title": "Bhagya Laxmi Yojana 2025 | लड़कियों को 2 लाख रुपए की आर्थिक सहायता",
+   "link": "https://rojgarresult.com/bhagya-laxmi-yojana/",
+   "date": "2025-01-11T00:45:07",
+   "modified": "2025-01-11T00:45:07",
+   "excerpt": "Uttar Pradesh UP Bhagya Laxmi Yojana Registration 2025 Post Update Date: 11-01-2025 Short Description: Bhagya Laxmi Yojana 2025 Apply Online Form : Uttar Pradesh Bhagya Laxmi Yojana Registration 2025, Notification has be",
+   "sections": [
+    "yojna"
+   ],
+   "org": "Uttar Pradesh UP Government Scheme (महिला एंव बल विकास विभाग, उत्तर प्रदेश)",
+   "last_date": "Notified Soon"
+  },
+  "13362": {
+   "id": 13362,
+   "title": "UP Marriage Incentive Reward Scheme Registration 2025",
+   "link": "https://rojgarresult.com/up-marriage-incentive-reward-scheme/",
+   "date": "2025-01-10T20:00:03",
+   "modified": "2025-01-10T20:00:03",
+   "excerpt": "UP Vivah Protsahan Puruskar Yojana Registration 2025 Online Form Post Update Date: 10-01-2025 Short Description: UP Marriage Incentive Reward Scheme 2025 Apply Online Form : UP Vivah Protsahan Puruskar Yojana Online Form",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon"
+  },
+  "10378": {
+   "id": 10378,
+   "title": "Delhi Mukhyamantri Mahila Samman Yojana | हर माह मिलेंगे Rs. 1000/-",
+   "link": "https://rojgarresult.com/delhi-mukhyamantri-mahila-samman-yojana/",
+   "date": "2024-12-26T19:25:54",
+   "modified": "2024-12-26T19:25:54",
+   "excerpt": "Delhi Mukhyamantri Mahila Samman Yojana Registration 2024: Online Form Post Update Date: 26-12-2024 Short Description: Mukhyamantri Mahila Samman Yojana 2024 Apply Online Form : Delhi Mukhyamantri Mahila Samman Yojana 20",
+   "sections": [
+    "yojna"
+   ],
+   "org": "Delhi Government (Kejriwal Sarkar)",
+   "last_date": "Notified Soon"
+  },
+  "14931": {
+   "id": 14931,
+   "title": "BSNL Tower Kaise Lagwaye | अपनी जमीन या छत पर टावर लगवाए",
+   "link": "https://rojgarresult.com/bsnl-tower-kaise-lagwaye/",
+   "date": "2024-11-19T18:08:37",
+   "modified": "2024-11-19T18:08:37",
+   "excerpt": "BSNL Tower Application Form 2024 Post Date: 19-11-2024 Short Description: BSNL Tower Kaise Lagwaye 2024 Apply for Tower: Bharat Sanchar Nigam Limited Online Form 2024, Notification has been released on the Official websi",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Bharat Sanchar Nigam Limited"
+  },
+  "7871": {
+   "id": 7871,
+   "title": "Haryana Saksham Yojana Online Form 2024 | Berojgari Bhatta | hreyahs.gov.in",
+   "link": "https://rojgarresult.com/haryana-saksham-yojana/",
+   "date": "2024-11-18T19:18:32",
+   "modified": "2024-11-18T19:18:32",
+   "excerpt": "Haryana Berojgari Bhatta Registration 2024: Online Form for Haryana Saksham Yojna Post Update Date: 18-11-2024 Short Description: Haryana Saksham Yojana 2024 Apply Online Form : Haryana Berojgari Bhatta Online Form 2024,",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Haryana Berojgari Bhatta"
+  },
+  "9646": {
+   "id": 9646,
+   "title": "UPAVP House Plot Flats Registration 2024 Online Form",
+   "link": "https://rojgarresult.com/upavp-2024/",
+   "date": "2024-11-10T22:58:40",
+   "modified": "2024-11-10T22:58:40",
+   "excerpt": "Uttar Pradesh Avas Vikas Parishad Registration 2024 Online Form Post Update Date: 10-11-2024 Short Description: UPAVP House Plot Flats 2024 Apply Online Form : Uttar Pradesh Avas Vikas Parishad Online Form 2024, Notifica",
+   "sections": [
+    "yojna"
+   ],
+   "org": "UP Housing and Development Board",
+   "last_date": "Notified Soon"
+  },
+  "8903": {
+   "id": 8903,
+   "title": "LIC Golden Jubilee Scholarship Online Form 2024",
+   "link": "https://rojgarresult.com/lic-golden-jubilee-scholarship/",
+   "date": "2024-10-22T11:28:43",
+   "modified": "2024-10-22T11:28:43",
+   "excerpt": "LIC Scholarship Registration Online Form 2024 Post Update Date: 22-10-2024 Short Description: LIC Golden Jubilee Scholarship Scheme Online Form 2024: Apply Online for LIC Golden Jubilee Scholarships Scheme for Life Insur",
+   "sections": [
+    "yojna"
+   ]
+  },
+  "14058": {
+   "id": 14058,
+   "title": "Free Scooty Yojana Registration 2024 Online Form",
+   "link": "https://rojgarresult.com/free-scooty-yojana/",
+   "date": "2024-10-20T00:10:46",
+   "modified": "2024-10-20T00:10:46",
+   "excerpt": "Free Scooty Yojana Online Form 2024 Post Update Date: 20-10-2024 Short Description: Free Scooty Yojana 2024 Apply Online Form : Labour Department Haryana Online Form 2024, Notification has been released on the website @h",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Labour Department Haryana"
+  },
+  "11498": {
+   "id": 11498,
+   "title": "Meri Fasal Mera Byora Registration 2024 Online Form",
+   "link": "https://rojgarresult.com/meri-fasal-mera-byora/",
+   "date": "2024-10-13T12:45:31",
+   "modified": "2024-10-13T12:45:31",
+   "excerpt": "Meri Fasal Mera Byora Online Form 2024 Post Update Date: 13-10-2024 Short Description: Meri Fasal Mera Byora 2024 Apply Online Form : Department of Agricuture and Farmers Welfare, Haryana Online Form 2024, Notification h",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Department of Agricuture and Farmers Welfare, Haryana"
+  },
+  "8377": {
+   "id": 8377,
+   "title": "UP CM Fellowship Yojana Online Form 2024 | Programme Registration",
+   "link": "https://rojgarresult.com/up-cm-fellowship/",
+   "date": "2024-10-13T12:30:27",
+   "modified": "2024-10-13T12:30:27",
+   "excerpt": "Uttar Pradesh CM Urban Fellowship Programme Registration 2024: Online Form Post Update Date: 13-10-2024 Short Description: UP CM Fellowship Yojana 2024 Apply Online Form : UP Akankshi Nagar Yojana, Uttar Pradesh CM Urban",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Update Soon",
+   "org": "Uttar Pradesh CM Urban Fellowship Programme"
+  },
+  "10325": {
+   "id": 10325,
+   "title": "CG Berojgari Bhatta Online Form 2024 | आर्थिक सहायता Rs. 2500/-",
+   "link": "https://rojgarresult.com/cg-berojgari-bhatta/",
+   "date": "2024-10-13T12:20:12",
+   "modified": "2024-10-13T12:20:12",
+   "excerpt": "Chhattisgarh Berojgari Bhatta Registration 2024 Apply Online Form Post Update Date: 13-10-2024 Short Description: CG Berojgari Bhatta 2024 Apply Online Form : Chhattisgarh Berojgari Bhatta Yojana Online Form 2024, Notifi",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Chhattisgarh Berojgari Bhatta Yojana"
+  },
+  "14241": {
+   "id": 14241,
+   "title": "PM Internship Yojana Portal Registration 2024 Online Form",
+   "link": "https://rojgarresult.com/pm-internship-yojana-portal/",
+   "date": "2024-10-12T18:45:12",
+   "modified": "2024-10-12T18:45:12",
+   "excerpt": "Prime Minister Internship Scheme Registration 2024 Online Form Post Update Date: 12-10-2024 Short Description: PM Internship Yojana Portal 2024 Apply Online Form : Prime Minister Internship Scheme Online Form 2024, Notif",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Prime Minister Internship Scheme"
+  },
+  "10137": {
+   "id": 10137,
+   "title": "PM Surya Ghar Yojana Muft Bijli Solar Rooftop Registration 2024",
+   "link": "https://rojgarresult.com/pm-surya-ghar-yojana/",
+   "date": "2024-10-10T23:50:22",
+   "modified": "2024-10-10T23:50:22",
+   "excerpt": "PM Solar Rooftop Registration 2024 Online Form Post Update Date: 10-10-2024 Short Description: PM Surya Ghar Yojana Muft Bijli Solar Rooftop 2024 Apply Online Form : PM Surya Ghar Muft Bijli Online Form 2024, Notificatio",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Ministry of New And Renewable Energy"
+  },
+  "14396": {
+   "id": 14396,
+   "title": "Mukyamantri Yuva Prashikshan Yojana Registration 2024 Online Form",
+   "link": "https://rojgarresult.com/mukyamantri-yuva-prashikshan-yojana/",
+   "date": "2024-10-09T11:51:55",
+   "modified": "2024-10-09T11:51:55",
+   "excerpt": "Chief Minister Yuva Karya Prashikshan Yojana CMYKPY Registration 2024 Online Form Post Date: 09-10-2024 Short Description: Mukyamantri Yuva Prashikshan Yojana 2024 Apply Online Form : Chief Minister Yuva Karya Prashiksha",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Chief Minister Yuva Karya Prashikshan Yojana CMYKPY"
+  },
+  "14342": {
+   "id": 14342,
+   "title": "Ration Card will Provide Ration Twice a Month | महीने में दो बार मिलेगा राशन",
+   "link": "https://rojgarresult.com/ration-card-will-provide-ration-twice-a-month/",
+   "date": "2024-10-07T13:09:05",
+   "modified": "2024-10-07T13:09:05",
+   "excerpt": "Ration card holders of this colour will get ration twice a month, the government made a big change in the scheme Post Date: 07-10-2024 Short Description: Ration Card will Provide Ration Twice a Month : Ration card holder",
+   "sections": [
+    "yojna"
+   ],
+   "org": "Jharkhand Government"
+  },
+  "12293": {
+   "id": 12293,
+   "title": "Ladla Bhai Yojana Registration 2024 Apply Online Form",
+   "link": "https://rojgarresult.com/ladla-bhai-yojana-registration/",
+   "date": "2024-10-06T01:02:21",
+   "modified": "2024-10-06T01:02:21",
+   "excerpt": "Ladla Bhai Yojana Sarkari Scheme 2024 Online Form Post Update Date: 06-10-2024 Short Description: Ladla Bhai Yojana 2024 Apply Online Form : Maharashtra Government Ladla Bhai Yojana Online Form 2024, Notification has bee",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Maharashtra Government Ladla Bhai Yojana"
+  },
+  "14184": {
+   "id": 14184,
+   "title": "UP Marriage Grant Scheme Registration 2024 | विवाह अनुदान योजना",
+   "link": "https://rojgarresult.com/up-marriage-grant-scheme/",
+   "date": "2024-10-01T14:28:58",
+   "modified": "2024-10-01T14:28:58",
+   "excerpt": "Uttar Pradesh Marriage Grant Scheme Registration 2024 Online Form Post Date: 01-10-2024 Short Description: UP Marriage Grant Scheme 2024 Apply Online Form : Uttar Pradesh Marriage Grant Yojana Online Form 2024, Notificat",
+   "sections": [
+    "yojna"
+   ],
+   "last_date": "Notified Soon",
+   "org": "Uttar Pradesh Marriage Grant Scheme"
+  },
+  "35522": {
+   "id": 35522,
+   "title": "UPESSC UP Primary Teacher PRT Result 2026 for 12405 Post",
+   "link": "https://rojgarresult.com/upessc-up-primary-teacher-2026/",
+   "date": "2026-12-14T15:30:08",
+   "modified": "2026-12-14T15:34:03",
+   "excerpt": "UP PRT Assistant Teacher Primary Super TET Result 2026 for 12405 Post Post Update Date: 14-12-2026 Short Description : Uttar Pradesh Education Service Selection Commission (UPESSC) has soon the UPESSC UP Primary Teacher ",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+   "vacancy": "12405 Post",
+   "last_date": "11/11/2026"
+  },
+  "35209": {
+   "id": 35209,
+   "title": "UPESSC UP Assistant Professor Result 2027 for 1936 Post",
+   "link": "https://rojgarresult.com/upessc-up-assistant-professor-2026/",
+   "date": "2026-12-12T12:45:21",
+   "modified": "2026-12-12T13:03:14",
+   "excerpt": "UPESSC Assistant Professor Recruitment 2026 Result for 1936 Post Post Update Date: 12-12-2026 Short Description : Uttar Pradesh Education Service Selection Commission (UPESSC) has soon the UPESSC UP Assistant Professor R",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+   "vacancy": "1936 Post",
+   "last_date": "07/10/2026"
+  },
+  "36119": {
+   "id": 36119,
+   "title": "MPESB MP Police Constable Driver Admit Card 2027 for 1000 Post",
+   "link": "https://rojgarresult.com/mpesb-mp-police-constable-driver-2026/",
+   "date": "2026-12-12T12:15:02",
+   "modified": "2026-12-12T12:34:45",
+   "excerpt": "MPESB Constable Driver Recruitment 2026 Admit Card for 1000 Post Post Update Date: 12-12-2026 Short Description : MPESB MP Police Constable Driver Admit Card 2027 Released soon on the official website of the Madhya Prade",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Madhya Pradesh Employees Selection Board",
+   "vacancy": "1000 Post",
+   "last_date": "29/10/2026"
+  },
+  "36580": {
+   "id": 36580,
+   "title": "UPESSC UP Principal Admit Card 2027 for 1475 Post",
+   "link": "https://rojgarresult.com/upessc-up-principal-2026/",
+   "date": "2026-12-12T11:40:03",
+   "modified": "2026-12-12T11:46:16",
+   "excerpt": "UP Principal Recruitment 2026 Admit Card for 1475 Post Post Update Date: 12-12-2026 Short Description : UPESSC UP Principal Admit Card 2027 Released Soon on the official website of the Uttar Pradesh Education Service Sel",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+   "vacancy": "1475 Post",
+   "last_date": "22/11/2026"
+  },
+  "23870": {
+   "id": 23870,
+   "title": "BPSC Bihar Teacher TRE 4 Admit Card 2027 for 33320 Post",
+   "link": "https://rojgarresult.com/bpsc-bihar-teacher-tre-4-0-2026/",
+   "date": "2026-12-11T11:23:40",
+   "modified": "2026-12-11T11:26:03",
+   "excerpt": "BPSC TRE 4.0 Admit Card 2027 Post Update Date: 11-12-2026 Short Description : BPSC Bihar Teacher TRE 4.0 Admit Card 2027 Released Soon on the official website of the Bihar Public Service Commission. Candidates who applie",
+   "sections": [
+    "upcoming"
+   ],
+   "last_date": "02/11/2026",
+   "vacancy": "Class 1-5 | Class 6-8 | Class 9-10 | Class 11-12 | Transgender"
+  },
+  "35587": {
+   "id": 35587,
+   "title": "UPSC Engineering Service Admit Card 2027",
+   "link": "https://rojgarresult.com/upsc-engineering-service-2027/",
+   "date": "2026-12-09T09:40:29",
+   "modified": "2026-12-09T09:43:32",
+   "excerpt": "UPSC Engineering Service Recruitment 2026 Admit Card for 480 Post Post Update Date: 09-12-2026 Short Description : UPSC Engineering Service Admit Card 2027 Released on the official website of the Union Public Service Com",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Union Public Service Commission",
+   "vacancy": "480 Post",
+   "last_date": "06/10/2026"
+  },
+  "38491": {
+   "id": 38491,
+   "title": "ICG Assistant Commandant Online Form 2026 for 119 Post",
+   "link": "https://rojgarresult.com/icg-assistant-commandant-2026/",
+   "date": "2026-12-08T11:06:42",
+   "modified": "2026-12-08T11:06:42",
+   "excerpt": "Indian Coast Guard Assistant Commandant General Duty, Technical Engineering & Electrical / Electronics for 2028 Batch) Recruitment 2026 Post Date: 08-12-2026 Short Description : Indian Coast Guard (ICG) has released noti",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Indian Coast Guard (ICG)",
+   "vacancy": "119 Post",
+   "last_date": "27/12/2026"
+  },
+  "31364": {
+   "id": 31364,
+   "title": "UPPSC RO ARO Admit Card 2026 for 501 Post",
+   "link": "https://rojgarresult.com/uppsc-ro-aro-2026/",
+   "date": "2026-12-01T18:30:02",
+   "modified": "2026-12-01T18:33:23",
+   "excerpt": "UPPSC Review Officer / Assistant Review Officer Admit Card 2026 – Out Soon Post Update Date: 01-12-2026 Short Description :UPPSC RO ARO Admit Card 2026 Released Soon on the official website of the Uttar Pradesh Public Se",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Uttar Pradesh Public Service Commission",
+   "vacancy": "501 Post",
+   "last_date": "26/11/2026"
+  },
+  "37962": {
+   "id": 37962,
+   "title": "BPSC Associate Professor Online Form 2026",
+   "link": "https://rojgarresult.com/bpsc-associate-professor-2026/",
+   "date": "2026-11-27T20:08:46",
+   "modified": "2026-11-28T00:34:33",
+   "excerpt": "BPSC Associate Professor Recruitment 2026 Apply Online for 12 Post Post Update Date: 27-11-2026 Short Description : Bihar Public Service Commission (BPSC) has released notification for BPSC Associate Professor in which t",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Bihar Public Service Commission (BPSC)",
+   "vacancy": "12 Post",
+   "last_date": "21/01/2027"
+  },
+  "22175": {
+   "id": 22175,
+   "title": "DRDO CEPTAM 11 Tier II Result 2026 for 764 Post",
+   "link": "https://rojgarresult.com/drdo-ceptam-11-2025/",
+   "date": "2026-11-10T10:25:03",
+   "modified": "2026-11-10T10:27:18",
+   "excerpt": "DRDO Tier II Result 2026 – Out Soon Post Update Date: 10-11-2026 Short Description : DRDO CEPTAM 11 Tier II Result 2026 is Released Soon on the official website of Defense Research & Development Organisation, its Exam wa",
+   "sections": [
+    "upcoming"
+   ],
+   "last_date": "11/01/2026"
+  },
+  "35191": {
+   "id": 35191,
+   "title": "UKSSSC Personal Assistant Admit Card 2026 for 101 Post",
+   "link": "https://rojgarresult.com/uksssc-personal-assistant-2026/",
+   "date": "2026-10-26T11:13:59",
+   "modified": "2026-10-26T12:00:08",
+   "excerpt": "UKSSSC Personal Assistant, Stenographer & Other Group ‘C’ Posts Recruitment 2026 Admit Card : Out Soon Post Update Date: 26-10-2026 Short Description : UKSSSC Personal Assistant Admit Card 2026 Released Soon on the offic",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Uttarakhand Subordinate Service Selection Commission",
+   "vacancy": "101 Post",
+   "last_date": "14/10/2026"
+  },
+  "36507": {
+   "id": 36507,
+   "title": "Delhi University DU Assistant Online Form 2026 for 126 Post",
+   "link": "https://rojgarresult.com/delhi-university-assistant-2026/",
+   "date": "2026-10-23T12:59:34",
+   "modified": "2026-10-30T10:23:32",
+   "excerpt": "Delhi University DU Assistant & Senior Assistant Recruitment 2026 Apply Online for 126 Post Post Update Date: 23-10-2026 Short Description : University of Delhi (DU) has released notification for Delhi University DU Assi",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "University of Delhi (New Delhi)",
+   "vacancy": "126 Post",
+   "last_date": "09/11/2026"
+  },
+  "36016": {
+   "id": 36016,
+   "title": "UPSSSC Sports Directorate Online Form 2026 for 108 Post",
+   "link": "https://rojgarresult.com/upsssc-sports-directorate-2026/",
+   "date": "2026-10-03T17:23:08",
+   "modified": "2026-10-03T17:23:08",
+   "excerpt": "UPSSSC Sports Directorate Recruitment 2026 Apply for 108 Post Post Update Date: 02-10-2026 Short Description : Uttar Pradesh Subordinate Service Selection Commission has released notification for UPSSSC Sports Directorat",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Uttar Pradesh Subordinate Service Selection Commission",
+   "vacancy": "108 Post",
+   "last_date": "04/11/2026"
+  },
+  "18479": {
+   "id": 18479,
+   "title": "UPESSC UP Assistant Professor BEd Admit Card 2026 for 107 Post",
+   "link": "https://rojgarresult.com/upessc-up-assistant-professor-bed/",
+   "date": "2026-09-21T09:45:03",
+   "modified": "2026-09-21T09:50:38",
+   "excerpt": "UP Assistant Professor BEd Admit Card 2026 – Out Soon Latest Update Date: UPESSC UP Assistant Professor BEd 2026 Exam Postponed on the official website. Post Update Date: 21-09-2026 Short Description : UPESSC UP Assistan",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Uttar Pradesh Education Service Selection Commission",
+   "vacancy": "107 Post",
+   "last_date": "20/07/2026"
+  },
+  "32696": {
+   "id": 32696,
+   "title": "UKSSSC Assistant Accountant Admit Card 2026 for 379 Post",
+   "link": "https://rojgarresult.com/uksssc-assistant-accountant-2026/",
+   "date": "2026-09-19T20:20:18",
+   "modified": "2026-09-19T20:28:24",
+   "excerpt": "UKSSSC Recruitment 2026 Admit Card for Group ‘C’ Assistant Accountant 379 Post Post Update Date: 19-09-2026 Short Description : UKSSSC Assistant Accountant Admit Card 2026 Released Soon on the official website of the Utt",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Uttarakhand Subordinate Service Selection Commission",
+   "vacancy": "379 Post",
+   "last_date": "15/08/2026"
+  },
+  "26887": {
+   "id": 26887,
+   "title": "MPESB Nursing Officer & Sister Tutor Result 2026 for 2317 Post",
+   "link": "https://rojgarresult.com/mpesb-mp-nursing-officer-sister-tutor-2026/",
+   "date": "2026-09-18T11:15:19",
+   "modified": "2026-09-18T11:19:21",
+   "excerpt": "MP Nursing Officer Result 2026 : Out Soon Post Update Date: 18-09-2026 Short Description : MPESB Nursing Officer & Sister Tutor Result 2026 is released Soon on the official website of Madhya Pradesh Employee Selection Bo",
+   "sections": [
+    "upcoming"
+   ],
+   "last_date": "25/04/2026"
+  },
+  "18851": {
+   "id": 18851,
+   "title": "MPPSC Transport Sub Inspector Result 2026",
+   "link": "https://rojgarresult.com/mppsc-transport-sub-inspector/",
+   "date": "2026-09-17T18:11:29",
+   "modified": "2026-09-17T18:17:44",
+   "excerpt": "MPPSC Transport SI Recruitment 2025: Result – Out Soon Post Update Date: 17-09-2026 Short Description: MPPSC Transport Sub Inspector Result 2026 is released Soon on the official website of Madhya Pradesh Public Service C",
+   "sections": [
+    "upcoming"
+   ]
+  },
+  "25364": {
+   "id": 25364,
+   "title": "UPSSSC Various Post UP Pollution Result 2026 for 115 Post",
+   "link": "https://rojgarresult.com/upsssc-various-post-2026/",
+   "date": "2026-09-17T17:58:04",
+   "modified": "2026-09-17T18:02:11",
+   "excerpt": "UPSSSC Pollution Control Board Result 2026 – Out Soon Post Update Date: 17-09-2026 Short Description : UPSSSC Various Post UP Pollution Result 2026 is released Soon on the official website of Uttar Pradesh Subordinate Se",
+   "sections": [
+    "upcoming"
+   ],
+   "last_date": "22/04/2026"
+  },
+  "18821": {
+   "id": 18821,
+   "title": "UPPSC Staff Nurse Result 2026",
+   "link": "https://rojgarresult.com/uppsc-staff-nurse/",
+   "date": "2026-09-09T10:00:14",
+   "modified": "2026-09-09T10:01:40",
+   "excerpt": "UPPSC Staff Nurse 2026 Result – Out Soon Post Update Date: 09-09-2026 Short Description : UPPSC Staff Nurse Result 2026 is Released Soon on the official website of Uttar Pradesh Public Service Commission, its Exam was he",
+   "sections": [
+    "upcoming"
+   ],
+   "last_date": "03/07/2025"
+  },
+  "34105": {
+   "id": 34105,
+   "title": "Nainital Bank Specialist Officer SO Admit Card 2026",
+   "link": "https://rojgarresult.com/nainital-bank-so-2026/",
+   "date": "2026-09-09T09:55:47",
+   "modified": "2026-09-09T09:59:06",
+   "excerpt": "Nainital Bank SO Admit Card 2026 : Out Soon Post Update Date: 09-09-2026 Short Description : Nainital Bank Specialist Officer SO Admit Card 2026 Released Soon on the official website of the The Nainital Bank Limited. Can",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "The Nainital Bank Limited",
+   "vacancy": "41 Post",
+   "last_date": "07/09/2026"
+  },
+  "20508": {
+   "id": 20508,
+   "title": "RPSC Rajasthan Police SI, Platoon Commander Final Result 2026",
+   "link": "https://rojgarresult.com/rpsc-rajasthan-police-si-platoon-commander-2025/",
+   "date": "2026-09-07T18:50:44",
+   "modified": "2026-09-07T18:55:58",
+   "excerpt": "RPSC SI Sub Inspector / Platoon Commander 2025 Interview Result 2026 – Out Soon Post Update Date: 07-09-2026 Short Description : RPSC SI, Platoon Commander Result 2026 is Released Soon on the official website of Rajastha",
+   "sections": [
+    "upcoming"
+   ],
+   "last_date": "08/09/2025"
+  },
+  "25936": {
+   "id": 25936,
+   "title": "UPSSSC ASO Assistant Statistical Officer Result 2026 for 1565 Post",
+   "link": "https://rojgarresult.com/upsssc-aso-2026/",
+   "date": "2026-09-07T18:45:31",
+   "modified": "2026-09-07T18:50:07",
+   "excerpt": "UPSSSC ASO Result 2026 – Out Soon Post Update Date: 07-09-2026 Short Description : UPSSSC ASO Result 2026 is Released Soon on the official website of Uttar Pradesh Subordinate Service Selection Commission (UPSSSC), its E",
+   "sections": [
+    "upcoming"
+   ],
+   "last_date": "15/05/2026 Last Date Extended",
+   "vacancy": "Click Here"
+  },
+  "35092": {
+   "id": 35092,
+   "title": "BPSSC Bihar Police Company Commander Online Form 2026 | Adv No 11/2026",
+   "link": "https://rojgarresult.com/bpssc-police-company-commander-2026/",
+   "date": "2026-09-07T18:03:29",
+   "modified": "2026-09-07T18:03:45",
+   "excerpt": "BPSSC Bihar Police Recruitment 2026 Apply Online for Company Commander 65 Post Post Update Date: 07-09-2026 Short Description : Bihar Police Subordinate Services Commission (BPSSC) has released notification for BPSSC Bih",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Bihar Police Subordinate Services Commission",
+   "vacancy": "65 Post",
+   "last_date": "10/10/2026"
+  },
+  "23130": {
+   "id": 23130,
+   "title": "RSSB Lab Assistant Result 2026",
+   "link": "https://rojgarresult.com/rssb-lab-assistant-2026/",
+   "date": "2026-08-31T14:02:17",
+   "modified": "2026-08-31T14:06:00",
+   "excerpt": "Rajasthan RSSB Lab Assistant Result 2026 – Out Soon Post Update Date: 31-08-2026 Short Description: RSSB Lab Assistant Result 2026 is Released Soon on the official website of Rajasthan Staff Selection Board (RSSB), its E",
+   "sections": [
+    "upcoming"
+   ]
+  },
+  "34343": {
+   "id": 34343,
+   "title": "East Coast Railway Apprentice Online Form 2026 for 1599 Post",
+   "link": "https://rojgarresult.com/east-coast-railway-apprentice-2026/",
+   "date": "2026-08-28T19:55:25",
+   "modified": "2026-08-28T22:28:14",
+   "excerpt": "East Coast Railway Recruitment 2026 Apply Online for Apprentices 1599 Post Post Update Date: 28-08-2026 Short Description : East Coast Railway (ECoR) has released notification for East Coast Railway Apprentice in which t",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "East Coast Railway (ECoR)",
+   "vacancy": "1599 Post",
+   "last_date": "15/09/2026"
+  },
+  "25667": {
+   "id": 25667,
+   "title": "Central Sanskrit University MTS Result 2026",
+   "link": "https://rojgarresult.com/csu-non-teaching-post-2026/",
+   "date": "2026-08-27T23:40:18",
+   "modified": "2026-08-27T23:49:37",
+   "excerpt": "Central Sanskrit University Non Teaching Post Result 2026 – Out Soon Post Update Date: 27-08-2026 Short Description : Central Sanskrit University MTS Result 2026 is Released Soon on the official website of Central Sanskr",
+   "sections": [
+    "upcoming"
+   ],
+   "last_date": "16/04/2026"
+  },
+  "29589": {
+   "id": 29589,
+   "title": "EDCIL Various Post Admit Card 2026 for 879 Post",
+   "link": "https://rojgarresult.com/edcil-various-post-2026/",
+   "date": "2026-08-26T11:20:25",
+   "modified": "2026-08-26T11:24:47",
+   "excerpt": "EDCIL Admit Card 2026 for Various Post 879 Post – Out Soon Post Date: 26-08-2026 Short Description : EDCIL Various Post Admit Card 2026 Released Soon on the official website of the EDCIL India Limited. Candidates who app",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "EDCIL India Limited",
+   "vacancy": "879 Post",
+   "last_date": "04/06/2026"
+  },
+  "34448": {
+   "id": 34448,
+   "title": "UPHESC Assistant Professor Result 2026",
+   "link": "https://rojgarresult.com/uphesc-assistant-professor-result/",
+   "date": "2026-08-26T11:05:03",
+   "modified": "2026-08-26T11:06:00",
+   "excerpt": "UPHESC Assistant Professor 2026 Result – Out Soon Post Date: 26-08-2026 Short Description : UPHESC Assistant Professor Result 2026 Declared Soon : The result for the 2026 recruitment conducted by the UPHESC Assistant Pro",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Uttar Pradesh Higher Education Service Commission"
+  },
+  "34268": {
+   "id": 34268,
+   "title": "NSPCL NTPC Senior Assistant Online Form 2026",
+   "link": "https://rojgarresult.com/nspcl-ntpc-senior-assistant-2026/",
+   "date": "2026-08-22T12:43:47",
+   "modified": "2026-08-25T14:31:44",
+   "excerpt": "NTPC Sail Power Company Limited Recruitment 2026 Apply Online for Senior Assistant 17 Post Post Update Date: 22-08-2026 Short Description : NTPC Sail Power Company Limited (NSPCL) has released notification for NSPCL NTPC",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "NTPC Sail Power Company Limited (NSPCL)",
+   "vacancy": "17 Post",
+   "last_date": "22/09/2026"
+  },
+  "33393": {
+   "id": 33393,
+   "title": "JKSSB Various Post Online Form 2026 for 518 Post",
+   "link": "https://rojgarresult.com/jkssb-various-post-2026/",
+   "date": "2026-08-05T10:59:05",
+   "modified": "2026-08-05T11:00:01",
+   "excerpt": "JKSSB Various Post Recruitment 2026 Apply Online for 518 Post Post Update Date: 05-08-2026 Short Description : The Jammu & Kashmir Services Selection Board (JKSSB) has released notification for JKSSB Various Post in whic",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "The Jammu & Kashmir Services Selection Board (JKSSB)",
+   "vacancy": "518 Post",
+   "last_date": "09/10/2026"
+  },
+  "32399": {
+   "id": 32399,
+   "title": "IGCAR Apprentices Online Form 2026 for 200 Post",
+   "link": "https://rojgarresult.com/igcar-apprentices-2026/",
+   "date": "2026-07-20T11:30:39",
+   "modified": "2026-07-26T01:37:47",
+   "excerpt": "Indira Gandhi Centre for Atomic Research Recruitment 2026 Apply Online for Apprentice 200 Post Post Date: 20-07-2026 Short Description : Indira Gandhi Centre for Atomic Research (IGCAR) has released notification for IGCA",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Indira Gandhi Centre for Atomic Research (IGCAR)",
+   "vacancy": "200 Post",
+   "last_date": "19/08/2026"
+  },
+  "32057": {
+   "id": 32057,
+   "title": "BPSSC Bihar Forest Range Officer FRO Online Form 2026",
+   "link": "https://rojgarresult.com/bpssc-fro-2026/",
+   "date": "2026-07-17T20:25:29",
+   "modified": "2026-07-18T19:48:26",
+   "excerpt": "BPSSC Forest Range Officer FRO Recruitment 2026 Apply Online for 16 Post Post Update Date: 17-07-2026 Short Description : Bihar Police Subordinate Services Commission has released notification for BPSSC Bihar FRO in whic",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Bihar Police Subordinate Services Commission",
+   "vacancy": "16 Post",
+   "last_date": "16/08/2026"
+  },
+  "28976": {
+   "id": 28976,
+   "title": "JSSC CGL Technician Admit Card 2026 for 611 Post",
+   "link": "https://rojgarresult.com/jssc-cgl-technician-2026/",
+   "date": "2026-07-13T20:30:02",
+   "modified": "2026-07-13T20:32:26",
+   "excerpt": "JSSC CGL Technician 2026 Admit Card – Out Soon Post Update Date: 13-07-2026 Short Description : JSSC CGL Technician Admit Card 2026 will soon be released on the official website by the Jharkhand Staff Selection Commissio",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Jharkhand Staff Selection Comission",
+   "vacancy": "611 Post",
+   "last_date": "30/06/2026"
+  },
+  "31062": {
+   "id": 31062,
+   "title": "HSSC Group C CET Phase II Admit Card 2026 for 1238 Post",
+   "link": "https://rojgarresult.com/hssc-group-c-cet-phase-ii-2026/",
+   "date": "2026-07-08T13:15:30",
+   "modified": "2026-07-08T13:21:17",
+   "excerpt": "HSSC CET Group C Admit Card 2026 – Out Soon Post Update Date: 08-07-2026 Short Description :HSSC Group C CET Phase II Admit Card 2026 – Available Soon | HSSC has released the Common Eligibility Test CET Phase II Online F",
+   "sections": [
+    "upcoming"
+   ],
+   "last_date": "30/06/2026"
+  },
+  "31198": {
+   "id": 31198,
+   "title": "AAICLAS Assistant Security Admit Card 2026",
+   "link": "https://rojgarresult.com/aaiclas-assistant-2026/",
+   "date": "2026-07-08T12:30:39",
+   "modified": "2026-07-08T12:37:55",
+   "excerpt": "AAICLAS Recruitment 2026 Admit Card for Assistant Security 62 Post Post Update Date: 08-07-2026 Short Description : AAICLAS Assistant Security Admit Card 2026 | AAI Cargo Logistics and Allied Services Company Limited (AA",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "AAI Cargo Logistics and Allied Services Company Limited",
+   "vacancy": "62 Post",
+   "last_date": "02/07/2026"
+  },
+  "30609": {
+   "id": 30609,
+   "title": "NIACL Apprentice Admit Card 2026 for 550 Post",
+   "link": "https://rojgarresult.com/niacl-apprentice-2026/",
+   "date": "2026-07-08T00:30:45",
+   "modified": "2026-07-08T00:32:38",
+   "excerpt": "NIACL Admit Card 2026 for Apprentice 550 Post Post Update Date: 08-07-2026 Short Description : NIACL Apprentice Admit Card 2026 | The New India Assurance Co. Ltd. (NIACL) has released notification for NIACL Apprentice in",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "The New India Assurance Co. Ltd. (NIACL)",
+   "vacancy": "550 Post",
+   "last_date": "06/07/2026"
+  },
+  "30513": {
+   "id": 30513,
+   "title": "PSPCL Assistant Lineman Admit Card 2026 for 3289",
+   "link": "https://rojgarresult.com/pspcl-assistant-lineman-2026/",
+   "date": "2026-07-08T00:20:02",
+   "modified": "2026-07-08T00:27:01",
+   "excerpt": "PSPCL Recruitment 2026 Admit Card for Assistant Lineman (ALM) 3289 Post Post Update Date: 08-07-2026 Short Description : PSPCL Assistant Lineman Admit Card 2026 | Punjab State Power Corporation Limited (PSPCL) has releas",
+   "sections": [
+    "upcoming"
+   ],
+   "org": "Punjab State Power Corporation Limited (PSPCL)",
+   "vacancy": "3289 Post",
+   "last_date": "06/07/2026"
+  },
+  "22910": {
+   "id": 22910,
+   "title": "MPESB ITI Training Officer Result 2026 for 1120 Post",
+   "link": "https://rojgarresult.com/mpesb-iti-training-officer-2026/",
+   "date": "2026-06-21T12:10:17",
+   "modified": "2026-06-21T12:19:32",
+   "excerpt": "MPESB MP ITI Training Officer Result 2026 Post Update Date:21-06-2026 Short Description: MP Employees Selection Board MP ESB ITI Training Officer Result 2026: MP Employees Selection Board MPESB Department of Technical Ed",
+   "sections": [
+    "upcoming"
+   ],
+   "vacancy": "Click Here"
+  },
+  "20714": {
+   "id": 20714,
+   "title": "BPSC AEDO Result 2026 | Assistant Education Development Officer",
+   "link": "https://rojgarresult.com/bpsc-aedo-advt-87-2025/",
+   "date": "2026-06-09T22:10:57",
+   "modified": "2026-06-09T22:13:14",
+   "excerpt": "BPSC Assistant Education Development Officer Result 2025 Post Update Date: 09-06-2026 Short Description : BPSC AEDO Result 2026 for 935 Post | Adv – BPSC 87/2025 New Exam Date is 14 April 2026 to 21 April 2026. BPSC Appl",
+   "sections": [
+    "upcoming"
+   ],
+   "last_date": "12/12/2025"
+  }
+ }
+}
