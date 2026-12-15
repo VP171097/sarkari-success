@@ -215,8 +215,16 @@ async function openPost(id){
     <div class="art" id="art"></div>`;
   $('#drawer').classList.add('open'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   history.replaceState(null,'','#post-'+id);
-  const f2=[['Qualification',p.qualification]].filter(f=>f[1]);
-  $('#art').innerHTML=`${f2.map(f=>`<p><b>${f[0]}:</b> ${esc(f[1])}</p>`).join('')}<p>Dates, fees, eligibility, links and the full notification are on the official post.</p><p><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">View full notification ↗</a></p>`;
+  const d=p.d||{};
+  const list=(title,rows,ico)=>rows&&rows.length?`<section class="dsec"><h4>${ico} ${title}</h4><dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`:'';
+  const isUrl=u=>/^https?:\/\//.test(u);
+  const links=(d.links||[]).map(([l,u])=>isUrl(u)?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(l)} ↗</a>`:`<span class="lnk off">${esc(l)}: ${esc(u)}</span>`).join('');
+  $('#art').innerHTML = (links?`<section class="dsec"><h4>🔗 Apply &amp; official links</h4><div class="lnks">${links}</div></section>`:'')
+    + list('Important dates',d.dates,'📅') + list('Application fee',d.fees,'💳') + list('Age limit',d.age,'🎂')
+    + list('Vacancy details',d.vac,'👥')
+    + (p.qualification?`<section class="dsec"><h4>🎓 Qualification</h4><p>${esc(p.qualification)}</p></section>`:'')
+    + `<p class="note">Always confirm details in the official notification before applying.</p>`
+    + `<p><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">View full notification ↗</a></p>`;
 }
 function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(location.hash)history.replaceState(null,'',location.pathname+location.search) }
 $('#dClose').onclick=closeDrawer; $('#scrim').onclick=closeDrawer;
