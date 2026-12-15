@@ -173,3 +173,5 @@ footer a:not(.brand){color:var(--a)}
 a.lnk:hover{background:var(--a);color:#fff}
 .lnk.off{background:var(--panel2);color:var(--mut);font-weight:500}
 .note{color:var(--mut);font-size:13px;margin:6px 2px 14px}
+
+.docs{padding-left:20px;font-size:14px;display:grid;gap:5px}
