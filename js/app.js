@@ -25,6 +25,7 @@ function agencyOf(p){
 /* ---------- helpers ---------- */
 const parseDMY = s => { const m=/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/.exec(s||''); return m?new Date(+m[3],+m[2]-1,+m[1]):null };
 const daysLeft = p => { const d=parseDMY(p.last_date); if(!d) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/864e5) };
+const isExpired = p => p.sections.includes('jobs') && (d=>d!==null&&d<0)(daysLeft(p));
 const vacNum = p => { const m=/[\d,]+/.exec(p.vacancy||''); return m?+m[0].replace(/,/g,''):0 };
 const ago = iso => { const s=(Date.now()-new Date(iso))/1e3; if(s<60)return'just now'; if(s<3600)return Math.floor(s/60)+'m ago'; if(s<86400)return Math.floor(s/3600)+'h ago'; if(s<2592e3)return Math.floor(s/86400)+'d ago'; return new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) };
 const isToday = iso => new Date(iso).toDateString()===new Date().toDateString();
@@ -48,7 +49,7 @@ function setLive(c,t){ $('#live').className='live '+c; $('#liveText').textConten
 /* Pull newest posts straight from the source API and merge anything we don't have yet. */
 async function liveRefresh() {
   try {
-    const r = await fetch(`${API}/posts?per_page=40&_fields=id,date,modified,link,title,excerpt,categories`);
+    const r = await fetch(`${API}/posts?per_page=40&_fields=id,date,modified,link,title,content,categories`);
     if(!r.ok) throw 0;
     const arr = await r.json(); let added=0;
     for (const p of arr) {
@@ -57,7 +58,7 @@ async function liveRefresh() {
       const txt = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent.replace(/\s+/g,' ').trim() };
       const ex = st.data.posts[p.id];
       if (ex) { if (p.modified>ex.modified){ ex.modified=p.modified; ex.title=txt(p.title.rendered); } continue; }
-      st.data.posts[p.id] = {id:p.id,title:txt(p.title.rendered),link:p.link,date:p.date,modified:p.modified,excerpt:txt(p.excerpt.rendered).slice(0,220),sections:keys};
+      st.data.posts[p.id] = {id:p.id,title:txt(p.title.rendered),link:p.link,date:p.date,modified:p.modified,sections:keys};
       keys.forEach(k=>secBy(k).ids.unshift(p.id)); added++;
     }
     setLive('ok','Live · '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}));
@@ -77,8 +78,9 @@ const all = () => Object.values(st.data.posts);
 function renderAll(){ renderChips(); renderAgencies(); renderTicker(); renderGrid(); }
 function renderChips(){
   const c = $('#chips');
-  c.innerHTML = [['all','All',all().length],...st.data.sections.map(s=>[s.key,s.label,s.ids.length])]
+  c.innerHTML = [['all','All',all().length-all().filter(isExpired).length],...st.data.sections.map(s=>[s.key,s.label,secPosts(s.key).length])]
     .map(([k,l,n])=>`<button class="chip ${st.sec===k?'on':''}" data-k="${k}">${k!=='all'?ic(k):''}${esc(l)}<small>${n}</small></button>`).join('')
+    + `<button class="chip ${st.sec==='archive'?'on':''}" data-k="archive"><svg viewBox="0 0 24 24"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/></svg>Archive<small>${all().filter(isExpired).length}</small></button>`
     + `<button class="chip ${st.sec==='saved'?'on':''}" data-k="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved<small>${st.saved.size}</small></button>`;
   c.onclick = e => { const b=e.target.closest('.chip'); if(b) setSec(b.dataset.k) };
 }
@@ -107,13 +109,16 @@ function filt(list){
     last:(a,b)=>live(parseDMY(a.last_date))-live(parseDMY(b.last_date))}[st.sort];
   return [...list].sort(s);
 }
+const secPosts = k => secBy(k).ids.map(i=>st.data.posts[i]).filter(p=>k!=='jobs'||!isExpired(p));
 function visible(){
-  const list = st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : secBy(st.sec).ids.map(i=>st.data.posts[i]);
+  const list = st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : st.sec==='archive' ? all().filter(isExpired) : secPosts(st.sec);
   return filt(list);
 }
 function card(p,i){
-  const k=p.sections[0], d=['jobs','admission','yojna','upcoming'].includes(k)?daysLeft(p):null;
-  const dl = d===null?'':d<0?`<span class="pill dead">Closed</span>`:d<=7?`<span class="pill hot">⏳ ${d===0?'Last day':d+'d left'}</span>`:`<span class="pill ok">📅 ${esc(p.last_date.split(' ')[0])}</span>`;
+  const k=p.sections[0], d=daysLeft(p);
+  const showLD=['jobs','admission','yojna','upcoming'].includes(k)&&p.last_date;
+  const ld=esc(String(p.last_date||'').slice(0,26));
+  const dl = !showLD?'':d===null?`<span class="pill">📅 Last date: ${ld}</span>`:d<0?`<span class="pill dead">Closed · ${ld}</span>`:d<=7?`<span class="pill hot">⏳ Last date: ${ld} · ${d===0?'today':d+'d left'}</span>`:`<span class="pill ok">📅 Last date: ${ld}</span>`;
   return `<article class="card" data-id="${p.id}" style="--tc:${COLORS[k]};animation-delay:${Math.min(i,12)*30}ms">
     <div class="c-top"><span class="tag">${esc(secBy(k).label)}</span>${agencyOf(p)!=='Others'?`<span class="agtag" data-ag="${esc(agencyOf(p))}">${esc(agencyOf(p))}</span>`:''}${isNew(p.date)?'<span class="new">NEW</span>':''}<span>${ago(p.date)}</span>
       <button class="save ${st.saved.has(p.id)?'on':''}" data-save="${p.id}" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
@@ -127,7 +132,7 @@ function renderGrid(){
     g.className='stack'+($('.view .on')?.dataset.view==='list'?' list':'');
     let total=0;
     const html = st.data.sections.map(sec=>{
-      const list = filt(sec.ids.map(i=>st.data.posts[i]));
+      const list = filt(secPosts(sec.key));
       if(!list.length) return ''; total+=list.length;
       return `<section class="sec" style="--tc:${COLORS[sec.key]}" id="sec-${sec.key}">
         <div class="sec-h"><span class="sec-ic">${ic(sec.key)}</span><h2>${esc(sec.label)}</h2><small>${list.length} update${list.length>1?'s':''}</small>
@@ -191,21 +196,11 @@ async function openPost(id){
   const facts=[['Agency',agencyOf(p)!=='Others'?agencyOf(p):''],['Organisation',p.org],['Vacancy',p.vacancy],['Last date',p.last_date],['Posted',new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})]].filter(f=>f[1]);
   $('#dBody').innerHTML=`<span class="tag" style="--tc:${COLORS[p.sections[0]]}">${esc(secBy(p.sections[0]).label)}</span><h2 class="t">${esc(p.title)}</h2>
     <div class="facts">${facts.map(f=>`<div class="fact"><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
-    <div class="art" id="art"><p style="color:var(--mut)">Loading details…</p></div>`;
+    <div class="art" id="art"></div>`;
   $('#drawer').classList.add('open'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   history.replaceState(null,'','#post-'+id);
-  let html=null;
-  try{ const r=await fetch(`data/posts/${id}.json`); if(r.ok) html=(await r.json()).html }catch{}
-  if(!html) try{ const r=await fetch(`${API}/posts/${id}?_fields=content`); html=(await r.json()).content.rendered }catch{}
-  if(st.cur!==id) return;
-  const el=$('#art');
-  el.innerHTML = html ? sanitize(html) : `<p>Couldn't load the full article. <a href="${esc(p.link)}" target="_blank" rel="noopener">Open on Rojgar Result ↗</a></p>`;
-}
-function sanitize(h){ // live-API fallback content is untrusted: strip scripts/handlers/styles
-  const t=document.createElement('template'); t.innerHTML=h;
-  t.content.querySelectorAll('script,style,iframe,ins,img,form,object,embed,link,svg').forEach(n=>n.remove());
-  t.content.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{ if(/^on/i.test(a.name)||a.name==='style'||(a.name==='href'&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name)}); if(n.tagName==='A'){n.target='_blank';n.rel='noopener nofollow'}});
-  return t.innerHTML;
+  const f2=[['Qualification',p.qualification]].filter(f=>f[1]);
+  $('#art').innerHTML=`${f2.map(f=>`<p><b>${f[0]}:</b> ${esc(f[1])}</p>`).join('')}<p>Dates, fees, eligibility, links and the full notification are on the official post.</p><p><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Read full details on Rojgar Result ↗</a></p>`;
 }
 function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(location.hash)history.replaceState(null,'',location.pathname+location.search) }
 $('#dClose').onclick=closeDrawer; $('#scrim').onclick=closeDrawer;
