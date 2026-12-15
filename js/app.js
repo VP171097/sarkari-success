@@ -235,8 +235,7 @@ async function openPost(id){
     + (Array.isArray(d.docs)&&d.docs.length?`<section class="dsec"><h4>📄 Documents required</h4><ul class="docs">${d.docs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:'')
     + list('Key details',d.info,'ℹ️')
     + (p.qualification?`<section class="dsec"><h4>🎓 Qualification</h4><p>${esc(p.qualification)}</p></section>`:'')
-    + `<p class="note">Always confirm details in the official notification before applying.</p>`
-    + `<p><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">View full notification ↗</a></p>`;
+    ;
 }
 function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(location.hash)history.replaceState(null,'',location.pathname+location.search) }
 $('#dClose').onclick=closeDrawer; $('#scrim').onclick=closeDrawer;
