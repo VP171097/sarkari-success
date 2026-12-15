@@ -86,9 +86,102 @@ def facts(body_html):
                 out.setdefault("last_date", v)
             elif k.startswith("organi") or k.startswith("department") or k.startswith("conducted"):
                 out.setdefault("org", v)
+            elif k.startswith("application mode") or k == "mode":
+                out.setdefault("mode", v)
+            elif k.startswith("official website") and v.startswith("http"):
+                out.setdefault("website", v)
+            elif k.startswith("job location") or k == "location":
+                out.setdefault("location", v)
             elif "qualification" in k:
                 out.setdefault("qualification", v)
     return out
+
+
+SKIP_LINK = re.compile(r"rojgar|whatsapp|telegram|you ?tube|youtu\.be|instagram|facebook|twitter|play\.google|channel|shorts|reels", re.I)
+
+
+SKIP_HEAD = ("important note", "how to", "helpline", "face book", "facebook", "why ", "what is", "question")
+DATE_LABEL = re.compile(r"date|start|begin|last|end|schedule|released", re.I)
+
+
+def details(body_html):
+    """Structured facts only (dates, fees, age, eligibility, documents, vacancy split, links).
+    Long prose, FAQs, how-to steps and big district tables are intentionally left on the official post."""
+    soup = BeautifulSoup(body_html, "lxml")
+    out = {"dates": [], "fees": [], "age": [], "elig": [], "docs": [], "vac": [], "info": [], "links": []}
+
+    def pairs_of(rows, maxv=140, maxl=70):
+        res = []
+        for r in rows:
+            if len(r) >= 2:
+                a, b = text(r[0].get_text()), text(r[1].get_text())
+                if a and b and len(a) <= maxl and "rojgar" not in (a + b).lower():
+                    res.append((a, b[:maxv] + ("…" if len(b) > maxv else "")))
+        return res
+
+    for t in soup.find_all("table"):
+        rows = [[c for c in tr.find_all(["td", "th"])] for tr in t.find_all("tr")]
+        rows = [r for r in rows if r]
+        if not rows:
+            continue
+        head = text(rows[0][0].get_text()).lower()
+        titled = len(rows[0]) == 1
+        body = rows[1:] if titled else rows
+        if any(w in head for w in SKIP_HEAD):
+            continue
+        if "link" in head and titled:
+            for r in body:
+                if len(r) == 2:
+                    lab = text(r[0].get_text())
+                    a = r[1].find("a", href=True)
+                    if lab and not SKIP_LINK.search(lab):
+                        if a and a["href"].startswith("http") and not SKIP_LINK.search(a["href"]):
+                            out["links"].append((lab[:50], a["href"]))
+                        elif not a and len(text(r[1].get_text())) < 60:
+                            out["links"].append((lab[:50], text(r[1].get_text())))
+            continue
+        if "important date" in head:
+            out["dates"] += pairs_of(body, 60)
+        elif "fee" in head and "date" not in head and not out["fees"]:
+            out["fees"] = pairs_of(body, 80)[:8]
+        elif "age limit" in head:
+            out["age"] = pairs_of(body, 70)[:6]
+        elif "eligib" in head or "qualification" in head:
+            out["elig"] = (out["elig"] + pairs_of(body, 160))[:8]
+        elif "document" in head and not out["docs"]:
+            items = [text(x.get_text()) for x in rows[0][0].find_all(["li", "p"])] if titled and len(rows) == 1 else []
+            if not items:
+                items = [" - ".join(text(c.get_text()) for c in r[:2]) for r in body]
+            out["docs"] = [i[:100] for i in items if i and "rojgar" not in i.lower()][:10]
+        elif "vacancy" in head and not out["vac"] and "district" not in head and "category" not in head:
+            for r in body:
+                if len(r) >= 2:
+                    n, c = text(r[0].get_text()), text(r[1].get_text())
+                    if n and re.search(r"\d", c) and len(n) < 90 and len(c) < 30:
+                        out["vac"].append((n, c))
+            out["vac"] = out["vac"][:12]
+        else:
+            # untitled / unknown table: keep only if it is a compact key-value list
+            kv = [r for r in rows if len(r) == 2 and len(text(r[0].get_text())) <= 45 and 0 < len(text(r[1].get_text())) <= 90]
+            if len(rows) >= 2 and len(kv) >= max(2, int(len(rows) * 0.8)) and not (titled and len(kv) < 2):
+                out["info"] += pairs_of(kv, 90, 45)
+    # tidy: route date-like info rows to dates, drop link-ish noise, de-duplicate
+    info = []
+    for a, b in out["info"]:
+        if re.search(r"website|channel|click here|link|whatsapp|telegram", a + " " + b, re.I):
+            continue
+        if DATE_LABEL.search(a) and len(b) <= 40:
+            out["dates"].append((a, b))
+        else:
+            info.append((a, b))
+    out["info"] = info
+    for k in ("dates", "info"):
+        seen, uniq = set(), []
+        for a, b in out[k]:
+            if a.lower() not in seen:
+                seen.add(a.lower()); uniq.append((a, b))
+        out[k] = uniq[:12]
+    return {k: v for k, v in out.items() if v}
 
 
 def main():
@@ -115,6 +208,9 @@ def main():
             }
             item["sections"].append(key)
             item.update(facts(body))
+            dd = details(body)
+            if dd:
+                item["d"] = dd
             posts[pid] = item
             ids.append(pid)
         sections.append({"key": key, "label": label, "slug": slug, "icon": icon,
@@ -122,6 +218,12 @@ def main():
         print(f"{label}: {len(ids)} posts (site total {c['count']})")
 
     DATA.mkdir(exist_ok=True)
+    old_path = DATA / "index.json"
+    if old_path.exists():
+        prev = json.loads(old_path.read_text("utf-8"))
+        if len(posts) < 0.6 * len(prev.get("posts", {})) or len(sections) < len(SECTIONS):
+            sys.exit(f"refusing to overwrite data: got {len(posts)} posts / {len(sections)} sections "
+                     f"(previously {len(prev.get('posts', {}))} / {len(prev.get('sections', []))})")
     index = {
         "source": BASE,
         "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

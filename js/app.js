@@ -6,6 +6,16 @@ const ICONS = {jobs:'M3 8h18v12H3zM8 8V5h8v3',results:'M8 21h8M12 17v4M7 4h10v5a
 const ic = k => `<svg viewBox="0 0 24 24"><path d="${ICONS[k]||''}"/></svg>`;
 const st = {data:null,sec:'all',q:'',today:false,closing:false,sort:'new',ag:'',view:'grid',limit:30,saved:new Set(JSON.parse(localStorage.getItem('ss-saved')||'[]')),cur:null};
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PRIO=['syllabus','answer','admit','results','yojna','admission','jobs','upcoming'];
+const YOJNA=/\b(yojana|yojna|scheme|bhatta|ladli|subsidy)\b/i, NOTYOJNA=/result|admit|answer key|syllabus/i;
+/* A post can sit in several source categories; give it exactly one home section. */
+function prim(p){
+  if(p._p) return p._p;
+  const secs=(p.sections||[]).filter(k=>st.data.sections.some(s=>s.key===k));
+  if(secs.length<=1) return p._p=secs[0]||'jobs';
+  if(YOJNA.test(p.title)&&!NOTYOJNA.test(p.title)&&secs.some(k=>['jobs','admission','upcoming','yojna'].includes(k))) return p._p='yojna';
+  return p._p=PRIO.find(k=>secs.includes(k))||secs[0];
+}
 const secBy = k => st.data.sections.find(s=>s.key===k);
 
 /* ---------- recruiting agency detection ---------- */
@@ -35,10 +45,10 @@ const hasDeadline = (p,k) => DATED.includes(k) || (k==='upcoming' && formLike(p)
 const isStale = p => {
   if(p._st!==undefined) return p._st;
   const d=daysLeft(p);
-  return p._st = p.sections.some(k=>{
+  return p._st = (k=>{
     if(hasDeadline(p,k) && d!==null) return d<0;           // has a real deadline: expired?
     return ageDays(p.modified||p.date) > (MAX_AGE[k]||90);  // otherwise: too old to matter
-  });
+  })(prim(p));
 };
 const isExpired = isStale;
 const vacNum = p => { const m=/[\d,]+/.exec(p.vacancy||''); return m?+m[0].replace(/,/g,''):0 };
@@ -51,7 +61,7 @@ const persist = () => { localStorage.setItem('ss-saved',JSON.stringify([...st.sa
 /* ---------- data ---------- */
 async function load() {
   $('#grid').innerHTML = '<div class="skeleton"></div>'.repeat(6);
-  const r = await fetch('data/index.json',{cache:'no-cache'});
+  const r = await fetch('data/index.json?'+(Date.now()/3e5|0),{cache:'no-cache'});
   st.data = await r.json();
   setLive('ok','Synced '+ago(st.data.updated));
   $('#synced').textContent = new Date(st.data.updated).toLocaleString('en-IN');
@@ -125,13 +135,13 @@ function filt(list){
     last:(a,b)=>live(parseDMY(a.last_date))-live(parseDMY(b.last_date))}[st.sort];
   return [...list].sort(s);
 }
-const secPosts = k => secBy(k).ids.map(i=>st.data.posts[i]).filter(p=>!isStale(p));
+const secPosts = k => secBy(k).ids.map(i=>st.data.posts[i]).filter(p=>p&&prim(p)===k&&!isStale(p));
 function visible(){
   const list = st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : st.sec==='archive' ? all().filter(isExpired) : secPosts(st.sec);
   return filt(list);
 }
 function card(p,i){
-  const k=p.sections[0], d=daysLeft(p);
+  const k=prim(p), d=daysLeft(p);
   const showLD=hasDeadline(p,k)&&p.last_date;
   const ld=esc(String(p.last_date||'').slice(0,26));
   const dl = !showLD?'':d===null?`<span class="pill">📅 Last date: ${ld}</span>`:d<0?`<span class="pill dead">Closed · ${ld}</span>`:d<=7?`<span class="pill hot">⏳ Last date: ${ld} · ${d===0?'today':d+'d left'}</span>`:`<span class="pill ok">📅 Last date: ${ld}</span>`;
@@ -193,7 +203,7 @@ function pRender(){
   const q=$('#pInput').value.trim().toLowerCase();
   pRes=[...all()].filter(p=>!q||q.split(/\s+/).every(w=>p.title.toLowerCase().includes(w))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
   pSel=0;
-  $('#pList').innerHTML=pRes.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="tag" style="--tc:${COLORS[p.sections[0]]}">${esc(secBy(p.sections[0]).label)}</span><span>${esc(p.title)}</span></li>`).join('')||'<li>No matches</li>';
+  $('#pList').innerHTML=pRes.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="tag" style="--tc:${COLORS[prim(p)]}">${esc(secBy(prim(p)).label)}</span><span>${esc(p.title)}</span></li>`).join('')||'<li>No matches</li>';
 }
 $('#openSearch').onclick=pOpen; $('#pInput').oninput=pRender;
 $('#searchOv').onclick=e=>{if(e.target.id==='searchOv')pClose();const li=e.target.closest('li[data-i]');if(li){pClose();openPost(pRes[+li.dataset.i].id)}};
@@ -209,14 +219,24 @@ document.addEventListener('keydown',e=>{
 async function openPost(id){
   const p=st.data.posts[id]; if(!p) return; st.cur=id;
   $('#dOrig').href=p.link; $('#dSave').style.color=st.saved.has(id)?'var(--c)':'';
-  const facts=[['Agency',agencyOf(p)!=='Others'?agencyOf(p):''],['Organisation',p.org],['Vacancy',p.vacancy],['Last date',p.last_date],['Posted',new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})]].filter(f=>f[1]);
-  $('#dBody').innerHTML=`<span class="tag" style="--tc:${COLORS[p.sections[0]]}">${esc(secBy(p.sections[0]).label)}</span><h2 class="t">${esc(p.title)}</h2>
+  const facts=[['Agency',agencyOf(p)!=='Others'?agencyOf(p):''],['Organisation',p.org],['Apply mode',p.mode],['Location',p.location],['Vacancy',p.vacancy],['Last date',p.last_date],['Posted',new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})]].filter(f=>f[1]);
+  $('#dBody').innerHTML=`<span class="tag" style="--tc:${COLORS[prim(p)]}">${esc(secBy(prim(p)).label)}</span><h2 class="t">${esc(p.title)}</h2>
     <div class="facts">${facts.map(f=>`<div class="fact"><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
     <div class="art" id="art"></div>`;
   $('#drawer').classList.add('open'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   history.replaceState(null,'','#post-'+id);
-  const f2=[['Qualification',p.qualification]].filter(f=>f[1]);
-  $('#art').innerHTML=`${f2.map(f=>`<p><b>${f[0]}:</b> ${esc(f[1])}</p>`).join('')}<p>Dates, fees, eligibility, links and the full notification are on the official post.</p><p><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">View full notification ↗</a></p>`;
+  const d=p.d||{};
+  const list=(title,rows,ico)=>Array.isArray(rows)&&rows.length?`<section class="dsec"><h4>${ico} ${title}</h4><dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`:'';
+  const isUrl=u=>/^https?:\/\//.test(u);
+  const links=(Array.isArray(d.links)?d.links:[]).map(([l,u])=>isUrl(u)?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(l)} ↗</a>`:`<span class="lnk off">${esc(l)}: ${esc(u)}</span>`).join('');
+  $('#art').innerHTML = (links?`<section class="dsec"><h4>🔗 Apply &amp; official links</h4><div class="lnks">${links}</div></section>`:'')
+    + list('Important dates',d.dates,'📅') + list('Application fee',d.fees,'💳') + list('Age limit',d.age,'🎂')
+    + list('Eligibility',d.elig,'✅') + list('Vacancy details',d.vac,'👥')
+    + (Array.isArray(d.docs)&&d.docs.length?`<section class="dsec"><h4>📄 Documents required</h4><ul class="docs">${d.docs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:'')
+    + list('Key details',d.info,'ℹ️')
+    + (p.qualification?`<section class="dsec"><h4>🎓 Qualification</h4><p>${esc(p.qualification)}</p></section>`:'')
+    + `<p class="note">Always confirm details in the official notification before applying.</p>`
+    + `<p><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">View full notification ↗</a></p>`;
 }
 function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(location.hash)history.replaceState(null,'',location.pathname+location.search) }
 $('#dClose').onclick=closeDrawer; $('#scrim').onclick=closeDrawer;

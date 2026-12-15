@@ -160,3 +160,18 @@ footer a:not(.brand){color:var(--a)}
 
 .ag-row{flex-basis:100%}
 @media(min-width:900px) and (min-height:780px){.toolbar{position:sticky;top:64px}}
+
+.d-body .art{background:none;border:0;padding:0}
+.dsec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.dsec h4{font:700 15px "Space Grotesk";margin-bottom:10px}
+.dsec dl{display:grid;gap:0}
+.dsec dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.dsec dl div:last-child{border:0}
+.dsec dt{color:var(--mut)}.dsec dd{font-weight:600;text-align:right}
+.lnks{display:flex;flex-wrap:wrap;gap:8px}
+.lnk{padding:9px 14px;border-radius:11px;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a);font-weight:600;font-size:13.5px;text-decoration:none;transition:.2s}
+a.lnk:hover{background:var(--a);color:#fff}
+.lnk.off{background:var(--panel2);color:var(--mut);font-weight:500}
+.note{color:var(--mut);font-size:13px;margin:6px 2px 14px}
+
+.docs{padding-left:20px;font-size:14px;display:grid;gap:5px}
