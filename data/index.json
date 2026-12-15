@@ -1,6 +1,6 @@
 {
  "source": "https://rojgarresult.com",
- "updated": "2026-12-15T17:55:44+00:00",
+ "updated": "2026-12-15T17:57:51+00:00",
  "sections": [
   {
    "key": "jobs",
@@ -170,8 +170,8 @@
    "cat": 33,
    "total": 433,
    "ids": [
-    28434,
     34667,
+    28434,
     30170,
     32495,
     36142,
@@ -2227,6 +2227,19 @@
    ],
    "last_date": "30/01/2026"
   },
+  "34667": {
+   "id": 34667,
+   "title": "IBPS RRB XV Gramin Bank Scale II and III Admit Card | Scale I Mains Admit Card",
+   "link": "https://rojgarresult.com/ibps-rrb-xv-2026/",
+   "date": "2026-12-15T23:17:37",
+   "modified": "2026-12-15T23:26:07",
+   "sections": [
+    "admit"
+   ],
+   "org": "Institute of Banking Personal Selection (IBPS RRB)",
+   "vacancy": "13706 Post",
+   "last_date": "27/09/2026"
+  },
   "28434": {
    "id": 28434,
    "title": "UPCISB UP Cooperative Bank Various Post Typing Test Admit Card 2026 for 2085 Post",
@@ -2239,19 +2252,6 @@
    "org": "Uttar Pradesh Co-Operative Institutional Service Board",
    "vacancy": "2085 Post",
    "last_date": "15/05/2026"
-  },
-  "34667": {
-   "id": 34667,
-   "title": "IBPS RRB XV Gramin Bank Scale II and III Admit Card 2026",
-   "link": "https://rojgarresult.com/ibps-rrb-xv-2026/",
-   "date": "2026-12-15T16:50:37",
-   "modified": "2026-12-15T16:53:29",
-   "sections": [
-    "admit"
-   ],
-   "org": "Institute of Banking Personal Selection (IBPS RRB)",
-   "vacancy": "13706 Post",
-   "last_date": "27/09/2026"
   },
   "30170": {
    "id": 30170,

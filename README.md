@@ -1,7 +1,6 @@
 # Sarkari Success
 
-A modern, fast job-portal front end that mirrors the latest jobs, results, admit cards,
-answer keys, admissions, syllabus, yojna and upcoming updates from rojgarresult.com.
+A modern, fast job-portal front end for latest jobs, results, admit cards, answer keys, admissions, syllabus and yojana updates.
 
 - `index.html`, `css/`, `js/` – static front end (no build step)
 - `scripts/fetch_data.py` – pulls headlines, links and key facts via the site's WordPress REST API into `data/` (full articles stay on the source site)

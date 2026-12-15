@@ -62,6 +62,10 @@ def clean_html(raw):
     return re.sub(r"\n\s*\n+", "\n", out).strip()
 
 
+def strip_brand(t):
+    return re.sub(r"\s{2,}", " ", re.sub(r"rojgar\s*result(\.com)?\s*®?", "", t, flags=re.I)).strip()
+
+
 def text(s):
     return re.sub(r"\s+", " ", BeautifulSoup(html.unescape(s or ""), "lxml").get_text(" ")).strip()
 
@@ -103,7 +107,7 @@ def main():
             body = clean_html(p["content"]["rendered"])
             item = posts.get(pid) or {
                 "id": pid,
-                "title": text(p["title"]["rendered"]),
+                "title": strip_brand(text(p["title"]["rendered"])),
                 "link": p["link"],
                 "date": p["date"],
                 "modified": p["modified"],

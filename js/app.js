@@ -25,7 +25,19 @@ function agencyOf(p){
 /* ---------- helpers ---------- */
 const parseDMY = s => { const m=/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/.exec(s||''); return m?new Date(+m[3],+m[2]-1,+m[1]):null };
 const daysLeft = p => { const d=parseDMY(p.last_date); if(!d) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/864e5) };
-const isExpired = p => p.sections.includes('jobs') && (d=>d!==null&&d<0)(daysLeft(p));
+const ageDays = iso => (Date.now()-new Date(iso))/864e5;
+const MAX_AGE = {jobs:60,admission:60,yojna:90,upcoming:45,results:60,admit:30,answer:30,syllabus:180};
+const DATED = ['jobs','admission','yojna','upcoming'];
+/* A post is stale once its deadline has passed, or it is older than its section's useful life. */
+const isStale = p => {
+  if(p._st!==undefined) return p._st;
+  const d=daysLeft(p);
+  return p._st = p.sections.some(k=>{
+    if(DATED.includes(k) && d!==null) return d<0;           // has a real deadline: expired?
+    return ageDays(p.modified||p.date) > (MAX_AGE[k]||90);  // otherwise: too old to matter
+  });
+};
+const isExpired = isStale;
 const vacNum = p => { const m=/[\d,]+/.exec(p.vacancy||''); return m?+m[0].replace(/,/g,''):0 };
 const ago = iso => { const s=(Date.now()-new Date(iso))/1e3; if(s<60)return'just now'; if(s<3600)return Math.floor(s/60)+'m ago'; if(s<86400)return Math.floor(s/3600)+'h ago'; if(s<2592e3)return Math.floor(s/86400)+'d ago'; return new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) };
 const isToday = iso => new Date(iso).toDateString()===new Date().toDateString();
@@ -55,7 +67,8 @@ async function liveRefresh() {
     for (const p of arr) {
       const keys = st.data.sections.filter(s=>p.categories.includes(s.cat)).map(s=>s.key);
       if(!keys.length) continue;
-      const txt = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent.replace(/\s+/g,' ').trim() };
+      const brand = t => t.replace(/rojgar\s*result(\.com)?\s*®?/ig,'').replace(/\s{2,}/g,' ').trim();
+      const txt = h => { const d=document.createElement('div'); d.innerHTML=h; return brand(d.textContent.replace(/\s+/g,' ').trim()) };
       const ex = st.data.posts[p.id];
       if (ex) { if (p.modified>ex.modified){ ex.modified=p.modified; ex.title=txt(p.title.rendered); } continue; }
       st.data.posts[p.id] = {id:p.id,title:txt(p.title.rendered),link:p.link,date:p.date,modified:p.modified,sections:keys};
@@ -109,14 +122,14 @@ function filt(list){
     last:(a,b)=>live(parseDMY(a.last_date))-live(parseDMY(b.last_date))}[st.sort];
   return [...list].sort(s);
 }
-const secPosts = k => secBy(k).ids.map(i=>st.data.posts[i]).filter(p=>k!=='jobs'||!isExpired(p));
+const secPosts = k => secBy(k).ids.map(i=>st.data.posts[i]).filter(p=>!isStale(p));
 function visible(){
   const list = st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : st.sec==='archive' ? all().filter(isExpired) : secPosts(st.sec);
   return filt(list);
 }
 function card(p,i){
   const k=p.sections[0], d=daysLeft(p);
-  const showLD=['jobs','admission','yojna','upcoming'].includes(k)&&p.last_date;
+  const showLD=DATED.includes(k)&&p.last_date;
   const ld=esc(String(p.last_date||'').slice(0,26));
   const dl = !showLD?'':d===null?`<span class="pill">📅 Last date: ${ld}</span>`:d<0?`<span class="pill dead">Closed · ${ld}</span>`:d<=7?`<span class="pill hot">⏳ Last date: ${ld} · ${d===0?'today':d+'d left'}</span>`:`<span class="pill ok">📅 Last date: ${ld}</span>`;
   return `<article class="card" data-id="${p.id}" style="--tc:${COLORS[k]};animation-delay:${Math.min(i,12)*30}ms">
@@ -200,7 +213,7 @@ async function openPost(id){
   $('#drawer').classList.add('open'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   history.replaceState(null,'','#post-'+id);
   const f2=[['Qualification',p.qualification]].filter(f=>f[1]);
-  $('#art').innerHTML=`${f2.map(f=>`<p><b>${f[0]}:</b> ${esc(f[1])}</p>`).join('')}<p>Dates, fees, eligibility, links and the full notification are on the official post.</p><p><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Read full details on Rojgar Result ↗</a></p>`;
+  $('#art').innerHTML=`${f2.map(f=>`<p><b>${f[0]}:</b> ${esc(f[1])}</p>`).join('')}<p>Dates, fees, eligibility, links and the full notification are on the official post.</p><p><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">View full notification ↗</a></p>`;
 }
 function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(location.hash)history.replaceState(null,'',location.pathname+location.search) }
 $('#dClose').onclick=closeDrawer; $('#scrim').onclick=closeDrawer;
