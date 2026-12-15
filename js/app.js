@@ -1,0 +1,170 @@
+(() => {
+const API = 'https://rojgarresult.com/wp-json/wp/v2';
+const $ = s => document.querySelector(s);
+const COLORS = {jobs:'#6d5efc',results:'#12b886',admit:'#f59f00',answer:'#e64980',admission:'#339af0',syllabus:'#9775fa',yojna:'#20c997',upcoming:'#ff7a59'};
+const ICONS = {jobs:'M3 8h18v12H3zM8 8V5h8v3',results:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3',admit:'M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z',answer:'M15 7a4 4 0 1 1-3 6.5L4 21v-3l2-1v-2l2-1 3.5-3.5A4 4 0 0 1 15 7z',admission:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',syllabus:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',yojna:'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',upcoming:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'};
+const ic = k => `<svg viewBox="0 0 24 24"><path d="${ICONS[k]||''}"/></svg>`;
+const st = {data:null,sec:'all',q:'',today:false,closing:false,sort:'new',view:'grid',limit:30,saved:new Set(JSON.parse(localStorage.getItem('ss-saved')||'[]')),cur:null};
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const secBy = k => st.data.sections.find(s=>s.key===k);
+
+/* ---------- helpers ---------- */
+const parseDMY = s => { const m=/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/.exec(s||''); return m?new Date(+m[3],+m[2]-1,+m[1]):null };
+const daysLeft = p => { const d=parseDMY(p.last_date); if(!d) return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/864e5) };
+const vacNum = p => { const m=/[\d,]+/.exec(p.vacancy||''); return m?+m[0].replace(/,/g,''):0 };
+const ago = iso => { const s=(Date.now()-new Date(iso))/1e3; if(s<60)return'just now'; if(s<3600)return Math.floor(s/60)+'m ago'; if(s<86400)return Math.floor(s/3600)+'h ago'; if(s<2592e3)return Math.floor(s/86400)+'d ago'; return new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) };
+const isToday = iso => new Date(iso).toDateString()===new Date().toDateString();
+const isNew = iso => Date.now()-new Date(iso) < 864e5;
+const toast = (msg,fn) => { const t=$('#toast'); t.textContent=msg; t.classList.add('on'); t.onclick=()=>{fn&&fn();t.classList.remove('on')}; clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),6000) };
+const persist = () => { localStorage.setItem('ss-saved',JSON.stringify([...st.saved])); $('#savedCount').textContent=st.saved.size };
+
+/* ---------- data ---------- */
+async function load() {
+  $('#grid').innerHTML = '<div class="skeleton"></div>'.repeat(6);
+  const r = await fetch('data/index.json',{cache:'no-cache'});
+  st.data = await r.json();
+  setLive('ok','Synced '+ago(st.data.updated));
+  $('#synced').textContent = new Date(st.data.updated).toLocaleString('en-IN');
+  init();
+  liveRefresh(); setInterval(liveRefresh, 5*60e3);
+  document.addEventListener('visibilitychange',()=>!document.hidden&&liveRefresh());
+}
+function setLive(c,t){ $('#live').className='live '+c; $('#liveText').textContent=t }
+
+/* Pull newest posts straight from the source API and merge anything we don't have yet. */
+async function liveRefresh() {
+  try {
+    const r = await fetch(`${API}/posts?per_page=40&_fields=id,date,modified,link,title,excerpt,categories`);
+    if(!r.ok) throw 0;
+    const arr = await r.json(); let added=0;
+    for (const p of arr) {
+      const keys = st.data.sections.filter(s=>p.categories.includes(s.cat)).map(s=>s.key);
+      if(!keys.length) continue;
+      const txt = h => { const d=document.createElement('div'); d.innerHTML=h; return d.textContent.replace(/\s+/g,' ').trim() };
+      const ex = st.data.posts[p.id];
+      if (ex) { if (p.modified>ex.modified){ ex.modified=p.modified; ex.title=txt(p.title.rendered); } continue; }
+      st.data.posts[p.id] = {id:p.id,title:txt(p.title.rendered),link:p.link,date:p.date,modified:p.modified,excerpt:txt(p.excerpt.rendered).slice(0,220),sections:keys};
+      keys.forEach(k=>secBy(k).ids.unshift(p.id)); added++;
+    }
+    setLive('ok','Live · '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}));
+    if(added){ renderAll(); toast(`${added} new update${added>1?'s':''} — tap to view`,()=>scrollTo({top:0,behavior:'smooth'})); }
+  } catch { setLive('', 'Offline cache'); }
+}
+
+/* ---------- render ---------- */
+function init(){
+  const T = st.data.sections.reduce((a,s)=>a+s.total,0);
+  $('#stats').innerHTML = [['all','All posts',T],...st.data.sections.map(s=>[s.key,s.label,s.total])].slice(0,6).map(([k,l,n])=>`<div class="stat" data-go="${k}"><b data-n="${n}">0</b><span>${esc(l)}</span></div>`).join('');
+  document.querySelectorAll('.stat b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-IN');p<1&&requestAnimationFrame(f)})(t0)});
+  $('#stats').onclick=e=>{const s=e.target.closest('.stat');if(s){setSec(s.dataset.go);$('#toolbar').scrollIntoView({behavior:'smooth'})}};
+  renderAll(); persist();
+}
+const all = () => Object.values(st.data.posts);
+function renderAll(){ renderChips(); renderTicker(); renderGrid(); }
+function renderChips(){
+  const c = $('#chips');
+  c.innerHTML = [['all','All',all().length],...st.data.sections.map(s=>[s.key,s.label,s.ids.length])]
+    .map(([k,l,n])=>`<button class="chip ${st.sec===k?'on':''}" data-k="${k}">${k!=='all'?ic(k):''}${esc(l)}<small>${n}</small></button>`).join('')
+    + `<button class="chip ${st.sec==='saved'?'on':''}" data-k="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved<small>${st.saved.size}</small></button>`;
+  c.onclick = e => { const b=e.target.closest('.chip'); if(b) setSec(b.dataset.k) };
+}
+function setSec(k){ st.sec=k; st.limit=30; renderChips(); renderGrid(); }
+function renderTicker(){
+  const items = [...all()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14);
+  const h = items.map(p=>`<a data-id="${p.id}">${esc(p.title)}</a>`).join('');
+  $('#ticker').innerHTML = h+h;
+  $('#ticker').onclick = e => { const a=e.target.closest('a'); if(a) openPost(+a.dataset.id) };
+}
+function visible(){
+  let list = st.sec==='all' ? all() : st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : secBy(st.sec).ids.map(i=>st.data.posts[i]);
+  const q = st.q.trim().toLowerCase();
+  if(q) list = list.filter(p=>q.split(/\s+/).every(w=>(p.title+' '+(p.org||'')).toLowerCase().includes(w)));
+  if(st.today) list = list.filter(p=>isToday(p.date));
+  if(st.closing) list = list.filter(p=>{const d=daysLeft(p);return d!==null&&d>=0&&d<=7});
+  const s = {new:(a,b)=>b.date.localeCompare(a.date),mod:(a,b)=>b.modified.localeCompare(a.modified),vac:(a,b)=>vacNum(b)-vacNum(a),
+    last:(a,b)=>{const x=parseDMY(a.last_date),y=parseDMY(b.last_date);return (x&&x>=Date.now()-864e5?x:9e15)-(y&&y>=Date.now()-864e5?y:9e15)}}[st.sort];
+  return list.sort(s);
+}
+function card(p,i){
+  const k=p.sections[0], d=['jobs','admission','yojna','upcoming'].includes(k)?daysLeft(p):null;
+  const dl = d===null?'':d<0?`<span class="pill dead">Closed</span>`:d<=7?`<span class="pill hot">⏳ ${d===0?'Last day':d+'d left'}</span>`:`<span class="pill ok">📅 ${esc(p.last_date.split(' ')[0])}</span>`;
+  return `<article class="card" data-id="${p.id}" style="--tc:${COLORS[k]};animation-delay:${Math.min(i,12)*30}ms">
+    <div class="c-top"><span class="tag">${esc(secBy(k).label)}</span>${isNew(p.date)?'<span class="new">NEW</span>':''}<span>${ago(p.date)}</span>
+      <button class="save ${st.saved.has(p.id)?'on':''}" data-save="${p.id}" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
+    <h3>${esc(p.title)}</h3>${p.org?`<div class="org">${esc(p.org)}</div>`:''}
+    <div class="pills">${/\d/.test(p.vacancy||'')?`<span class="pill">👥 ${esc(p.vacancy)}</span>`:''}${dl}</div></article>`;
+}
+function renderGrid(){
+  const list = visible(), g=$('#grid');
+  $('#meta').textContent = `${list.length} update${list.length===1?'':'s'}${st.q?` for “${st.q}”`:''}`;
+  g.innerHTML = list.length ? list.slice(0,st.limit).map(card).join('') : `<div class="empty"><h3>Nothing here yet</h3><p>Try another category or clear the filters.</p></div>`;
+  $('#more').hidden = list.length<=st.limit;
+}
+$('#grid').addEventListener('click',e=>{
+  const s=e.target.closest('[data-save]'); if(s){e.stopPropagation();toggleSave(+s.dataset.save);return}
+  const c=e.target.closest('.card'); if(c) openPost(+c.dataset.id);
+});
+$('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+function toggleSave(id){ st.saved.has(id)?st.saved.delete(id):st.saved.add(id); persist(); renderChips(); if(st.sec==='saved')renderGrid(); else document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.classList.toggle('on',st.saved.has(id))); if(st.cur===id)$('#dSave').style.color=st.saved.has(id)?'var(--c)':'' }
+
+/* ---------- controls ---------- */
+$('#more').onclick=()=>{st.limit+=30;renderGrid()};
+$('#fToday').onchange=e=>{st.today=e.target.checked;renderGrid()};
+$('#fClosing').onchange=e=>{st.closing=e.target.checked;renderGrid()};
+$('#sort').onchange=e=>{st.sort=e.target.value;renderGrid()};
+document.querySelectorAll('.view button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.view button').forEach(x=>x.classList.toggle('on',x===b));$('#grid').classList.toggle('list',b.dataset.view==='list')});
+$('#heroForm').onsubmit=e=>{e.preventDefault();st.q=$('#heroInput').value;st.sec='all';st.limit=30;renderChips();renderGrid();$('#toolbar').scrollIntoView({behavior:'smooth'})};
+$('#heroInput').oninput=e=>{st.q=e.target.value;st.limit=30;renderGrid()};
+$('#savedBtn').onclick=()=>{setSec('saved');$('#toolbar').scrollIntoView({behavior:'smooth'})};
+$('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('ss-theme',t)};
+
+/* ---------- search palette ---------- */
+let pSel=0,pRes=[];
+const pOpen=()=>{$('#searchOv').hidden=false;$('#pInput').value='';pRender();setTimeout(()=>$('#pInput').focus(),20)};
+const pClose=()=>$('#searchOv').hidden=true;
+function pRender(){
+  const q=$('#pInput').value.trim().toLowerCase();
+  pRes=[...all()].filter(p=>!q||q.split(/\s+/).every(w=>p.title.toLowerCase().includes(w))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
+  pSel=0;
+  $('#pList').innerHTML=pRes.map((p,i)=>`<li class="${i?'':'on'}" data-i="${i}"><span class="tag" style="--tc:${COLORS[p.sections[0]]}">${esc(secBy(p.sections[0]).label)}</span><span>${esc(p.title)}</span></li>`).join('')||'<li>No matches</li>';
+}
+$('#openSearch').onclick=pOpen; $('#pInput').oninput=pRender;
+$('#searchOv').onclick=e=>{if(e.target.id==='searchOv')pClose();const li=e.target.closest('li[data-i]');if(li){pClose();openPost(pRes[+li.dataset.i].id)}};
+document.addEventListener('keydown',e=>{
+  const typing=/INPUT|SELECT/.test(document.activeElement.tagName);
+  if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key==='k')){e.preventDefault();pOpen()}
+  if(e.key==='Escape'){pClose();closeDrawer()}
+  if(!$('#searchOv').hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();pSel=Math.max(0,Math.min(pRes.length-1,pSel+(e.key==='ArrowDown'?1:-1)));document.querySelectorAll('#pList li').forEach((l,i)=>{l.classList.toggle('on',i===pSel);i===pSel&&l.scrollIntoView({block:'nearest'})})}
+  if(!$('#searchOv').hidden&&e.key==='Enter'&&pRes[pSel]){pClose();openPost(pRes[pSel].id)}
+});
+
+/* ---------- detail drawer ---------- */
+async function openPost(id){
+  const p=st.data.posts[id]; if(!p) return; st.cur=id;
+  $('#dOrig').href=p.link; $('#dSave').style.color=st.saved.has(id)?'var(--c)':'';
+  const facts=[['Organisation',p.org],['Vacancy',p.vacancy],['Last date',p.last_date],['Posted',new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})]].filter(f=>f[1]);
+  $('#dBody').innerHTML=`<span class="tag" style="--tc:${COLORS[p.sections[0]]}">${esc(secBy(p.sections[0]).label)}</span><h2 class="t">${esc(p.title)}</h2>
+    <div class="facts">${facts.map(f=>`<div class="fact"><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
+    <div class="art" id="art"><p style="color:var(--mut)">Loading details…</p></div>`;
+  $('#drawer').classList.add('open'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+  history.replaceState(null,'','#post-'+id);
+  let html=null;
+  try{ const r=await fetch(`data/posts/${id}.json`); if(r.ok) html=(await r.json()).html }catch{}
+  if(!html) try{ const r=await fetch(`${API}/posts/${id}?_fields=content`); html=(await r.json()).content.rendered }catch{}
+  if(st.cur!==id) return;
+  const el=$('#art');
+  el.innerHTML = html ? sanitize(html) : `<p>Couldn't load the full article. <a href="${esc(p.link)}" target="_blank" rel="noopener">Open on Rojgar Result ↗</a></p>`;
+}
+function sanitize(h){ // live-API fallback content is untrusted: strip scripts/handlers/styles
+  const t=document.createElement('template'); t.innerHTML=h;
+  t.content.querySelectorAll('script,style,iframe,ins,img,form,object,embed,link,svg').forEach(n=>n.remove());
+  t.content.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{ if(/^on/i.test(a.name)||a.name==='style'||(a.name==='href'&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name)}); if(n.tagName==='A'){n.target='_blank';n.rel='noopener nofollow'}});
+  return t.innerHTML;
+}
+function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(location.hash)history.replaceState(null,'',location.pathname+location.search) }
+$('#dClose').onclick=closeDrawer; $('#scrim').onclick=closeDrawer;
+$('#dSave').onclick=()=>st.cur&&toggleSave(st.cur);
+$('#dShare').onclick=async()=>{const p=st.data.posts[st.cur];if(!p)return;const u=location.href;try{navigator.share?await navigator.share({title:p.title,url:u}):(await navigator.clipboard.writeText(u),toast('Link copied'))}catch{}};
+
+load().then(()=>{const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])}).catch(e=>{console.error(e);$('#grid').innerHTML='<div class="empty"><h3>Couldn\'t load data</h3><p>Run <code>python3 scripts/fetch_data.py</code> and serve over http.</p></div>';setLive('','Error')});
+})();
