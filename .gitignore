@@ -1,0 +1,5 @@
+# generated at deploy time by the workflow (never committed, so it can't cause merge conflicts)
+data/
+__pycache__/
+*.pyc
+_site/
