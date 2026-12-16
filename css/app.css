@@ -383,3 +383,6 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .list .c-foot{flex:none;margin-top:0}
 @media(max-width:760px){.list .c-foot{width:100%}}
 @media(min-width:1000px) and (max-width:1180px){.live span{display:none}.navlinks a{padding-left:8px;padding-right:8px}}
+.top .actions{flex:none}.live{white-space:nowrap}.navlinks{min-width:0}
+@media(min-width:1000px) and (max-width:1320px){.install b{display:none}.install{padding:0 10px}}
+@media(max-width:999px){.live span{display:none}.install b{display:none}.install{padding:0 10px}}
