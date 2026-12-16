@@ -9,6 +9,7 @@ try:
 except Exception as e:
     sys.exit(f"cannot read {f}: {e}")
 
+MIN_SECTION = 10   # every section must keep at least this many posts (same figure as MIN_KEEP in archive.py)
 KEYS = {"jobs", "results", "admit", "answer", "admission", "syllabus", "yojna", "upcoming"}
 secs, posts = d.get("sections", []), d.get("posts", {})
 if {s.get("key") for s in secs} != KEYS:
@@ -22,6 +23,8 @@ except Exception:
 for s in secs:
     if not s.get("ids"):
         errs.append(f"section {s.get('key')} is empty")
+    elif len(s["ids"]) < min(MIN_SECTION, s.get("total") or MIN_SECTION):
+        errs.append(f"section {s.get('key')} has only {len(s['ids'])} posts (minimum {MIN_SECTION})")
     for i in s.get("ids", []):
         if str(i) not in posts:
             errs.append(f"section {s['key']} references missing post {i}")

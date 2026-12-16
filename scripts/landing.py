@@ -48,6 +48,7 @@ def state_of(p):
     return None
 
 from taxonomy import QUALS, QUAL_RX, qual_tags
+import seo_rules as R
 
 def quals_of(p):
     """Qualification tags: extracted from the post's eligibility tables (d.qual); fall back to the title."""
@@ -102,7 +103,7 @@ def classify(posts, secs, prim, data):
             for g in fn(p):
                 if g and g != 'Others': groups.setdefault(g, []).append(p)
         for g, L in groups.items():
-            if len(L) < 3: continue
+            if len(L) < R.MIN_LANDING_POSTS: continue
             name = dict((s, n) for s, n, _ in QUALS).get(g, g) if typ == 'qualification' else g
             reg.add(f'{base}/{slug(g)}/', typ, name, fmt.format(n=name, y=y), srt(L))
     for path, pg in reg.pages.items():
@@ -134,6 +135,8 @@ def _faq(pg, reg):
     if dated:
         dt, p = dated[0]
         qa.append(('What is the nearest last date to apply?', f'The nearest closing date listed is {dt.strftime("%d %B %Y")} for “{p["title"]}”. Open each post for its exact dates.'))
+    qa.append((f'How often is the {name} list updated?', 'The list is refreshed automatically every 30 minutes, so new notices appear shortly after they are published.'))
+    qa.append((f'What details does each {name} post include?', 'Each post summarises the key dates, application fee, age limit, eligibility and official links whenever the notice provides them.'))
     qa.append(('Is Sarkari Success an official website?', 'No. Sarkari Success is an independent information website. Always confirm details on the official notification and apply only through the official website.'))
     return qa
 
@@ -141,7 +144,7 @@ CSS_NOTE = ''
 
 def render(pg, reg, head, SITE, secs_order):
     url = f'{SITE}/{pg["path"]}'; L = pg['posts']; y = reg.year
-    desc = _intro(pg, reg)[:158].rsplit(' ', 1)[0] + '…' if len(_intro(pg, reg)) > 160 else _intro(pg, reg)
+    desc = R.trim(_intro(pg, reg), R.DESC_MAX)
     faq = _faq(pg, reg)
     by_sec = {}
     for p in L: by_sec.setdefault(p['_k'], []).append(p)
@@ -164,7 +167,7 @@ def render(pg, reg, head, SITE, secs_order):
                                                        {'@type': 'ListItem', 'position': 2, 'name': pg['h1'], 'item': url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]}, ensure_ascii=False)
     eyebrow = {'section': 'Category', 'agency': 'Recruiting body', 'state': 'State', 'qualification': 'By qualification'}[pg['type']]
-    page = head.replace('{T}', e(pg['h1'][:95]) + ' · Sarkari Success').replace('{D}', e(desc)).replace('{U}', url).replace('{OT}', e(pg['h1'])) \
+    page = head.replace('{T}', e(R.fit_title(pg['h1']))).replace('{D}', e(desc)).replace('{U}', url).replace('{OT}', e(pg['h1'])) \
                .replace('{LD}', '<script type="application/ld+json">' + ld.replace('</', '<\\/') + '</script>')
     body = f'''<main class="page wide">
 <span class="eyebrow">{eyebrow}</span>
@@ -195,7 +198,7 @@ def render_hub(reg, head, SITE):
         items = sorted((q for q in reg.pages.values() if q['type'] == typ), key=lambda q: (-len(q['posts']), q['name']))
         if items: parts += f'<h2>{title}</h2><div class="lnks">' + ''.join(f'<a class="lnk" href="{q["path"]}">{e(q["name"])} <small>{len(q["posts"])}</small></a>' for q in items) + '</div>'
     desc = 'Browse government jobs, results, admit cards and answer keys by category, recruiting body, state and qualification.'
-    page = head.replace('{T}', 'Browse All Government Job Updates · Sarkari Success').replace('{D}', desc).replace('{U}', url) \
+    page = head.replace('{T}', 'Browse All Government Job Updates | Sarkari Success').replace('{D}', desc).replace('{U}', url) \
                .replace('{OT}', 'Browse all government job updates').replace('{LD}', '')
     return page + f'''<main class="page wide"><span class="eyebrow">Browse</span><h1>Browse all updates</h1><p class="lead">{desc}</p>{parts}</main>
 <footer id="site-footer"></footer><script src="js/config.js"></script><script src="js/chrome.js"></script><script src="js/ads.js"></script></body></html>

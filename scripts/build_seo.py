@@ -24,6 +24,7 @@ NOTYOJNA = re.compile(r'result|admit|answer key|syllabus', re.I)
 e = lambda s: html.escape(str(s or ''), quote=True)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import landing
+import seo_rules as R
 
 def prim(p):
     ks = p.get('sections') or []
@@ -38,14 +39,57 @@ def table(title, rows):
     body = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in rows)
     return f'<h2>{e(title)}</h2><table>{body}</table>'
 
-def describe(p, label):
-    bits = [p['title'] + '.']
-    if p.get('org'): bits.append(p['org'] + '.')
-    if p.get('last_date'): bits.append(f"Last date: {p['last_date']}.")
-    if p.get('vacancy'): bits.append(f"Vacancy: {p['vacancy']}.")
-    bits.append(f'{label}: dates, fee, age limit, eligibility and official links.')
-    t = ' '.join(bits)
-    return t if len(t) <= 300 else t[:297] + '…'
+DEADLINE = ('jobs', 'admission', 'yojna', 'upcoming')
+SUFFIX = {'results': 'Check Result', 'admit': 'Download Admit Card', 'answer': 'Check Answer Key',
+          'syllabus': 'Syllabus & Exam Pattern', 'yojna': 'Eligibility & How to Apply'}
+
+def short_date(s):
+    m = re.search(r'(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})', s or '')
+    if not m: return None
+    mon = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+    try: return f'{int(m[1])} {mon[int(m[2]) - 1]} {m[3]}'
+    except IndexError: return None
+
+def post_title(p, k):
+    """Search title: the post title plus the one fact people search for (last date / what it is)."""
+    t = p['title']; suf = ''
+    if k in ('jobs', 'admission') and short_date(p.get('last_date')): suf = 'Last Date ' + short_date(p['last_date'])
+    elif k in ('jobs', 'admission'): suf = 'Apply Online'
+    elif k in SUFFIX and not re.search(SUFFIX[k].split()[-1] if k != 'syllabus' else 'syllabus', t, re.I): suf = SUFFIX[k]
+    return R.fit_title(t, suf)
+
+def pairs(rows, n=3):
+    return '; '.join(f'{a}: {b}' for a, b in (rows or [])[:n] if a and b)
+
+def post_desc(p, k, label):
+    d = p.get('d') or {}; f = []
+    if p.get('last_date') and k in DEADLINE: f.append('last date ' + p['last_date'])
+    if p.get('vacancy'): f.append('vacancy ' + p['vacancy'])
+    if d.get('fees'): f.append('fee ' + d['fees'][0][1])
+    lead = p['title'] + (' by ' + p['org'] if p.get('org') and p['org'].lower() not in p['title'].lower() else '')
+    txt = f"{lead}: " + ((lambda x: x[0].upper() + x[1:])(', '.join(f)) + '. ' if f else '') + 'Dates, fee, age limit, eligibility and official links in one place.'
+    return R.trim(txt, R.DESC_MAX)
+
+def post_faq(p, k):
+    """Questions answered straight from the post's own data; nothing is invented. Needs R.MIN_FAQ answers to be used."""
+    d = p.get('d') or {}; t = p['title']; qa = []
+    if p.get('last_date') and k in DEADLINE:
+        qa.append((f'What is the last date for {t}?', f"The last date listed is {p['last_date']}."))
+    if p.get('vacancy'):
+        qa.append((f'How many vacancies are there in {t}?', f"The notification lists {p['vacancy']}."))
+    if d.get('fees'):
+        qa.append((f'What is the application fee for {t}?', pairs(d['fees'], 4) + '.'))
+    if d.get('age'):
+        qa.append((f'What is the age limit for {t}?', pairs(d['age'], 4) + '.'))
+    if d.get('elig') or d.get('qual'):
+        names = {s: n for s, n, _ in landing.QUALS}
+        ans = pairs(d.get('elig'), 3) or ('Education requirement mentioned: ' + ', '.join(names[x] for x in d['qual'] if x in names) + '. See the official notification for post-wise details')
+        qa.append((f'What is the eligibility for {t}?', ans + '.'))
+    links = [l for l, u in (d.get('links') or []) if src_ok(u)]
+    if k in ('jobs', 'admission') and any(re.search(r'apply', l, re.I) for l in links):
+        qa.append((f'How do I apply for {t}?', 'Use the Apply Online link in the Important links section above, and apply only through the official website.'))
+    qa = [(q, a if len(a) <= 400 else R.trim(a, 400)) for q, a in qa]
+    return qa if len(qa) >= R.MIN_FAQ else []
 
 head = (out / 'privacy.html').read_text().split('<main')[0]            # reuse the shared page <head>/header
 head = re.sub(r'<title>.*?</title>', '<title>{T}</title>', head, flags=re.S)
@@ -62,7 +106,7 @@ urls = [(SITE + '/', data.get('updated', '')[:10])] + [(f'{SITE}/{f}.html', '') 
 
 for pid, p in posts.items():
     k = prim(p); label = secs.get(k, 'Update'); d = p.get('d') or {}
-    url = f'{SITE}/p/{pid}.html'; desc = describe(p, label)
+    url = f'{SITE}/p/{pid}.html'; desc = post_desc(p, k, label); faq = post_faq(p, k)
     links = [(l, u) for l, u in (d.get('links') or []) if src_ok(u)]
     lk = ''.join(f'<a class="lnk" href="{e(u)}" target="_blank" rel="noopener nofollow">{e(l)} ↗</a>' for l, u in links[:40])
     docs = d.get('docs') or []
@@ -76,7 +120,8 @@ for pid, p in posts.items():
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': label, 'item': (SITE + '/' + landing.SLUG[k] + '/') if (landing.SLUG[k] + '/') in reg.pages else f'{SITE}/#cat-{k}'},
-            {'@type': 'ListItem', 'position': 3, 'name': p['title'][:110], 'item': url}]}]}, ensure_ascii=False)
+            {'@type': 'ListItem', 'position': 3, 'name': p['title'][:110], 'item': url}]}]
+        + ([{'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}] if faq else [])}, ensure_ascii=False)
     body = f'''<main class="page">
 <span class="eyebrow">{e(label)}</span>
 <h1>{e(p['title'])}</h1>
@@ -88,6 +133,7 @@ for pid, p in posts.items():
 {table('Important dates', d.get('dates'))}{table('Application fee', d.get('fees'))}{table('Age limit', d.get('age'))}{table('Eligibility', d.get('elig'))}{table('Vacancy details', d.get('vac'))}
 {('<h2>Documents required</h2><ul>' + ''.join('<li>' + e(x) + '</li>' for x in docs) + '</ul>') if docs else ''}
 {table('Key details', d.get('info'))}
+{('<h2>Frequently asked questions</h2>' + ''.join('<h3>' + e(q) + '</h3><p>' + e(a) + '</p>' for q, a in faq)) if faq else ''}
 <div class="callout"><p>Sarkari Success is an independent information site, not a government body. Always confirm every detail on the official notification before applying. <a href="disclaimer.html">Read the disclaimer</a>.</p></div>
 <div class="ad-slot" data-slot="post"></div>
 {('<h2>More in ' + e(label) + '</h2><ul>' + rel + '</ul>') if rel else ''}
@@ -99,7 +145,7 @@ for pid, p in posts.items():
 </body>
 </html>
 '''
-    page = head.replace('{T}', e(p['title'][:90]) + ' · Sarkari Success').replace('{D}', e(desc)).replace('{U}', url) \
+    page = head.replace('{T}', e(post_title(p, k))).replace('{D}', e(desc)).replace('{U}', url) \
                .replace('{OT}', e(p['title'])).replace('{LD}', '<script type="application/ld+json">' + ld.replace('</', '<\\/') + '</script>')
     page = page.replace('__SITE__', SITE)
     (out / 'p' / f'{pid}.html').write_text(page + body)
