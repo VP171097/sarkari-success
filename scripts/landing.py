@@ -1,11 +1,12 @@
 """Landing pages for SEO: section, agency, state and qualification pages plus a browse hub.
 Used by build_seo.py - groups posts, then renders crawlable static pages (<path>/index.html)."""
-import html, json, re
+import html, json, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 e = lambda s: html.escape(str(s or ''), quote=True)
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # ---- agency detection: parsed from js/app.js so the site and the pages always agree
 _js = (ROOT / 'js/app.js').read_text()
@@ -46,23 +47,13 @@ def state_of(p):
             elif rx.search(t): return n
     return None
 
-QUALS = [
- ('8th-pass', '8th Pass', r'\b8th\b|class 8\b'),
- ('10th-pass', '10th Pass', r'\b10th\b|\bmatric|\bSSLC\b|class 10\b|\bhigh school\b'),
- ('12th-pass', '12th Pass', r'\b12th\b|\bintermediate\b|10\s?\+\s?2|class 12\b|higher secondary|\bHSC\b'),
- ('graduate', 'Graduate', r'(?<!post )(?<!post-)\bgraduat|\bdegree\b|\bbachelor|\bB\.?\s?A\b|\bB\.?\s?Sc\b|\bB\.?\s?Com\b|\bBBA\b|\bBCA\b'),
- ('post-graduate', 'Post Graduate', r'post[\s-]?graduat|\bmaster|\bM\.?\s?Sc\b|\bMBA\b|\bMCA\b|\bM\.?\s?Tech\b|\bPG\b'),
- ('iti', 'ITI', r'\bITI\b'),
- ('diploma', 'Diploma', r'diploma|polytechnic'),
- ('engineering', 'Engineering (B.E / B.Tech)', r'\bB\.?\s?E\b|\bB\.?\s?Tech\b|engineer'),
-]
-QUAL_RX = [(s, n, re.compile(r, re.I)) for s, n, r in QUALS]
+from taxonomy import QUALS, QUAL_RX, qual_tags
 
 def quals_of(p):
-    d = p.get('d') or {}
-    txt = ' '.join([p['title'], p.get('qualification') or ''] + [str(v) for k in ('elig', 'info') for _, v in (d.get(k) or [])
-                                                                       if k == 'elig' or re.search(r'qualif|eligib|education', str(_), re.I)])
-    return [(s, n) for s, n, rx in QUAL_RX if rx.search(txt)]
+    """Qualification tags: extracted from the post's eligibility tables (d.qual); fall back to the title."""
+    tags = (p.get('d') or {}).get('qual') or qual_tags(p['title'])
+    names = {s: n for s, n, _ in QUALS}
+    return [(s, names[s]) for s in tags if s in names]
 
 # ---- freshness (mirrors js/app.js)
 MAX_AGE = {'jobs': 60, 'admission': 60, 'yojna': 90, 'upcoming': 14, 'results': 60, 'admit': 30, 'answer': 30, 'syllabus': 180}
@@ -98,7 +89,8 @@ def classify(posts, secs, prim, data):
     reg = Reg(); reg.today = today; reg.year = y; reg.secs = secs
     for p in posts.values():
         p['_k'] = prim(p); p['_st'] = status(p, p['_k'], today)
-    srt = lambda L: sorted(L, key=lambda q: q.get('modified') or q['date'], reverse=True)
+    ORD = {'open': 0, 'recent': 1, 'closed': 2, 'old': 3}
+    srt = lambda L: sorted(L, key=lambda q: (ORD[q['_st']], -datetime.fromisoformat((q.get('modified') or q['date'])[:19]).timestamp()))
     for k, label in secs.items():
         L = [p for p in posts.values() if p['_k'] == k]
         if L: reg.add(f'{SLUG[k]}/', 'section', label, SEC_H1[k].format(y=y), srt(L), key=k)
@@ -119,7 +111,7 @@ def classify(posts, secs, prim, data):
 
 def _item(p, reg):
     k = p['_k']; st = p['_st']
-    pill = {'open': '<b class="pill ok">Open</b>', 'closed': '<b class="pill no">Closed</b>'}.get(st, '')
+    pill = {'open': '<b class="pill ok">Open</b>', 'closed': '<b class="pill no">Closed</b>', 'old': '<b class="pill no">Archived</b>'}.get(st, '')
     meta = ' · '.join(x for x in [p.get('org'), p.get('vacancy'), ('Last date ' + p['last_date']) if p.get('last_date') and k in DATED else None,
                                   (p.get('modified') or p['date'])[:10]] if x)
     return f'<li><a href="p/{p["id"]}.html">{e(p["title"])}</a>{pill}<span class="pm">{e(meta)}</span></li>'
@@ -156,7 +148,7 @@ def render(pg, reg, head, SITE, secs_order):
     blocks = ''
     for k in secs_order:
         if k in by_sec:
-            blocks += f'<h2>{e(reg.secs[k])} <small>({len(by_sec[k])})</small></h2><ul class="plist">' + ''.join(_item(p, reg) for p in by_sec[k][:60]) + '</ul>'
+            blocks += f'<h2>{e(reg.secs[k])} <small>({len(by_sec[k])})</small></h2><ul class="plist">' + ''.join(_item(p, reg) for p in by_sec[k][:100]) + '</ul>'
     def chips(typ, cur, lim):
         items = sorted((q for q in reg.pages.values() if q['type'] == typ and q['path'] != cur), key=lambda q: -len(q['posts']))[:lim]
         return ''.join(f'<a class="lnk" href="{q["path"]}">{e(q["name"])}</a>' for q in items)

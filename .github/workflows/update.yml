@@ -31,6 +31,13 @@ jobs:
           mkdir -p data
           curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data/index.json" -o /tmp/prev.json \
             && cp /tmp/prev.json data/index.json || echo "no previous deployment yet"
+      - name: Load the post archive (history kept between deployments)
+        run: |
+          BASE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data/archive.json"
+          code=$(curl -sL -o data/archive.json -w '%{http_code}' "$BASE" || echo 000)
+          if [ "$code" = "200" ]; then echo "archive restored"
+          elif [ "$code" = "404" ]; then rm -f data/archive.json; echo "no archive yet - will back-fill"
+          else echo "::error::could not load the archive (HTTP $code); stopping so history is not lost"; exit 1; fi
       - name: Fetch latest data
         continue-on-error: true        # a failed fetch must never take the site down
         run: python scripts/fetch_data.py
@@ -41,6 +48,11 @@ jobs:
             cp /tmp/prev.json data/index.json
             python scripts/validate.py
           fi
+      - name: Update the post archive
+        continue-on-error: true
+        run: |
+          DEEP=0; [ -f data/archive.json ] || DEEP=5
+          python scripts/archive.py --prev-index /tmp/prev.json --deep $DEEP
       - name: Assemble site
         run: |
           mkdir _site && cp -r index.html 404.html og.png about.html contact.html disclaimer.html privacy.html terms.html robots.txt css js data manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png _site/ && touch _site/.nojekyll
