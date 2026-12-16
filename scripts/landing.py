@@ -137,7 +137,7 @@ def _faq(pg, reg):
         qa.append(('What is the nearest last date to apply?', f'The nearest closing date listed is {dt.strftime("%d %B %Y")} for “{p["title"]}”. Open each post for its exact dates.'))
     qa.append((f'How often is the {name} list updated?', 'The list is refreshed automatically every 30 minutes, so new notices appear shortly after they are published.'))
     qa.append((f'What details does each {name} post include?', 'Each post summarises the key dates, application fee, age limit, eligibility and official links whenever the notice provides them.'))
-    qa.append(('Is Sarkari Success an official website?', 'No. Sarkari Success is an independent information website. Always confirm details on the official notification and apply only through the official website.'))
+    qa.append(('Is Rozgaar Khabar an official website?', 'No. Rozgaar Khabar is an independent information website. Always confirm details on the official notification and apply only through the official website.'))
     return qa
 
 CSS_NOTE = ''
@@ -161,7 +161,7 @@ def render(pg, reg, head, SITE, secs_order):
         if c: more += f'<h2>{title}</h2><div class="lnks">{c}</div>'
     ld = json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'CollectionPage', 'name': pg['h1'], 'url': url, 'description': desc, 'inLanguage': 'en-IN', 'dateModified': reg.today.isoformat(),
-         'isPartOf': {'@type': 'WebSite', 'name': 'Sarkari Success', 'url': SITE + '/'}},
+         'isPartOf': {'@type': 'WebSite', 'name': 'Rozgaar Khabar', 'url': SITE + '/'}},
         {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/p/{p["id"]}.html', 'name': p['title']} for i, p in enumerate(L[:20])]},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
                                                        {'@type': 'ListItem', 'position': 2, 'name': pg['h1'], 'item': url}]},
@@ -180,7 +180,7 @@ def render(pg, reg, head, SITE, secs_order):
 <h2>Frequently asked questions</h2>
 {''.join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faq)}
 {more}
-<p class="callout" style="margin-top:22px">Sarkari Success is an independent information site, not a government body. Confirm every detail on the official notification before applying. <a href="disclaimer.html">Read the disclaimer</a>.</p>
+<p class="callout" style="margin-top:22px">Rozgaar Khabar is an independent information site, not a government body. Confirm every detail on the official notification before applying. <a href="disclaimer.html">Read the disclaimer</a>.</p>
 </main>
 <footer id="site-footer"></footer>
 <script src="js/config.js"></script>
@@ -198,7 +198,7 @@ def render_hub(reg, head, SITE):
         items = sorted((q for q in reg.pages.values() if q['type'] == typ), key=lambda q: (-len(q['posts']), q['name']))
         if items: parts += f'<h2>{title}</h2><div class="lnks">' + ''.join(f'<a class="lnk" href="{q["path"]}">{e(q["name"])} <small>{len(q["posts"])}</small></a>' for q in items) + '</div>'
     desc = 'Browse government jobs, results, admit cards and answer keys by category, recruiting body, state and qualification.'
-    page = head.replace('{T}', 'Browse All Government Job Updates | Sarkari Success').replace('{D}', desc).replace('{U}', url) \
+    page = head.replace('{T}', 'Browse All Government Job Updates | Rozgaar Khabar').replace('{D}', desc).replace('{U}', url) \
                .replace('{OT}', 'Browse all government job updates').replace('{LD}', '')
     return page + f'''<main class="page wide"><span class="eyebrow">Browse</span><h1>Browse all updates</h1><p class="lead">{desc}</p>{parts}</main>
 <footer id="site-footer"></footer><script src="js/config.js"></script><script src="js/chrome.js"></script><script src="js/ads.js"></script></body></html>

@@ -1,7 +1,7 @@
 """Minimums and limits shared by the SEO builder and the SEO validator."""
 import re
 
-BRAND = 'Sarkari Success'
+BRAND = 'Rozgaar Khabar'
 TITLE_MIN, TITLE_MAX = 15, 70      # characters; longer titles get cut off in search results
 DESC_MIN, DESC_MAX = 50, 160
 MIN_FAQ = 3                        # a page only gets FAQ markup when it has at least this many real answers

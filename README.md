@@ -1,4 +1,4 @@
-# Sarkari Success
+# Rozgaar Khabar
 
 A modern, fast job-portal front end for latest jobs, results, admit cards, answer keys, admissions, syllabus and yojana updates.
 
@@ -23,3 +23,7 @@ Everything is controlled from `js/config.js` (leave a value empty to keep it off
 | `adSlots` | Ad unit IDs for `top`, `inline`, `drawer`, `post`. Slots without an ID stay hidden. |
 
 On every deploy `scripts/build_seo.py` generates a crawlable page per post (`p/<id>.html`), `sitemap.xml` and `robots.txt`.
+
+## Domain
+
+The site is served from `https://rozgaarkhabar.in` (DNS at Hostinger -> GitHub Pages). Keep `siteUrl` in `js/config.js` in sync with the custom domain set under Settings -> Pages.
