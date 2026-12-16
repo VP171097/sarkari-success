@@ -248,3 +248,5 @@ a.lnk:hover{background:var(--a);color:#fff}
 .ag,.chip,.today button,.ag-l{flex:none}
 .toolbar{max-width:100%}.chips,.ag-row{-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .chip,.ag{scroll-snap-align:start}
+
+.clr{margin-left:10px;padding:4px 12px;border-radius:99px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--c);font-weight:600;font-size:12.5px;cursor:pointer;transition:.2s}.clr:hover{transform:translateY(-1px)}

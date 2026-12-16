@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s);
 const COLORS = {jobs:'#6d5efc',results:'#12b886',admit:'#f59f00',answer:'#e64980',admission:'#339af0',syllabus:'#9775fa',yojna:'#20c997',upcoming:'#ff7a59'};
 const ICONS = {jobs:'M3 8h18v12H3zM8 8V5h8v3',results:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3',admit:'M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z',answer:'M15 7a4 4 0 1 1-3 6.5L4 21v-3l2-1v-2l2-1 3.5-3.5A4 4 0 0 1 15 7z',admission:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',syllabus:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',yojna:'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',upcoming:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'};
 const ic = k => `<svg viewBox="0 0 24 24"><path d="${ICONS[k]||''}"/></svg>`;
-const st = {seen:new Set(JSON.parse(localStorage.getItem('ss-seen')||'[]')),follow:new Set(JSON.parse(localStorage.getItem('ss-follow')||'[]')),data:null,sec:'all',q:'',today:false,closing:false,sort:'new',ag:'',view:'grid',limit:30,saved:new Set(JSON.parse(localStorage.getItem('ss-saved')||'[]')),cur:null};
+const st = {seen:new Set(JSON.parse(localStorage.getItem('ss-seen')||'[]')),follow:new Set(JSON.parse(localStorage.getItem('ss-follow')||'[]')),data:null,sec:'all',q:'',today:false,closing:false,sort:'new',ag:'',fresh:false,view:'grid',limit:30,saved:new Set(JSON.parse(localStorage.getItem('ss-saved')||'[]')),cur:null};
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PRIO=['syllabus','answer','admit','results','yojna','admission','jobs','upcoming'];
 const YOJNA=/\b(yojana|yojna|scheme|bhatta|ladli|subsidy)\b/i, NOTYOJNA=/result|admit|answer key|syllabus/i;
@@ -120,7 +120,7 @@ function renderAgencies(){
   $('#agChips').innerHTML=`<span class="ag-l">Agency</span><button class="ag ${st.ag?'':'on'}" data-ag="">All</button>`+top.map(([a,n])=>`<button class="ag ${st.ag===a?'on':''}" data-ag="${esc(a)}">${esc(a)}<small>${n}</small></button>`).join('');
 }
 $('#agChips').onclick=e=>{const b=e.target.closest('.ag');if(!b)return;st.ag=b.dataset.ag;st.limit=30;renderAgencies();renderGrid()};
-function setSec(k){ st.sec=k; st.limit=30; renderChips(); renderGrid(); }
+function setSec(k,fresh=false){ st.sec=k; st.fresh=fresh; st.limit=30; renderChips(); renderGrid(); }
 function renderTicker(){
   const items = [...all()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14);
   const h = items.map(p=>`<a data-id="${p.id}">${esc(p.title)}</a>`).join('');
@@ -131,6 +131,7 @@ function filt(list){
   const q = st.q.trim().toLowerCase();
   if(st.ag) list = list.filter(p=>agencyOf(p)===st.ag);
   if(q) list = list.filter(p=>q.split(/\s+/).every(w=>(p.title+' '+(p.org||'')+' '+agencyOf(p)).toLowerCase().includes(w)));
+  if(st.fresh) list = list.filter(p=>isNew(p.date));
   if(st.today) list = list.filter(p=>isToday(p.date));
   if(st.closing) list = list.filter(p=>{const d=daysLeft(p);return d!==null&&d>=0&&d<=7});
   const live=x=>x&&x>=Date.now()-864e5?x:9e15;
@@ -174,7 +175,8 @@ function renderGrid(){
   }
   const list = visible();
   g.className='grid'+($('.view .on')?.dataset.view==='list'?' list':'');
-  $('#meta').textContent = `${list.length} update${list.length===1?'':'s'}${st.q?` for “${st.q}”`:''}`;
+  $('#meta').innerHTML = `${list.length} update${list.length===1?'':'s'}${st.fresh?' from the last 24 hours':''}${st.q?` for “${esc(st.q)}”`:''}`+(st.fresh?` <button class="clr" id="clrFresh">✕ Show all ${esc(secBy(st.sec)?.label||'')}</button>`:'');
+  const cf=$('#clrFresh'); if(cf) cf.onclick=()=>setSec(st.sec);
   g.innerHTML = list.length ? list.slice(0,st.limit).map(card).join('') : `<div class="empty"><h3>Nothing here yet</h3><p>Try another category or clear the filters.</p></div>`;
   $('#more').hidden = list.length<=st.limit;
 }
@@ -266,7 +268,7 @@ function renderToday(){
   const el=$('#today'); if(!keys.length){el.innerHTML='';return}
   el.innerHTML=`<span class="t-l"><i></i>Fresh in the last 24 hours</span>`+keys.map(k=>`<button data-go="${k}" style="--tc:${COLORS[k]}">${ic(k)}<b data-n="${n[k]}">0</b> ${esc(secBy(k).label)}</button>`).join('');
   el.querySelectorAll('b').forEach(b=>countUp(b,+b.dataset.n,900));
-  el.onclick=e=>{const b=e.target.closest('[data-go]');if(b){setSec(b.dataset.go);$('#toolbar').scrollIntoView({behavior:'smooth'})}};
+  el.onclick=e=>{const b=e.target.closest('[data-go]');if(b){setSec(b.dataset.go,true);$('#toolbar').scrollIntoView({behavior:'smooth'})}};
 }
 function burst(btn){
   btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
