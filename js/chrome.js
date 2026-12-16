@@ -62,7 +62,6 @@
       '<div class="wrap foot-grid">'+
         '<div class="foot-brand"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">S</span><b>Sarkari<em>Success</em></b></a>'+
           '<p>A free, fast and independent place to follow government job notifications, results, admit cards, answer keys and schemes — all in one clean feed.</p>'+
-          '<p class="credit-note">'+CREDIT+'</p>'+
           '<p class="small">Last synced: <b id="synced">—</b></p></div>'+
         '<nav><h6>Explore</h6>'+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
         '<nav><h6>More</h6>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+'</nav>'+
