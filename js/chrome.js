@@ -73,7 +73,7 @@
   }
   /* ---------- floating WhatsApp contact button ---------- */
   var wa = document.createElement('a');
-  wa.className = 'wa-fab'; wa.href = 'https://wa.me/919990091677?s=t'; wa.target = '_blank'; wa.rel = 'noopener';
+  wa.className = 'wa-fab'; wa.href = 'https://wa.me/919990091677?text=Hi%20Slatework%20team%2C%20I%27m%20contacting%20you%20from%20the%20Sarkari%20Success%20website.'; wa.target = '_blank'; wa.rel = 'noopener';
   wa.setAttribute('aria-label','Chat with us on WhatsApp'); wa.title = 'Chat with us on WhatsApp';
   wa.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" stroke="none" d="M16.01 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.73 6.49L3 29l6.68-1.75A12.97 12.97 0 0 0 16.01 29C23.17 29 29 23.17 29 16S23.17 3 16.01 3zm0 23.7c-1.96 0-3.88-.53-5.55-1.52l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.67 10.67 0 0 1 5.3 16c0-5.89 4.8-10.7 10.7-10.7 5.9 0 10.7 4.8 10.7 10.7 0 5.9-4.8 10.7-10.69 10.7zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.22-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68 0 1.58 1.15 3.1 1.31 3.32.16.21 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z"/></svg><span>Chat with us</span>';
   document.body.appendChild(wa);
