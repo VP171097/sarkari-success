@@ -97,7 +97,11 @@ def facts(body_html):
     return out
 
 
+# The source site's own promo/social labels and hosts are never shown; every other link is.
 SKIP_LINK = re.compile(r"rojgar|whatsapp|telegram|you ?tube|youtu\.be|instagram|facebook|twitter|play\.google|channel|shorts|reels", re.I)
+PROMO_LABEL = re.compile(r"rojgar|whatsapp|telegram|you ?tube|instagram|facebook|twitter|\bx\.com|play store|mobile app|android app|channel|shorts|reels|follow us|follow", re.I)
+SOCIAL_HOST = re.compile(r"^https?://([^/]*\.)?(youtube\.com|youtu\.be|t\.me|telegram\.(me|org)|wa\.me|whatsapp\.com|facebook\.com|fb\.(me|com)|instagram\.com|twitter\.com|x\.com|play\.google\.com)(/|$)", re.I)
+SOURCE_HOST = re.compile(r"^https?://([^/]*\.)?rojgarresult\.com", re.I)
 
 
 SKIP_HEAD = ("important note", "how to", "helpline", "face book", "facebook", "why ", "what is", "question")
@@ -122,7 +126,11 @@ UPLOAD_FILE = re.compile(r"^https?://(www\.)?rojgarresult\.com/wp-content/upload
 def link_ok(href):
     """Real outbound link: external sites, or a direct file download (PDF etc.); never pages, social or promo links."""
     u = clean_url(href)
-    return bool(u) and (UPLOAD_FILE.match(u) is not None or not SKIP_LINK.search(u))
+    if not u:
+        return False
+    if UPLOAD_FILE.match(u):
+        return True
+    return not (SOURCE_HOST.search(u) or SOCIAL_HOST.search(u) or re.search(r"rojgarresult|rojgarresultdotcom", u, re.I))
 
 
 def row_links(r):
@@ -130,7 +138,7 @@ def row_links(r):
     if len(r) < 2:
         return []
     label = text(r[0].get_text())
-    if not label or len(label) > 70 or SKIP_LINK.search(label):
+    if not label or len(label) > 70 or PROMO_LABEL.search(label):
         return []
     anchors = [a for c in r[1:] for a in c.find_all("a", href=True)
                if link_ok(a["href"])]
@@ -185,8 +193,8 @@ def details(body_html):
                 if len(r) == 2:
                     lab = text(r[0].get_text())
                     a = r[1].find("a", href=True)
-                    if lab and not SKIP_LINK.search(lab):
-                        if a and a["href"].startswith("http") and not SKIP_LINK.search(a["href"]):
+                    if lab and not PROMO_LABEL.search(lab):
+                        if a and link_ok(a["href"]):
                             out["links"].append((lab[:50], a["href"]))
                         elif not a and len(text(r[1].get_text())) < 60:
                             out["links"].append((lab[:50], text(r[1].get_text())))
@@ -217,6 +225,13 @@ def details(body_html):
             kv = [r for r in rows if len(r) == 2 and len(text(r[0].get_text())) <= 45 and 0 < len(text(r[1].get_text())) <= 90]
             if len(rows) >= 2 and len(kv) >= max(2, int(len(rows) * 0.8)) and not (titled and len(kv) < 2):
                 out["info"] += pairs_of(kv, 90, 45)
+    # links written in paragraphs / lists (not inside a table): keep any external one with a meaningful label
+    for a in soup.find_all("a", href=True):
+        if a.find_parent("table") or not link_ok(a["href"]):
+            continue
+        t = text(a.get_text())
+        if 3 <= len(t) <= 60 and not GENERIC_ANCHOR.match(t) and not PROMO_LABEL.search(t):
+            out["links"].append((t, clean_url(a["href"])))
     # tidy: route date-like info rows to dates, drop link-ish noise, de-duplicate
     info = []
     for a, b in out["info"]:
@@ -231,7 +246,7 @@ def details(body_html):
     for a, u in out["links"]:
         if u not in seen_u:
             seen_u.add(u); ls.append((a, u))
-    out["links"] = ls[:16]
+    out["links"] = ls[:300]
     for k in ("dates", "info"):
         seen, uniq = set(), []
         for a, b in out[k]:
