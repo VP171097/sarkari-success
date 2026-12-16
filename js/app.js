@@ -291,5 +291,15 @@ let dip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#
 $('#installBtn').onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice;dip=null;$('#installBtn').hidden=true};
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
-load().then(()=>{const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])}).catch(e=>{console.error(e);$('#grid').innerHTML='<div class="empty"><h3>Couldn\'t load data</h3><p>Run <code>python3 scripts/fetch_data.py</code> and serve over http.</p></div>';setLive('','Error')});
+/* Navigation: #cat-<section> links (top nav, menu, footer, other pages) */
+function hashGo(){
+  const m=/^#cat-([a-z]+)/.exec(location.hash); if(!m||!st.data) return;
+  let k=m[1]; const ok=['all','archive','saved','foryou',...st.data.sections.map(s=>s.key)];
+  if(!ok.includes(k)) return; if(k==='foryou'&&!st.follow.size) k='all';
+  st.q=''; setSec(k);
+  if(k==='all') window.scrollTo({top:0,behavior:'smooth'}); else $('#toolbar').scrollIntoView({behavior:'smooth'});
+}
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#cat-"]'); if(l){e.preventDefault(); history.replaceState(null,'',l.getAttribute('href')); hashGo()}});
+window.addEventListener('hashchange',()=>{hashGo();const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])});
+load().then(()=>{hashGo();const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])}).catch(e=>{console.error(e);$('#grid').innerHTML='<div class="empty"><h3>Couldn\'t load data</h3><p>Run <code>python3 scripts/fetch_data.py</code> and serve over http.</p></div>';setLive('','Error')});
 })();

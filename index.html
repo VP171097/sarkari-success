@@ -14,26 +14,28 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var t=localStorage.getItem('ss-theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t)document.documentElement.dataset.theme=t;document.documentElement.classList.add('js')}catch(e){}</script>
 </head>
-<body>
+<body data-page="home">
 <div id="prog" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#"><span class="logo">S</span><b>Sarkari<em>Success</em></b></a>
+    <a class="brand" href="#cat-all"><span class="logo">S</span><b>Sarkari<em>Success</em></b></a>
+    <nav class="navlinks" id="navLinks"></nav>
     <button class="search-trigger" id="openSearch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search jobs, results…</span><kbd>/</kbd></button>
     <div class="actions">
       <button class="icon-btn install" id="installBtn" hidden aria-label="Install app"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Install</b></button>
       <span class="live" id="live" title="Live status"><i></i><span id="liveText">Loading</span></span>
       <button class="icon-btn" id="savedBtn" aria-label="Saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><b id="savedCount">0</b></button>
       <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+      <span id="menuSlot"></span>
     </div>
   </div>
 </header>
 
 <main>
   <section class="hero wrap">
-    <p class="eyebrow reveal">India's govt-job tracker · auto-updated</p>
+    <p class="eyebrow reveal tag-anim" aria-label="India's Government Job Tracker · Auto-Updated"><i class="pulse-dot" aria-hidden="true"></i><span aria-hidden="true" style="--i:0">India's</span> <span class="shine" aria-hidden="true" style="--i:1">Government Job</span> <span aria-hidden="true" style="--i:2">Tracker</span> <span class="sep" aria-hidden="true" style="--i:3">·</span> <span class="auto" aria-hidden="true" style="--i:4">Auto-Updated</span></p>
     <h1 class="reveal">Every <span class="grad">sarkari update</span>,<br>the moment it drops.</h1>
     <p class="sub reveal">Jobs, results, admit cards, answer keys and more — refreshed automatically every few minutes.</p>
     <form class="hero-search reveal" id="heroForm" autocomplete="off">
@@ -64,13 +66,7 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div><a class="brand" href="#"><span class="logo">S</span><b>Sarkari<em>Success</em></b></a>
-    <p>Updates are aggregated from public recruitment notices.</p></div>
-    <p class="small">Last synced: <b id="synced">—</b></p>
-  </div>
-</footer>
+<footer id="site-footer"></footer>
 
 <!-- search palette -->
 <div class="overlay" id="searchOv" hidden>
@@ -95,6 +91,7 @@
   <button data-act="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
+<script src="js/chrome.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
