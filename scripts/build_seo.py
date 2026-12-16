@@ -115,8 +115,8 @@ for pid, p in posts.items():
     ld = json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'Article', 'headline': p['title'][:110], 'description': desc, 'url': url, 'mainEntityOfPage': url,
          'datePublished': p['date'], 'dateModified': p.get('modified') or p['date'], 'inLanguage': 'en-IN',
-         'image': SITE + '/og.png', 'author': {'@type': 'Organization', 'name': 'Sarkari Success'},
-         'publisher': {'@type': 'Organization', 'name': 'Sarkari Success', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}},
+         'image': SITE + '/og.png', 'author': {'@type': 'Organization', 'name': 'Rozgaar Khabar'},
+         'publisher': {'@type': 'Organization', 'name': 'Rozgaar Khabar', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': label, 'item': (SITE + '/' + landing.SLUG[k] + '/') if (landing.SLUG[k] + '/') in reg.pages else f'{SITE}/#cat-{k}'},
@@ -134,7 +134,7 @@ for pid, p in posts.items():
 {('<h2>Documents required</h2><ul>' + ''.join('<li>' + e(x) + '</li>' for x in docs) + '</ul>') if docs else ''}
 {table('Key details', d.get('info'))}
 {('<h2>Frequently asked questions</h2>' + ''.join('<h3>' + e(q) + '</h3><p>' + e(a) + '</p>' for q, a in faq)) if faq else ''}
-<div class="callout"><p>Sarkari Success is an independent information site, not a government body. Always confirm every detail on the official notification before applying. <a href="disclaimer.html">Read the disclaimer</a>.</p></div>
+<div class="callout"><p>Rozgaar Khabar is an independent information site, not a government body. Always confirm every detail on the official notification before applying. <a href="disclaimer.html">Read the disclaimer</a>.</p></div>
 <div class="ad-slot" data-slot="post"></div>
 {('<h2>More in ' + e(label) + '</h2><ul>' + rel + '</ul>') if rel else ''}
 </main>

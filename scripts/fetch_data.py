@@ -32,7 +32,7 @@ SECTIONS = [
 
 warnings.filterwarnings("ignore")
 S = requests.Session()
-S.headers["User-Agent"] = "SarkariSuccessBot/1.0 (+static mirror; contact via repo)"
+S.headers["User-Agent"] = "RozgaarKhabarBot/1.0 (+static mirror; contact via repo)"
 
 
 def get(url, **params):
