@@ -18,6 +18,8 @@ PRIO = ['syllabus', 'answer', 'admit', 'results', 'yojna', 'admission', 'jobs', 
 YOJNA = re.compile(r'\b(yojana|yojna|scheme|bhatta|ladli|subsidy)\b', re.I)
 NOTYOJNA = re.compile(r'result|admit|answer key|syllabus', re.I)
 e = lambda s: html.escape(str(s or ''), quote=True)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import landing
 
 def prim(p):
     ks = p.get('sections') or []
@@ -51,6 +53,7 @@ head = head.replace('<head>', '<head>\n<base href="%s">' % BASE, 1)
 head = head.replace('</head>', '{LD}\n</head>')
 # the shared <head> was already written with __SITE__ replaced? (not yet: this runs first)  -> handled below
 (out / 'p').mkdir(exist_ok=True)
+reg = landing.classify(posts, secs, prim, data)
 urls = [(SITE + '/', data.get('updated', '')[:10])] + [(f'{SITE}/{f}.html', '') for f in ('about', 'contact', 'privacy', 'terms', 'disclaimer')]
 
 for pid, p in posts.items():
@@ -68,14 +71,14 @@ for pid, p in posts.items():
          'publisher': {'@type': 'Organization', 'name': 'Sarkari Success', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': label, 'item': f'{SITE}/#cat-{k}'},
+            {'@type': 'ListItem', 'position': 2, 'name': label, 'item': (SITE + '/' + landing.SLUG[k] + '/') if (landing.SLUG[k] + '/') in reg.pages else f'{SITE}/#cat-{k}'},
             {'@type': 'ListItem', 'position': 3, 'name': p['title'][:110], 'item': url}]}]}, ensure_ascii=False)
     body = f'''<main class="page">
 <span class="eyebrow">{e(label)}</span>
 <h1>{e(p['title'])}</h1>
 <p class="updated">{('By ' + e(p['org']) + ' · ') if p.get('org') else ''}Updated {e((p.get('modified') or p['date'])[:10])}{(' · Last date ' + e(p['last_date'])) if p.get('last_date') else ''}</p>
 <div class="ad-slot" data-slot="post"></div>
-<p><a class="lnk" href="index.html#post-{pid}">Open in the live dashboard →</a> <a class="lnk" href="index.html#cat-{k}">More {e(label)}</a></p>
+<p><a class="lnk" href="index.html#post-{pid}">Open in the live dashboard →</a> {''.join('<a class="lnk" href="%s">%s</a>' % (pth, e(('More ' + nm) if t == 'section' else nm + (' jobs' if t in ('state', 'qualification') else ' updates'))) for t, nm, pth in reg.by_post.get(pid, []))}</p>
 {('<h2>Important links</h2><div class="lnks">' + lk + '</div>') if lk else ''}
 {table('Important dates', d.get('dates'))}{table('Application fee', d.get('fees'))}{table('Age limit', d.get('age'))}{table('Eligibility', d.get('elig'))}{table('Vacancy details', d.get('vac'))}
 {('<h2>Documents required</h2><ul>' + ''.join('<li>' + e(x) + '</li>' for x in docs) + '</ul>') if docs else ''}
@@ -97,9 +100,20 @@ for pid, p in posts.items():
     (out / 'p' / f'{pid}.html').write_text(page + body)
     urls.append((url, (p.get('modified') or p['date'])[:10]))
 
+# landing pages (section / agency / state / qualification) + browse hub
+lhead = head.replace('content="article"', 'content="website"').replace('__SITE__', SITE)
+order = [x for x in PRIO if x in secs] + [x for x in secs if x not in PRIO]
+for pth, pg in reg.pages.items():
+    (out / pth).mkdir(parents=True, exist_ok=True)
+    (out / pth / 'index.html').write_text(landing.render(pg, reg, lhead, SITE, order))
+    urls.append((SITE + '/' + pth, data.get('updated', '')[:10]))
+(out / 'browse').mkdir(exist_ok=True)
+(out / 'browse/index.html').write_text(landing.render_hub(reg, lhead, SITE)); urls.append((SITE + '/browse/', data.get('updated', '')[:10]))
+print('landing pages:', {t: sum(1 for q in reg.pages.values() if q['type'] == t) for t in ('section', 'agency', 'state', 'qualification')})
+
 # placeholders in the other pages
 latest = sorted(posts.values(), key=lambda q: q.get('modified') or q['date'], reverse=True)[:60]
-noscript = '<noscript><div class="wrap"><h2>Latest government job, result and admit card updates</h2><ul>' + ''.join(
+noscript = '<noscript><div class="wrap"><h2>Browse</h2><ul>' + ''.join(f'<li><a href="{q["path"]}">{e(q["h1"])}</a></li>' for q in reg.pages.values() if q['type'] == 'section') + '<li><a href="browse/">Browse by agency, state and qualification</a></li></ul><h2>Latest government job, result and admit card updates</h2><ul>' + ''.join(
     f'<li><a href="p/{q["id"]}.html">{e(q["title"])}</a></li>' for q in latest) + '</ul></div></noscript>'
 gsc = f'<meta name="google-site-verification" content="{e(cfg["searchConsole"])}">' if cfg.get('searchConsole') else ''
 for f in out.glob('*.html'):
