@@ -278,7 +278,15 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- detail drawer ---------- */
-async function openPost(id){
+function dSteps(ss){
+  if(!Array.isArray(ss)||!ss.length) return '';
+  return ss.map(t=>`<section class="dsec"><h4>📝 ${esc(t.t)}</h4><ol class="steps">${t.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`).join('');
+}
+function dTables(ts){
+  if(!Array.isArray(ts)||!ts.length) return '';
+  return ts.map(t=>`<section class="dsec"><h4>📋 ${esc(t.t||t.h[0])}</h4><div class="dtw"><table class="dt"><thead><tr>${t.h.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map((c,i)=>`<td${/^[\d,.\s-]+$/.test(c)&&c?' class="n"':c.length>40?' class="tx"':''} data-l="${esc(t.h[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('');
+}
+function openPost(id){
   const p=st.data.posts[id]; if(!p) return; st.cur=id;
   if(!st.seen.has(id)){st.seen.add(id);localStorage.setItem('ss-seen',JSON.stringify([...st.seen].slice(-600)));document.querySelectorAll(`.card[data-id="${id}"]`).forEach(c=>c.classList.add('seen'))}
   $('#dSave').style.color=st.saved.has(id)?'var(--c)':'';
@@ -298,7 +306,7 @@ async function openPost(id){
   const links=all_.slice(0,TOP).map(mk).join('')+(all_.length>TOP?`<details class="more-l"><summary>Show ${all_.length-TOP} more links</summary><div class="lnks">${all_.slice(TOP).map(mk).join('')}</div></details>`:'');
   $('#art').innerHTML = (links?`<section class="dsec"><h4>🔗 Links <small>(${all_.length})</small></h4><div class="lnks">${links}</div></section>`:'')
     + list('Important dates',d.dates,'📅') + list('Application fee',d.fees,'💳') + list('Age limit',d.age,'🎂')
-    + list('Eligibility',d.elig,'✅') + list('Vacancy details',d.vac,'👥')
+    + list('Eligibility',d.elig,'✅') + (Array.isArray(d.tables)&&d.tables.length?'':list('Vacancy details',d.vac,'👥')) + dTables(d.tables) + dSteps(d.steps)
     + (Array.isArray(d.docs)&&d.docs.length?`<section class="dsec"><h4>📄 Documents required</h4><ul class="docs">${d.docs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:'')
     + list('Key details',d.info,'ℹ️')
     + (p.qualification?`<section class="dsec"><h4>🎓 Qualification</h4><p>${esc(p.qualification)}</p></section>`:'')

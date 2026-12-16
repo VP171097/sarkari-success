@@ -185,7 +185,7 @@ def details(body_html):
     """Structured facts only (dates, fees, age, eligibility, documents, vacancy split, links).
     Long prose, FAQs, how-to steps and big district tables are intentionally left on the official post."""
     soup = BeautifulSoup(body_html, "lxml")
-    out = {"dates": [], "fees": [], "age": [], "elig": [], "docs": [], "vac": [], "info": [], "links": []}
+    out = {"dates": [], "fees": [], "age": [], "elig": [], "docs": [], "vac": [], "tables": [], "steps": [], "info": [], "links": []}
 
     def pairs_of(rows, maxv=140, maxl=70):
         res = []
@@ -202,6 +202,14 @@ def details(body_html):
         if not rows:
             continue
         head = text(rows[0][0].get_text()).lower()
+        if head.startswith("how to"):
+            # step-by-step instructions (how to apply / fill the form / download) - kept as an ordered list
+            ttl = text(rows[0][0].get_text())
+            items = [re.sub(r"\s*Recruitment services\s*", " ", text(li.get_text(" "))).strip() for li in t.find_all("li")]
+            items = [i[:300] for i in items if i and not re.search(r"rojgar", i, re.I)]
+            if items and len(out["steps"]) < 3 and not re.search(r"rojgar", ttl, re.I):
+                out["steps"].append({"t": ttl[:120], "i": items[:14]})
+            continue
         if any(w in head for w in SKIP_HEAD) or "face book" in head:
             continue
         kept = []
@@ -217,6 +225,26 @@ def details(body_html):
         head = text(rows[0][0].get_text()).lower()
         titled = len(rows[0]) == 1
         body = rows[1:] if titled else rows
+        # multi-column data tables (post-wise eligibility, category-wise vacancy, division-wise ...) are kept whole
+        ncols = max(len(r) for r in rows)
+        if ncols >= 3 and not any(w in head for w in ("important date", "fee", "age limit", "document", "link", "face book")):
+            tt = text(rows[0][0].get_text()) if titled else ""
+            rest = rows[1:] if titled else rows
+            hdr = next((r for r in rest if len(r) >= 3), None)
+            if hdr and len(tt) <= 120 and len(out["tables"]) < 6:
+                hcells = [text(c.get_text(" ")) for c in hdr]
+                if all(0 < len(h) <= 90 for h in hcells) and not re.search(r"click|download|link|follow|join", " ".join(hcells), re.I):
+                    hcells = ["Eligibility" if len(h) > 28 and re.search(r"eligib|criteria", h, re.I) else h for h in hcells]
+                    ri = rest.index(hdr)
+                    data = []
+                    for r in rest[ri + 1:]:
+                        cells = [text(c.get_text(" "))[:500] for c in r]
+                        if len(cells) >= 2 and any(cells) and not re.search(r"rojgar", " ".join(cells), re.I):
+                            data.append((cells + [""] * len(hcells))[:len(hcells)])
+                    if data:
+                        out["tables"].append({"t": tt, "h": hcells, "r": data[:40]})
+            if "vacancy" not in head:
+                continue
         if "link" in head and titled:
             for r in body:
                 if len(r) == 2:
