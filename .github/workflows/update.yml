@@ -67,7 +67,10 @@ jobs:
       - name: SEO build (post pages, landing pages, sitemap, robots)
         run: python scripts/build_seo.py _site
       - name: Validate SEO output (blocks the deploy on hard errors; the last good site stays live)
-        run: python scripts/validate_seo.py _site
+        run: |
+          # use the newest validator when Dev carries one, so a Dev push is not judged by older rules than its own
+          V=scripts/validate_seo.py; [ -f dev-src/scripts/validate_seo.py ] && V=dev-src/scripts/validate_seo.py
+          python $V _site
       - name: Build the /dev/ preview from the Dev branch (noindex, no analytics or ads)
         if: steps.dev.outcome == 'success'
         run: |
