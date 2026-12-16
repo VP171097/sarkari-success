@@ -1,0 +1,77 @@
+name: Update data & deploy to GitHub Pages
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"      # refresh every 30 minutes
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: scripts/requirements.txt }
+      - run: pip install -r scripts/requirements.txt
+      - name: Keep a copy of the currently published data (fallback)
+        continue-on-error: true
+        run: |
+          mkdir -p data
+          curl -fsSL "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data/index.json" -o /tmp/prev.json \
+            && cp /tmp/prev.json data/index.json || echo "no previous deployment yet"
+      - name: Load the post archive (history kept between deployments)
+        run: |
+          BASE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data/archive.json"
+          code=$(curl -sL -o data/archive.json -w '%{http_code}' "$BASE" || echo 000)
+          if [ "$code" = "200" ]; then echo "archive restored"
+          elif [ "$code" = "404" ]; then rm -f data/archive.json; echo "no archive yet - will back-fill"
+          else echo "::error::could not load the archive (HTTP $code); stopping so history is not lost"; exit 1; fi
+      - name: Fetch latest data
+        continue-on-error: true        # a failed fetch must never take the site down
+        run: python scripts/fetch_data.py
+      - name: Validate data (fall back to the last published copy if anything is off)
+        run: |
+          if ! python scripts/validate.py; then
+            echo "::warning::Fresh data failed validation - keeping the last published copy"
+            cp /tmp/prev.json data/index.json
+            python scripts/validate.py
+          fi
+      - name: Update the post archive
+        continue-on-error: true
+        run: |
+          cp data/index.json /tmp/pre-archive.json
+          DEEP=0; [ -f data/archive.json ] || DEEP=5
+          python scripts/archive.py --prev-index /tmp/prev.json --deep $DEEP
+          python scripts/validate.py || { echo "::warning::validation failed after archiving - restoring"; cp /tmp/pre-archive.json data/index.json; }
+      - name: Assemble site
+        run: |
+          mkdir _site && cp -r index.html 404.html og.png about.html contact.html disclaimer.html privacy.html terms.html robots.txt css js data manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png _site/ && touch _site/.nojekyll
+      - name: SEO build (post pages, landing pages, sitemap, robots)
+        run: python scripts/build_seo.py _site
+      - name: Validate SEO output (blocks the deploy on hard errors; the last good site stays live)
+        run: python scripts/validate_seo.py _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

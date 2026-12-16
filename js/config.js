@@ -1,0 +1,10 @@
+/* Site settings. Fill in the IDs below to switch features on - leave a value empty to keep it off.
+   Keep this file valid JSON after the "window.SS_CONFIG =" part (the build script reads it). */
+window.SS_CONFIG = {
+  "siteUrl": "https://rozgaarkhabar.in",
+  "ga4": "",
+  "clarity": "",
+  "searchConsole": "",
+  "adsenseClient": "",
+  "adSlots": { "top": "", "inline": "", "drawer": "", "post": "" }
+};
