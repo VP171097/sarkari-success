@@ -227,8 +227,9 @@ async function openPost(id){
   history.replaceState(null,'','#post-'+id);
   const d=p.d||{};
   const list=(title,rows,ico)=>Array.isArray(rows)&&rows.length?`<section class="dsec"><h4>${ico} ${title}</h4><dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`:'';
-  const isUrl=u=>/^https?:\/\//.test(u)&&!/rojgarresult/i.test(u);
-  const links=(Array.isArray(d.links)?d.links:[]).filter(([l,u])=>!/rojgarresult/i.test(u)).map(([l,u])=>isUrl(u)?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(l)} ↗</a>`:`<span class="lnk off">${esc(l)}: ${esc(u)}</span>`).join('');
+  const srcOk=u=>!/rojgarresult/i.test(u)||/\/wp-content\/uploads\//i.test(u);
+  const isUrl=u=>/^https?:\/\//.test(u)&&srcOk(u);
+  const links=(Array.isArray(d.links)?d.links:[]).filter(([l,u])=>srcOk(u)).map(([l,u])=>isUrl(u)?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(l)} ↗</a>`:`<span class="lnk off">${esc(l)}: ${esc(u)}</span>`).join('');
   $('#art').innerHTML = (links?`<section class="dsec"><h4>🔗 Apply &amp; official links</h4><div class="lnks">${links}</div></section>`:'')
     + list('Important dates',d.dates,'📅') + list('Application fee',d.fees,'💳') + list('Age limit',d.age,'🎂')
     + list('Eligibility',d.elig,'✅') + list('Vacancy details',d.vac,'👥')

@@ -116,6 +116,15 @@ def clean_url(u):
     return u
 
 
+UPLOAD_FILE = re.compile(r"^https?://(www\.)?rojgarresult\.com/wp-content/uploads/[^\s]+\.(pdf|jpg|jpeg|png|docx?|xlsx?)$", re.I)
+
+
+def link_ok(href):
+    """Real outbound link: external sites, or a direct file download (PDF etc.); never pages, social or promo links."""
+    u = clean_url(href)
+    return bool(u) and (UPLOAD_FILE.match(u) is not None or not SKIP_LINK.search(u))
+
+
 def row_links(r):
     """Link buttons from a table row: first cell is the label, every anchor in the other cells is a link."""
     if len(r) < 2:
@@ -124,7 +133,7 @@ def row_links(r):
     if not label or len(label) > 70 or SKIP_LINK.search(label):
         return []
     anchors = [a for c in r[1:] for a in c.find_all("a", href=True)
-               if clean_url(a["href"]) and not SKIP_LINK.search(a["href"])]
+               if link_ok(a["href"])]
     out = []
     for i, a in enumerate(anchors):
         a = {"href": clean_url(a["href"]), "t": a.get_text()}

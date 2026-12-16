@@ -37,7 +37,7 @@ for pid, p in posts.items():
         if k not in KEYS:
             errs.append(f"post {pid} unknown section {k}")
     for lab, url in (p.get("d") or {}).get("links", []):
-        if not re.match(r"^https?://[^/\s]+\.[^/\s]+", url) or re.search(r"rojgar|\s", url, re.I) or url.endswith("."):
+        if not re.match(r"^https?://[^/\s]+\.[^/\s]+", url) or (re.search(r"rojgar", url, re.I) and "/wp-content/uploads/" not in url) or re.search(r"\s", url) or url.endswith("."):
             if url.startswith("http"):
                 errs.append(f"post {pid} suspicious link {url[:60]}")
     for k, v in (p.get("d") or {}).items():
