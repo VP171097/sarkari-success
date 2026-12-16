@@ -36,6 +36,10 @@ for pid, p in posts.items():
     for k in p.get("sections", []):
         if k not in KEYS:
             errs.append(f"post {pid} unknown section {k}")
+    for lab, url in (p.get("d") or {}).get("links", []):
+        if not re.match(r"^https?://[^/\s]+\.[^/\s]+", url) or re.search(r"rojgar|\s", url, re.I) or url.endswith("."):
+            if url.startswith("http"):
+                errs.append(f"post {pid} suspicious link {url[:60]}")
     for k, v in (p.get("d") or {}).items():
         if not isinstance(v, list) or any(not isinstance(x, (list, str)) for x in v):
             errs.append(f"post {pid} bad detail block {k}")
