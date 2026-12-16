@@ -75,10 +75,32 @@ if a.deep:
                 item.update(F.facts(body))
                 dd = F.details(body)
                 if dd: item['d'] = dd
+                item['xv'] = F.XV
                 got[str(p['id'])] = item
             if len(rows) < 100 or not fresh(rows[-1]): break
         print(f'deep {label}: scanned')
     take(got)
+
+# re-read archived posts that were extracted by an older version of the extractor, so every post gets every table/step
+stale = [pid for pid, p in pool.items() if p.get('xv', 1) < F.XV]
+done = 0
+for i in range(0, len(stale), 100):
+    batch = stale[i:i + 100]
+    try:
+        rows = F.get(f'{F.API}/posts', include=','.join(batch), per_page=100, _fields='id,date,modified,link,title,content').json()
+        for r in rows if isinstance(rows, list) else []:
+            pid = str(r['id'])
+            if pid not in pool: continue
+            body = F.clean_html(r['content']['rendered'])
+            p = pool[pid]
+            p.update(F.facts(body))
+            dd = F.details(body)
+            p.pop('d', None)
+            if dd: p['d'] = dd
+            p['xv'] = F.XV; done += 1
+    except (Exception, SystemExit) as ex:          # never fail the run over a refresh; the post stays as it was and is retried next time
+        print(f'::warning::archive refresh batch failed: {ex}')
+if stale: print(f'archive refresh: {done} of {len(stale)} older posts re-read with the current extractor')
 
 keep = sorted(pool.values(), key=lambda p: p.get('modified') or p['date'], reverse=True)[:MAX_POSTS]
 out = {'updated': now.replace(microsecond=0).isoformat() + 'Z', 'posts': {str(p['id']): p for p in keep}}
