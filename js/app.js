@@ -302,7 +302,7 @@ function hashGo(){
   st.q=''; setSec(k);
   if(k==='all') window.scrollTo({top:0,behavior:'smooth'}); else $('#toolbar').scrollIntoView({behavior:'smooth'});
 }
-document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#cat-"]'); if(l){e.preventDefault(); history.replaceState(null,'',l.getAttribute('href')); hashGo()}});
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#cat-"]'); if(l){e.preventDefault(); const h=l.getAttribute('href'); history.replaceState(null,'',h==='#cat-all'?location.pathname+location.search:h); st.q=''; setSec(h.slice(5)==='all'?'all':h.slice(5)); if(h==='#cat-all') window.scrollTo({top:0,behavior:'smooth'}); else hashGo()}});
 window.addEventListener('hashchange',()=>{hashGo();const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])});
 load().then(()=>{hashGo();const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])}).catch(e=>{console.error(e);$('#grid').innerHTML='<div class="empty"><h3>Couldn\'t load data</h3><p>Run <code>python3 scripts/fetch_data.py</code> and serve over http.</p></div>';setLive('','Error')});
 })();
