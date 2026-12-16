@@ -52,6 +52,10 @@ def steps_html(ss):
     if not isinstance(ss, list): return ''
     return ''.join(f'<h2>{e(t["t"])}</h2><ol>' + ''.join('<li>' + e(x) + '</li>' for x in t['i']) + '</ol>' for t in ss)
 
+def notes_html(ns):
+    if not isinstance(ns, list): return ''
+    return ''.join(f'<h2>{e(t["t"])}</h2>' + (('<ul>' + ''.join('<li>' + e(x) + '</li>' for x in t['i']) + '</ul>') if len(t['i']) > 1 else f'<p>{e(t["i"][0])}</p>') for t in ns)
+
 DEADLINE = ('jobs', 'admission', 'yojna', 'upcoming')
 SUFFIX = {'results': 'Check Result', 'admit': 'Download Admit Card', 'answer': 'Check Answer Key',
           'syllabus': 'Syllabus & Exam Pattern', 'yojna': 'Eligibility & How to Apply'}
@@ -144,7 +148,7 @@ for pid, p in posts.items():
 <p><a class="lnk" href="index.html#post-{pid}">Open in the live dashboard →</a> {''.join('<a class="lnk" href="%s">%s</a>' % (pth, e(('More ' + nm) if t == 'section' else nm + (' jobs' if t in ('state', 'qualification') else ' updates'))) for t, nm, pth in reg.by_post.get(pid, []))}</p>
 {('<h2>Important links</h2><div class="lnks">' + lk + '</div>') if lk else ''}
 {table('Important dates', d.get('dates'))}{table('Application fee', d.get('fees'))}{table('Age limit', d.get('age'))}{table('Eligibility', d.get('elig'))}{data_tables(d.get('tables')) if d.get('tables') else table('Vacancy details', d.get('vac'))}
-{steps_html(d.get('steps'))}
+{notes_html(d.get('notes'))}{steps_html(d.get('steps'))}
 {('<h2>Documents required</h2><ul>' + ''.join('<li>' + e(x) + '</li>' for x in docs) + '</ul>') if docs else ''}
 {table('Key details', d.get('info'))}
 {('<h2>Frequently asked questions</h2>' + ''.join('<h3>' + e(q) + '</h3><p>' + e(a) + '</p>' for q, a in faq)) if faq else ''}

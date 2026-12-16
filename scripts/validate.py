@@ -44,13 +44,13 @@ for pid, p in posts.items():
             if url.startswith("http"):
                 errs.append(f"post {pid} suspicious link {url[:60]}")
     for k, v in (p.get("d") or {}).items():
-        if k == "steps":
+        if k in ("steps", "notes"):
             if not (isinstance(v, list) and all(isinstance(t, dict) and isinstance(t.get("i"), list) and t["i"] and all(isinstance(x, str) for x in t["i"]) for t in v)):
-                errs.append(f"post {pid} bad steps block")
+                errs.append(f"post {pid} bad {k} block")
             continue
         if k == "tables":
             for t in v if isinstance(v, list) else [None]:
-                ok = (isinstance(t, dict) and isinstance(t.get("h"), list) and len(t["h"]) >= 3 and isinstance(t.get("r"), list) and t["r"]
+                ok = (isinstance(t, dict) and isinstance(t.get("h"), list) and len(t["h"]) >= 2 and isinstance(t.get("r"), list) and t["r"]
                       and all(isinstance(r, list) and len(r) == len(t["h"]) and all(isinstance(c, str) for c in r) for r in t["r"]))
                 if not ok:
                     errs.append(f"post {pid} bad table block")

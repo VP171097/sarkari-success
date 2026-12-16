@@ -12,6 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from taxonomy import qual_tags
 
 BASE = "https://rojgarresult.com"
+XV = 3          # extractor version: bump when details() learns to keep more, so archived posts are re-read
 API = BASE + "/wp-json/wp/v2"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -107,6 +108,9 @@ SOURCE_HOST = re.compile(r"^https?://([^/]*\.)?rojgarresult\.com", re.I)
 
 
 SKIP_HEAD = ("important note", "how to", "helpline", "face book", "facebook", "why ", "what is", "question")
+RR = re.compile(r"rojgar\s*result|rojgarresult", re.I)   # the source site's own name (not words like "Rojgar Mela")
+NOTE_HEAD = re.compile(r"salary|pay scale|selection (procedure|process)|exam pattern|physical|instruction|syllabus|admission detail|how to select", re.I)
+TBL_HEAD = re.compile(r"(post|sr|sl|s\.?\s?no|category|district|division|subject|course|trade|branch|unit|name|cadre|zone|state|type|force|paper|stage|level)\b", re.I)
 DATE_LABEL = re.compile(r"date|start|begin|last|end|schedule|released", re.I)
 
 
@@ -181,18 +185,46 @@ def qual_text(soup):
                 bits.append(text(sib.get_text(" "))[:600])
     return " | ".join(b for b in bits if b and len(b) < 700)
 
+def grid(t):
+    """Table -> list of rows of cell text, honouring rowspan/colspan (a merged cell repeats in every row it covers).
+    Bullet lists inside a cell keep one item per line."""
+    g, span = [], {}
+    for tr in t.find_all("tr"):
+        row, ci = [], 0
+        def fill():
+            nonlocal ci
+            while ci in span and span[ci][1] > 0:
+                row.append(span[ci][0]); span[ci][1] -= 1; ci += 1
+        for c in tr.find_all(["td", "th"], recursive=False):
+            fill()
+            lis = c.find_all("li")
+            txt = "\n".join("• " + text(li.get_text(" ")) for li in lis if text(li.get_text(" "))) if lis else text(c.get_text(" "))
+            try: cs = max(1, int(c.get("colspan", 1)))
+            except ValueError: cs = 1
+            try: rs = max(1, int(c.get("rowspan", 1)))
+            except ValueError: rs = 1
+            for _ in range(min(cs, 12)):
+                row.append(txt)
+                if rs > 1: span[ci] = [txt, rs - 1]
+                ci += 1
+        fill()
+        if any(row): g.append(row)
+    w = max((len(r) for r in g), default=0)
+    return [r + [""] * (w - len(r)) for r in g]
+
+
 def details(body_html):
     """Structured facts only (dates, fees, age, eligibility, documents, vacancy split, links).
     Long prose, FAQs, how-to steps and big district tables are intentionally left on the official post."""
     soup = BeautifulSoup(body_html, "lxml")
-    out = {"dates": [], "fees": [], "age": [], "elig": [], "docs": [], "vac": [], "tables": [], "steps": [], "info": [], "links": []}
+    out = {"dates": [], "fees": [], "age": [], "elig": [], "docs": [], "vac": [], "tables": [], "steps": [], "notes": [], "info": [], "links": []}
 
     def pairs_of(rows, maxv=140, maxl=70):
         res = []
         for r in rows:
             if len(r) >= 2:
                 a, b = text(r[0].get_text()), text(r[1].get_text())
-                if a and b and len(a) <= maxl and "rojgar" not in (a + b).lower():
+                if a and b and len(a) <= maxl and not RR.search(a + b):
                     res.append((a, b[:maxv] + ("…" if len(b) > maxv else "")))
         return res
 
@@ -206,8 +238,8 @@ def details(body_html):
             # step-by-step instructions (how to apply / fill the form / download) - kept as an ordered list
             ttl = text(rows[0][0].get_text())
             items = [re.sub(r"\s*Recruitment services\s*", " ", text(li.get_text(" "))).strip() for li in t.find_all("li")]
-            items = [i[:300] for i in items if i and not re.search(r"rojgar", i, re.I)]
-            if items and len(out["steps"]) < 3 and not re.search(r"rojgar", ttl, re.I):
+            items = [i[:300] for i in items if i and not RR.search(i)]
+            if items and len(out["steps"]) < 3 and not RR.search(ttl):
                 out["steps"].append({"t": ttl[:120], "i": items[:14]})
             continue
         if any(w in head for w in SKIP_HEAD) or "face book" in head:
@@ -217,30 +249,46 @@ def details(body_html):
             got = row_links(r) if len(r) >= 2 else []
             if got:
                 out["links"] += got
-            else:
+            if not got or len(r) >= 3:      # wide rows (e.g. district | posts | date | link) are data rows, keep them too
                 kept.append(r)
         rows = kept
         if not rows:
             continue
         head = text(rows[0][0].get_text()).lower()
-        titled = len(rows[0]) == 1
+        titled = len([c for c in rows[0] if text(c.get_text())]) == 1
         body = rows[1:] if titled else rows
         # multi-column data tables (post-wise eligibility, category-wise vacancy, division-wise ...) are kept whole
         ncols = max(len(r) for r in rows)
-        if ncols >= 3 and not any(w in head for w in ("important date", "fee", "age limit", "document", "link", "face book")):
-            tt = text(rows[0][0].get_text()) if titled else ""
-            rest = rows[1:] if titled else rows
-            hdr = next((r for r in rest if len(r) >= 3), None)
-            if hdr and len(tt) <= 120 and len(out["tables"]) < 6:
-                hcells = [text(c.get_text(" ")) for c in hdr]
-                if all(0 < len(h) <= 90 for h in hcells) and not re.search(r"click|download|link|follow|join", " ".join(hcells), re.I):
+        # free-text blocks (salary, selection procedure, instructions...) are single-cell tables: keep their text
+        if ncols == 1 and NOTE_HEAD.search(head if titled else "") and len(rows) >= 2:
+            lis = [text(li.get_text(" ")) for r in rows[1:] for li in r[0].find_all("li")]
+            body_txt = lis or [text(r[0].get_text(" ")) for r in rows[1:]]
+            body_txt = [b[:400] for b in body_txt if b and not RR.search(b)][:14]
+            if body_txt and len(out["notes"]) < 6:
+                out["notes"].append({"t": text(rows[0][0].get_text())[:100], "i": body_txt})
+            continue
+        G = grid(t)
+        gw = max((len(r) for r in G), default=0)
+        g_title = len(G) > 1 and len({c for c in G[0] if c}) == 1
+        g_rest = G[1:] if g_title else G
+        hdr = next((r for r in g_rest if len({c for c in r if c}) >= 2), None)
+        hdr0_txt = hdr[0] if hdr else ""
+        two_col_ok = gw == 2 and bool(hdr) and (TBL_HEAD.match(hdr0_txt) or re.search(r"vacanc|eligib|district|trade|subject|selection|salary|pay", head if titled else ""))
+        if (gw >= 3 or two_col_ok) and not any(w in head for w in ("important date", "fee", "age limit", "document", "link", "face book")):
+            tt = G[0][0] if g_title else ""
+            if hdr and len(tt) <= 120 and len(out["tables"]) < 10:
+                hcells = list(hdr)
+                while hcells and not hcells[-1]:
+                    hcells.pop()
+                keep = [i for i, h in enumerate(hcells) if not re.search(r"\b(link|click|download|follow|join)\b", h, re.I)]
+                if len(keep) >= 2 and all(0 < len(hcells[i]) <= 90 for i in keep):
+                    hcells = [hcells[i] for i in keep]
                     hcells = ["Eligibility" if len(h) > 28 and re.search(r"eligib|criteria", h, re.I) else h for h in hcells]
-                    ri = rest.index(hdr)
                     data = []
-                    for r in rest[ri + 1:]:
-                        cells = [text(c.get_text(" "))[:500] for c in r]
-                        if len(cells) >= 2 and any(cells) and not re.search(r"rojgar", " ".join(cells), re.I):
-                            data.append((cells + [""] * len(hcells))[:len(hcells)])
+                    for r in g_rest[g_rest.index(hdr) + 1:]:
+                        cells = [(r[i] if i < len(r) else "")[:600] for i in keep]
+                        if len(cells) >= 2 and any(cells) and not RR.search(" ".join(cells)):
+                            data.append(cells)
                     if data:
                         out["tables"].append({"t": tt, "h": hcells, "r": data[:40]})
             if "vacancy" not in head:
@@ -341,6 +389,7 @@ def main():
             dd = details(body)
             if dd:
                 item["d"] = dd
+            item["xv"] = XV
             posts[pid] = item
             ids.append(pid)
         sections.append({"key": key, "label": label, "slug": slug, "icon": icon,

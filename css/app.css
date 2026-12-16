@@ -418,3 +418,5 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .page .dt{display:table}.page .dt th,.page .dt td{display:table-cell}
 
 .steps{margin:6px 0 0;padding-left:22px;display:grid;gap:8px;line-height:1.55}.steps li::marker{font-weight:700;color:var(--acc,#6366f1)}
+
+.dt td{white-space:pre-line}

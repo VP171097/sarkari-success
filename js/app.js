@@ -1,5 +1,4 @@
 (() => {
-const API = 'https://rojgarresult.com/wp-json/wp/v2';
 const $ = s => document.querySelector(s);
 const COLORS = {jobs:'#6d5efc',results:'#12b886',admit:'#f59f00',answer:'#e64980',admission:'#339af0',syllabus:'#9775fa',yojna:'#20c997',upcoming:'#ff7a59'};
 const ICONS = {jobs:'M3 8h18v12H3zM8 8V5h8v3',results:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3',admit:'M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z',answer:'M15 7a4 4 0 1 1-3 6.5L4 21v-3l2-1v-2l2-1 3.5-3.5A4 4 0 0 1 15 7z',admission:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',syllabus:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',yojna:'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',upcoming:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'};
@@ -71,28 +70,23 @@ async function load() {
 }
 function setLive(c,t){ $('#live').className='live '+c; $('#liveText').textContent=t }
 
-/* Pull newest posts straight from the source API and merge anything we don't have yet. */
+/* Re-read our own published data every few minutes (it is rebuilt every 30 min with full details).
+   Nothing is fetched from anywhere else, so every post always shows complete information. */
 async function liveRefresh() {
   try {
-    const r = await fetch(`${API}/posts?per_page=40&_fields=id,date,modified,link,title,content,categories`);
+    const r = await fetch('data/index.json?'+Date.now(),{cache:'no-store'});
     if(!r.ok) throw 0;
-    const arr = await r.json(); let added=0;
-    for (const p of arr) {
-      const keys = st.data.sections.filter(s=>p.categories.includes(s.cat)).map(s=>s.key);
-      if(!keys.length) continue;
-      const brand = t => t.replace(/rojgar\s*result(\.com)?\s*®?/ig,'').replace(/\s{2,}/g,' ').trim();
-      const txt = h => { const d=document.createElement('div'); d.innerHTML=h; return brand(d.textContent.replace(/\s+/g,' ').trim()) };
-      const ex = st.data.posts[p.id];
-      if (ex) { if (p.modified>ex.modified){ ex.modified=p.modified; ex.title=txt(p.title.rendered); } continue; }
-      st.data.posts[p.id] = {id:p.id,title:txt(p.title.rendered),link:p.link,date:p.date,modified:p.modified,sections:keys};
-      keys.forEach(k=>secBy(k).ids.unshift(p.id)); added++;
-    }
-    setLive('ok','Live · '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}));
-    if(added){ renderAll(); toast(`${added} new update${added>1?'s':''} — tap to view`,()=>scrollTo({top:0,behavior:'smooth'})); }
+    const nd = await r.json();
+    if(nd.updated===st.data.updated){ setLive('ok','Synced '+ago(st.data.updated)); return; }
+    const before = new Set(Object.keys(st.data.posts));
+    const added = Object.keys(nd.posts).filter(i=>!before.has(i)).length;
+    st.data = nd;
+    $('#synced').textContent = new Date(nd.updated).toLocaleString('en-IN');
+    setLive('ok','Synced '+ago(nd.updated));
+    renderAll();
+    if(added) toast(`${added} new update${added>1?'s':''} — tap to view`,()=>{ st.q=''; setSec('all'); $('#sort').value='new'; st.sort='new'; renderGrid(); $('#toolbar').scrollIntoView({behavior:'smooth'}); });
   } catch { setLive('', 'Offline cache'); }
 }
-
-/* ---------- render ---------- */
 function init(){
   const T = st.data.sections.reduce((a,s)=>a+s.total,0);
   $('#stats').innerHTML = [['all','All posts',T],...st.data.sections.map(s=>[s.key,s.label,s.total])].slice(0,6).map(([k,l,n],i)=>`<div class="stat rv" style="transition-delay:${i*70}ms" data-go="${k}"><b data-n="${n}">0</b><span>${esc(l)}</span></div>`).join('');
@@ -278,6 +272,10 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- detail drawer ---------- */
+function dNotes(ns){
+  if(!Array.isArray(ns)||!ns.length) return '';
+  return ns.map(t=>`<section class="dsec"><h4>📌 ${esc(t.t)}</h4>${t.i.length>1?`<ul class="docs">${t.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(t.i[0])}</p>`}</section>`).join('');
+}
 function dSteps(ss){
   if(!Array.isArray(ss)||!ss.length) return '';
   return ss.map(t=>`<section class="dsec"><h4>📝 ${esc(t.t)}</h4><ol class="steps">${t.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`).join('');
@@ -306,7 +304,7 @@ function openPost(id){
   const links=all_.slice(0,TOP).map(mk).join('')+(all_.length>TOP?`<details class="more-l"><summary>Show ${all_.length-TOP} more links</summary><div class="lnks">${all_.slice(TOP).map(mk).join('')}</div></details>`:'');
   $('#art').innerHTML = (links?`<section class="dsec"><h4>🔗 Links <small>(${all_.length})</small></h4><div class="lnks">${links}</div></section>`:'')
     + list('Important dates',d.dates,'📅') + list('Application fee',d.fees,'💳') + list('Age limit',d.age,'🎂')
-    + list('Eligibility',d.elig,'✅') + (Array.isArray(d.tables)&&d.tables.length?'':list('Vacancy details',d.vac,'👥')) + dTables(d.tables) + dSteps(d.steps)
+    + list('Eligibility',d.elig,'✅') + (Array.isArray(d.tables)&&d.tables.length?'':list('Vacancy details',d.vac,'👥')) + dTables(d.tables) + dSteps(d.steps) + dNotes(d.notes)
     + (Array.isArray(d.docs)&&d.docs.length?`<section class="dsec"><h4>📄 Documents required</h4><ul class="docs">${d.docs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:'')
     + list('Key details',d.info,'ℹ️')
     + (p.qualification?`<section class="dsec"><h4>🎓 Qualification</h4><p>${esc(p.qualification)}</p></section>`:'')

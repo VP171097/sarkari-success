@@ -63,7 +63,7 @@ jobs:
           python scripts/validate.py || { echo "::warning::validation failed after archiving - restoring"; cp /tmp/pre-archive.json data/index.json; }
       - name: Assemble site
         run: |
-          mkdir _site && cp -r index.html 404.html og.png about.html contact.html disclaimer.html privacy.html terms.html robots.txt css js data manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png _site/ && touch _site/.nojekyll
+          mkdir _site && cp -r index.html 404.html og.png about.html contact.html disclaimer.html privacy.html terms.html robots.txt css js data manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png _site/ && { cp google*.html _site/ 2>/dev/null || true; } && touch _site/.nojekyll
       - name: SEO build (post pages, landing pages, sitemap, robots)
         run: python scripts/build_seo.py _site
       - name: Validate SEO output (blocks the deploy on hard errors; the last good site stays live)
