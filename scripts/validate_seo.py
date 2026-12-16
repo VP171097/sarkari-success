@@ -25,7 +25,7 @@ def expected_url(f):
     if rel.endswith('/index.html'): return f'{SITE}/{rel[:-10]}'
     return f'{SITE}/{rel}'
 
-files = [f for f in out.rglob('*.html') if f.name != '404.html']
+files = [f for f in out.rglob('*.html') if f.name != '404.html' and not re.fullmatch(r'google[0-9a-f]+\.html', f.name)]
 titles = Counter()
 for f in files:
     rel = f.relative_to(out).as_posix(); raw = f.read_text()
