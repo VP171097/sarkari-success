@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s);
 const COLORS = {jobs:'#6d5efc',results:'#12b886',admit:'#f59f00',answer:'#e64980',admission:'#339af0',syllabus:'#9775fa',yojna:'#20c997',upcoming:'#ff7a59'};
 const ICONS = {jobs:'M3 8h18v12H3zM8 8V5h8v3',results:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3',admit:'M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z',answer:'M15 7a4 4 0 1 1-3 6.5L4 21v-3l2-1v-2l2-1 3.5-3.5A4 4 0 0 1 15 7z',admission:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',syllabus:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',yojna:'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',upcoming:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'};
 const ic = k => `<svg viewBox="0 0 24 24"><path d="${ICONS[k]||''}"/></svg>`;
-const st = {data:null,sec:'all',q:'',today:false,closing:false,sort:'new',ag:'',view:'grid',limit:30,saved:new Set(JSON.parse(localStorage.getItem('ss-saved')||'[]')),cur:null};
+const st = {seen:new Set(JSON.parse(localStorage.getItem('ss-seen')||'[]')),follow:new Set(JSON.parse(localStorage.getItem('ss-follow')||'[]')),data:null,sec:'all',q:'',today:false,closing:false,sort:'new',ag:'',view:'grid',limit:30,saved:new Set(JSON.parse(localStorage.getItem('ss-saved')||'[]')),cur:null};
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PRIO=['syllabus','answer','admit','results','yojna','admission','jobs','upcoming'];
 const YOJNA=/\b(yojana|yojna|scheme|bhatta|ladli|subsidy)\b/i, NOTYOJNA=/result|admit|answer key|syllabus/i;
@@ -95,20 +95,23 @@ async function liveRefresh() {
 /* ---------- render ---------- */
 function init(){
   const T = st.data.sections.reduce((a,s)=>a+s.total,0);
-  $('#stats').innerHTML = [['all','All posts',T],...st.data.sections.map(s=>[s.key,s.label,s.total])].slice(0,6).map(([k,l,n])=>`<div class="stat" data-go="${k}"><b data-n="${n}">0</b><span>${esc(l)}</span></div>`).join('');
+  $('#stats').innerHTML = [['all','All posts',T],...st.data.sections.map(s=>[s.key,s.label,s.total])].slice(0,6).map(([k,l,n],i)=>`<div class="stat rv" style="transition-delay:${i*70}ms" data-go="${k}"><b data-n="${n}">0</b><span>${esc(l)}</span></div>`).join('');
   document.querySelectorAll('.stat b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-IN');p<1&&requestAnimationFrame(f)})(t0)});
   $('#stats').onclick=e=>{const s=e.target.closest('.stat');if(s){setSec(s.dataset.go);$('#toolbar').scrollIntoView({behavior:'smooth'})}};
-  renderAll(); persist();
+  renderAll(); persist(); observeReveal();
 }
 const all = () => Object.values(st.data.posts);
-function renderAll(){ renderChips(); renderAgencies(); renderTicker(); renderGrid(); }
+function renderAll(){ renderChips(); renderAgencies(); renderTicker(); renderGrid(); renderToday(); }
+const forYou = () => all().filter(p=>st.follow.has(agencyOf(p))&&!isStale(p));
 function renderChips(){
   const c = $('#chips');
   c.innerHTML = [['all','All',all().length-all().filter(isExpired).length],...st.data.sections.map(s=>[s.key,s.label,secPosts(s.key).length])]
     .map(([k,l,n])=>`<button class="chip ${st.sec===k?'on':''}" data-k="${k}">${k!=='all'?ic(k):''}${esc(l)}<small>${n}</small></button>`).join('')
+    + (st.follow.size?`<button class="chip fy ${st.sec==='foryou'?'on':''}" data-k="foryou">⭐ For you<small>${forYou().length}</small></button>`:'')
     + `<button class="chip ${st.sec==='archive'?'on':''}" data-k="archive"><svg viewBox="0 0 24 24"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/></svg>Archive<small>${all().filter(isExpired).length}</small></button>`
     + `<button class="chip ${st.sec==='saved'?'on':''}" data-k="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved<small>${st.saved.size}</small></button>`;
   c.onclick = e => { const b=e.target.closest('.chip'); if(b) setSec(b.dataset.k) };
+  document.querySelectorAll('#tabbar [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===st.sec));
 }
 function renderAgencies(){
   const cnt={}; all().forEach(p=>{const a=agencyOf(p); if(a!=='Others')cnt[a]=(cnt[a]||0)+1});
@@ -137,7 +140,7 @@ function filt(list){
 }
 const secPosts = k => secBy(k).ids.map(i=>st.data.posts[i]).filter(p=>p&&prim(p)===k&&!isStale(p));
 function visible(){
-  const list = st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : st.sec==='archive' ? all().filter(isExpired) : secPosts(st.sec);
+  const list = st.sec==='foryou' ? forYou() : st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : st.sec==='archive' ? all().filter(isExpired) : secPosts(st.sec);
   return filt(list);
 }
 function card(p,i){
@@ -145,7 +148,7 @@ function card(p,i){
   const showLD=hasDeadline(p,k)&&p.last_date;
   const ld=esc(String(p.last_date||'').slice(0,26));
   const dl = !showLD?'':d===null?`<span class="pill">📅 Last date: ${ld}</span>`:d<0?`<span class="pill dead">Closed · ${ld}</span>`:d<=7?`<span class="pill hot">⏳ Last date: ${ld} · ${d===0?'today':d+'d left'}</span>`:`<span class="pill ok">📅 Last date: ${ld}</span>`;
-  return `<article class="card" data-id="${p.id}" style="--tc:${COLORS[k]};animation-delay:${Math.min(i,12)*30}ms">
+  return `<article class="card${st.seen.has(p.id)?' seen':''}" data-id="${p.id}" style="--tc:${COLORS[k]};animation-delay:${Math.min(i,12)*30}ms">
     <div class="c-top"><span class="tag">${esc(secBy(k).label)}</span>${agencyOf(p)!=='Others'?`<span class="agtag" data-ag="${esc(agencyOf(p))}">${esc(agencyOf(p))}</span>`:''}${isNew(p.date)?'<span class="new">NEW</span>':''}<span>${ago(p.date)}</span>
       <button class="save ${st.saved.has(p.id)?'on':''}" data-save="${p.id}" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     <h3>${esc(p.title)}</h3>${p.org?`<div class="org">${esc(p.org)}</div>`:''}
@@ -160,14 +163,14 @@ function renderGrid(){
     const html = st.data.sections.map(sec=>{
       const list = filt(secPosts(sec.key));
       if(!list.length) return ''; total+=list.length;
-      return `<section class="sec" style="--tc:${COLORS[sec.key]}" id="sec-${sec.key}">
+      return `<section class="sec rv" style="--tc:${COLORS[sec.key]}" id="sec-${sec.key}">
         <div class="sec-h"><span class="sec-ic">${ic(sec.key)}</span><h2>${esc(sec.label)}</h2><small>${list.length} update${list.length>1?'s':''}</small>
         <button class="va" data-go="${sec.key}">View all <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <div class="sgrid grid">${list.slice(0,PREVIEW).map(card).join('')}</div></section>`;
     }).join('');
     $('#meta').textContent = `${total} update${total===1?'':'s'} across ${st.data.sections.length} sections${st.q?` for “${st.q}”`:''}`;
     g.innerHTML = html || `<div class="empty"><h3>Nothing here yet</h3><p>Try another search or clear the filters.</p></div>`;
-    $('#more').hidden=true; return;
+    $('#more').hidden=true; observeReveal(); return;
   }
   const list = visible();
   g.className='grid'+($('.view .on')?.dataset.view==='list'?' list':'');
@@ -182,7 +185,7 @@ $('#grid').addEventListener('click',e=>{
   const c=e.target.closest('.card'); if(c) openPost(+c.dataset.id);
 });
 $('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
-function toggleSave(id){ st.saved.has(id)?st.saved.delete(id):st.saved.add(id); persist(); renderChips(); if(st.sec==='saved')renderGrid(); else document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.classList.toggle('on',st.saved.has(id))); if(st.cur===id)$('#dSave').style.color=st.saved.has(id)?'var(--c)':'' }
+function toggleSave(id){ const was=st.saved.has(id); was?st.saved.delete(id):st.saved.add(id); if(!was){document.querySelectorAll(`[data-save="${id}"]`).forEach(burst);toast('Saved ✓ — find it under Saved')} persist(); renderChips(); if(st.sec==='saved')renderGrid(); else document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.classList.toggle('on',st.saved.has(id))); if(st.cur===id)$('#dSave').style.color=st.saved.has(id)?'var(--c)':'' }
 
 /* ---------- controls ---------- */
 $('#more').onclick=()=>{st.limit+=30;renderGrid()};
@@ -218,9 +221,10 @@ document.addEventListener('keydown',e=>{
 /* ---------- detail drawer ---------- */
 async function openPost(id){
   const p=st.data.posts[id]; if(!p) return; st.cur=id;
+  if(!st.seen.has(id)){st.seen.add(id);localStorage.setItem('ss-seen',JSON.stringify([...st.seen].slice(-600)));document.querySelectorAll(`.card[data-id="${id}"]`).forEach(c=>c.classList.add('seen'))}
   $('#dSave').style.color=st.saved.has(id)?'var(--c)':'';
   const facts=[['Agency',agencyOf(p)!=='Others'?agencyOf(p):''],['Organisation',p.org],['Apply mode',p.mode],['Location',p.location],['Vacancy',p.vacancy],['Last date',p.last_date],['Posted',new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})]].filter(f=>f[1]);
-  $('#dBody').innerHTML=`<span class="tag" style="--tc:${COLORS[prim(p)]}">${esc(secBy(prim(p)).label)}</span><h2 class="t">${esc(p.title)}</h2>
+  $('#dBody').innerHTML=`<span class="tag" style="--tc:${COLORS[prim(p)]}">${esc(secBy(prim(p)).label)}</span><h2 class="t">${esc(p.title)}</h2>${agencyOf(p)!=='Others'?`<button class="follow ${st.follow.has(agencyOf(p))?'on':''}" data-fa="${esc(agencyOf(p))}">${st.follow.has(agencyOf(p))?'★ Following':'☆ Follow'} ${esc(agencyOf(p))}</button>`:''}
     <div class="facts">${facts.map(f=>`<div class="fact"><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
     <div class="art" id="art"></div>`;
   $('#drawer').classList.add('open'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
@@ -245,6 +249,45 @@ function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#
 $('#dClose').onclick=closeDrawer; $('#scrim').onclick=closeDrawer;
 $('#dSave').onclick=()=>st.cur&&toggleSave(st.cur);
 $('#dShare').onclick=async()=>{const p=st.data.posts[st.cur];if(!p)return;const u=location.href;try{navigator.share?await navigator.share({title:p.title,url:u}):(await navigator.clipboard.writeText(u),toast('Link copied'))}catch{}};
+
+/* ---------- delight: motion + personal touches ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let io;
+function observeReveal(){
+  const els=[...document.querySelectorAll('.rv:not(.in)')];
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  els.forEach(e=>io.observe(e));
+}
+function countUp(b,n,ms=1000){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-IN');p<1&&requestAnimationFrame(f)})(t0)}
+function renderToday(){
+  const n={};all().forEach(p=>{if(isNew(p.date)&&!isStale(p)){const k=prim(p);n[k]=(n[k]||0)+1}});
+  const keys=st.data.sections.map(s=>s.key).filter(k=>n[k]);
+  const el=$('#today'); if(!keys.length){el.innerHTML='';return}
+  el.innerHTML=`<span class="t-l"><i></i>Fresh in the last 24 hours</span>`+keys.map(k=>`<button data-go="${k}" style="--tc:${COLORS[k]}">${ic(k)}<b data-n="${n[k]}">0</b> ${esc(secBy(k).label)}</button>`).join('');
+  el.querySelectorAll('b').forEach(b=>countUp(b,+b.dataset.n,900));
+  el.onclick=e=>{const b=e.target.closest('[data-go]');if(b){setSec(b.dataset.go);$('#toolbar').scrollIntoView({behavior:'smooth'})}};
+}
+function burst(btn){
+  btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
+  if(reduce)return;
+  for(let i=0;i<9;i++){const s=document.createElement('i');s.className='bp';const a=i/9*Math.PI*2,r=18+Math.random()*10;s.style.cssText=`--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;background:hsl(${20+i*35} 90% 60%)`;btn.appendChild(s);setTimeout(()=>s.remove(),700)}
+}
+$('#dBody').addEventListener('click',e=>{const b=e.target.closest('.follow');if(!b)return;const a=b.dataset.fa;
+  st.follow.has(a)?st.follow.delete(a):st.follow.add(a);localStorage.setItem('ss-follow',JSON.stringify([...st.follow]));
+  b.classList.toggle('on',st.follow.has(a));b.textContent=(st.follow.has(a)?'★ Following ':'☆ Follow ')+a;renderChips();
+  toast(st.follow.has(a)?`Following ${a} — see its posts under “For you”`:`Unfollowed ${a}`)});
+/* scroll progress + back to top + parallax */
+const prog=$('#prog'),toTop=$('#toTop');let tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`;toTop.classList.toggle('show',scrollY>700);tick=false})},{passive:true});
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+if(!reduce&&matchMedia('(pointer:fine)').matches){let raf;addEventListener('pointermove',e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const a=document.querySelector('.aurora');a.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3));a.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(3))})},{passive:true})}
+/* mobile tab bar */
+$('#tabbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.act==='search')return pOpen();setSec(b.dataset.k);b.dataset.k==='all'?scrollTo({top:0,behavior:'smooth'}):$('#toolbar').scrollIntoView({behavior:'smooth'})});
+/* installable app */
+let dip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#installBtn').hidden=false});
+$('#installBtn').onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice;dip=null;$('#installBtn').hidden=true};
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 load().then(()=>{const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])}).catch(e=>{console.error(e);$('#grid').innerHTML='<div class="empty"><h3>Couldn\'t load data</h3><p>Run <code>python3 scripts/fetch_data.py</code> and serve over http.</p></div>';setLive('','Error')});
 })();
