@@ -5,7 +5,7 @@ on:
     - cron: "*/30 * * * *"      # refresh every 30 minutes
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, Dev]   # Dev is published under /dev/ for checking before merging to main
 
 permissions:
   contents: read
@@ -22,6 +22,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }      # the live site always comes from main
+      - name: Check out Dev for the /dev/ preview
+        id: dev
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with: { ref: Dev, path: dev-src }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: scripts/requirements.txt }
       - run: pip install -r scripts/requirements.txt
@@ -62,6 +68,26 @@ jobs:
         run: python scripts/build_seo.py _site
       - name: Validate SEO output (blocks the deploy on hard errors; the last good site stays live)
         run: python scripts/validate_seo.py _site
+      - name: Build the /dev/ preview from the Dev branch (noindex, no analytics or ads)
+        if: steps.dev.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json, re, pathlib
+          p = pathlib.Path('dev-src/js/config.js'); t = p.read_text()
+          cfg = json.loads(re.search(r'=\s*(\{.*\})\s*;', t, re.S).group(1))
+          cfg['siteUrl'] = cfg['siteUrl'].rstrip('/') + '/dev'
+          for k in ('ga4', 'clarity', 'searchConsole', 'adsenseClient'): cfg[k] = ''
+          cfg['adSlots'] = {k: '' for k in cfg.get('adSlots', {})}
+          p.write_text('window.SS_CONFIG = ' + json.dumps(cfg, indent=2) + ';\n')
+          PY
+          mkdir _site/dev
+          (cd dev-src && cp -r index.html 404.html og.png about.html contact.html disclaimer.html privacy.html terms.html robots.txt css js manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png ../_site/dev/)
+          cp -r _site/data _site/dev/data
+          python dev-src/scripts/build_seo.py _site/dev
+          python dev-src/scripts/validate_seo.py _site/dev
+          rm -f _site/dev/sitemap.xml _site/dev/robots.txt _site/dev/ads.txt
+          find _site/dev -name '*.html' -exec sed -i '0,/<head>/s//<head><meta name="robots" content="noindex,nofollow">/' {} +
+          sed -i 's#<title>#<title>[DEV] #' _site/dev/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
