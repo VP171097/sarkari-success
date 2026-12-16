@@ -168,10 +168,10 @@ function renderGrid(){
         <div class="sec-h"><span class="sec-ic">${ic(sec.key)}</span><h2>${esc(sec.label)}</h2><small>${list.length} update${list.length>1?'s':''}</small>
         <button class="va" data-go="${sec.key}">View all <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <div class="sgrid grid">${list.slice(0,PREVIEW).map(card).join('')}</div></section>`;
-    }).join('');
+    }).filter(Boolean).map((h,i)=>i%2===1?h+'<div class="ad-slot" data-slot="inline"></div>':h).join('');
     $('#meta').textContent = `${total} update${total===1?'':'s'} across ${st.data.sections.length} sections${st.q?` for “${st.q}”`:''}`;
     g.innerHTML = html || `<div class="empty"><h3>Nothing here yet</h3><p>Try another search or clear the filters.</p></div>`;
-    $('#more').hidden=true; observeReveal(); return;
+    $('#more').hidden=true; observeReveal(); window.ssAds&&ssAds(); return;
   }
   const list = visible();
   g.className='grid'+($('.view .on')?.dataset.view==='list'?' list':'');
@@ -179,6 +179,7 @@ function renderGrid(){
   const cf=$('#clrFresh'); if(cf) cf.onclick=()=>setSec(st.sec);
   g.innerHTML = list.length ? list.slice(0,st.limit).map(card).join('') : `<div class="empty"><h3>Nothing here yet</h3><p>Try another category or clear the filters.</p></div>`;
   $('#more').hidden = list.length<=st.limit;
+  window.ssTrack&&ssTrack('view_section',{section:st.sec});
 }
 $('#grid').addEventListener('click',e=>{
   const at=e.target.closest('.agtag'); if(at){e.stopPropagation();st.ag=at.dataset.ag;st.limit=30;renderAgencies();renderGrid();return}
@@ -245,12 +246,13 @@ async function openPost(id){
     + (Array.isArray(d.docs)&&d.docs.length?`<section class="dsec"><h4>📄 Documents required</h4><ul class="docs">${d.docs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:'')
     + list('Key details',d.info,'ℹ️')
     + (p.qualification?`<section class="dsec"><h4>🎓 Qualification</h4><p>${esc(p.qualification)}</p></section>`:'')
-    ;
+    + '<div class="ad-slot" data-slot="drawer"></div>';
+  window.ssAds&&ssAds($('#art')); window.ssTrack&&ssTrack('view_post',{post_id:id,title:p.title.slice(0,90)});
 }
 function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(location.hash)history.replaceState(null,'',location.pathname+location.search) }
 $('#dClose').onclick=closeDrawer; $('#scrim').onclick=closeDrawer;
 $('#dSave').onclick=()=>st.cur&&toggleSave(st.cur);
-$('#dShare').onclick=async()=>{const p=st.data.posts[st.cur];if(!p)return;const u=location.href;try{navigator.share?await navigator.share({title:p.title,url:u}):(await navigator.clipboard.writeText(u),toast('Link copied'))}catch{}};
+$('#dShare').onclick=async()=>{const p=st.data.posts[st.cur];if(!p)return;const u=new URL('p/'+st.cur+'.html',location.href).href;try{navigator.share?await navigator.share({title:p.title,url:u}):(await navigator.clipboard.writeText(u),toast('Link copied'))}catch{}};
 
 /* ---------- delight: motion + personal touches ---------- */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
