@@ -19,7 +19,7 @@ svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke
 .brand em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:700;box-shadow:0 6px 18px -4px var(--a)}
 .search-trigger{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:280px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--mut);cursor:pointer}
-.search-trigger span{flex:1;text-align:left}
+.search-trigger{white-space:nowrap}.search-trigger svg{flex:none}.search-trigger span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis}
 kbd{font:600 11px Inter;padding:2px 7px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--mut)}
 .actions{display:flex;align-items:center;gap:8px}
 .icon-btn{position:relative;display:inline-flex;align-items:center;gap:5px;height:38px;min-width:38px;justify-content:center;border-radius:11px;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:.2s}
@@ -257,7 +257,7 @@ a.lnk:hover{background:var(--a);color:#fff}
 .navlinks a:hover,.navlinks a.on{color:var(--text);background:var(--panel2)}
 .navlinks a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--a),var(--b));transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .navlinks a:hover::after,.navlinks a.on::after{transform:scaleX(1)}
-@media(min-width:1000px){.navlinks{display:flex}.search-trigger{min-width:0;flex:1;max-width:260px}.search-trigger kbd{display:none}}
+@media(min-width:1000px){.navlinks{display:flex}.search-trigger{min-width:190px;flex:0 1 260px;margin-left:auto}.search-trigger kbd{display:none}}
 .bar .spacer{flex:1}
 .menu-btn{padding:0 6px 0 10px}
 .menu-btn b{padding-right:6px}
@@ -382,3 +382,4 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .card:hover .vd svg{transform:translateX(3px)}
 .list .c-foot{flex:none;margin-top:0}
 @media(max-width:760px){.list .c-foot{width:100%}}
+@media(min-width:1000px) and (max-width:1180px){.search-trigger{min-width:110px}.live span{display:none}.navlinks a{padding-left:8px;padding-right:8px}}
