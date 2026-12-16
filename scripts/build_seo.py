@@ -185,6 +185,8 @@ latest = sorted(posts.values(), key=lambda q: q.get('modified') or q['date'], re
 noscript = '<noscript><div class="wrap"><h2>Browse</h2><ul>' + ''.join(f'<li><a href="{q["path"]}">{e(q["h1"])}</a></li>' for q in reg.pages.values() if q['type'] == 'section') + '<li><a href="browse/">Browse by agency, state and qualification</a></li></ul><h2>Latest government job, result and admit card updates</h2><ul>' + ''.join(
     f'<li><a href="p/{q["id"]}.html">{e(q["title"])}</a></li>' for q in latest) + '</ul></div></noscript>'
 gsc = f'<meta name="google-site-verification" content="{e(cfg["searchConsole"])}">' if cfg.get('searchConsole') else ''
+if cfg.get('adsenseClient'):    # AdSense ownership check by meta tag: nothing loads, so it stays consent-safe
+    gsc += f'<meta name="google-adsense-account" content="{e(cfg["adsenseClient"])}">'
 for f in out.glob('*.html'):
     s = f.read_text().replace('__SITE__', SITE).replace('<!--GSC-->', gsc).replace('<!--SEO_NOSCRIPT-->', noscript if f.name == 'index.html' else '')
     f.write_text(s)
