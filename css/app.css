@@ -371,3 +371,13 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .plist .pm{flex-basis:100%;font-size:12.5px;color:var(--mut)}
 .pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}.pill.ok{background:rgba(18,184,134,.15);color:#0ca678}.pill.no{background:rgba(250,82,82,.14);color:#e03131}
 .page .lnk small{color:var(--mut);margin-left:4px}
+
+/* "View details" button in the card's bottom-right corner */
+.c-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto}
+.c-foot .pills{margin-top:0;flex:1;min-width:0}
+.vd{flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--tc,var(--a)) 45%,var(--line));background:color-mix(in srgb,var(--tc,var(--a)) 10%,transparent);color:var(--tc,var(--a));font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+.vd svg{width:14px;height:14px;transition:transform .2s}
+.card:hover .vd,.vd:focus-visible{background:var(--tc,var(--a));color:#fff;border-color:transparent}
+.card:hover .vd svg{transform:translateX(3px)}
+.list .c-foot{flex:none;margin-top:0}
+@media(max-width:760px){.list .c-foot{width:100%}}
