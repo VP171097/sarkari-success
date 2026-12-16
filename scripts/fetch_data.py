@@ -8,12 +8,14 @@ Output:
 import warnings, json, re, sys, time, html, pathlib, datetime as dt
 import requests
 from bs4 import BeautifulSoup
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from taxonomy import qual_tags
 
 BASE = "https://rojgarresult.com"
 API = BASE + "/wp-json/wp/v2"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-PER_SECTION = 40       # summaries per section
+PER_SECTION = 60       # summaries per section (older posts live on in data/archive.json)
 JOBS_LIMIT = 100       # jobs get a deeper window so the Archive has history
 
 # Same sections, same order, same category slugs the original homepage uses.
@@ -152,6 +154,33 @@ def row_links(r):
     return out
 
 
+
+QUAL_HEAD = re.compile(r"qualif|eligib|education", re.I)
+
+def qual_text(soup):
+    """Text that actually states the required education: qualification/eligibility columns of tables,
+    two-column 'Qualification | ...' rows, and the list/paragraph right under a qualification heading."""
+    bits = []
+    for t in soup.find_all("table"):
+        rows = [[text(c.get_text()) for c in tr.find_all(["td", "th"])] for tr in t.find_all("tr")]
+        rows = [r for r in rows if r]
+        if not rows:
+            continue
+        cols = [i for i, h in enumerate(rows[0]) if QUAL_HEAD.search(h) and len(rows[0]) > 1]
+        for r in rows[1:]:
+            bits += [r[i] for i in cols if i < len(r)]
+        for r in rows:
+            if len(r) == 2 and QUAL_HEAD.search(r[0]):
+                bits.append(r[1])
+    for h in soup.find_all(re.compile(r"^h[1-6]$")):
+        label = text(h.get_text())
+        if QUAL_HEAD.search(label) and not re.match(r"Q\d", label):
+            for sib in h.find_next_siblings(limit=3):
+                if sib.name and re.match(r"h[1-6]", sib.name):
+                    break
+                bits.append(text(sib.get_text(" "))[:600])
+    return " | ".join(b for b in bits if b and len(b) < 700)
+
 def details(body_html):
     """Structured facts only (dates, fees, age, eligibility, documents, vacancy split, links).
     Long prose, FAQs, how-to steps and big district tables are intentionally left on the official post."""
@@ -253,6 +282,7 @@ def details(body_html):
             if a.lower() not in seen:
                 seen.add(a.lower()); uniq.append((a, b))
         out[k] = uniq[:12]
+    out["qual"] = qual_tags(qual_text(soup))
     return {k: v for k, v in out.items() if v}
 
 

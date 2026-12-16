@@ -13,7 +13,11 @@ cfg = json.loads(re.search(r'=\s*(\{.*\})\s*;', (root / 'js/config.js').read_tex
 SITE = cfg['siteUrl'].rstrip('/')
 BASE = (urlparse(SITE).path.rstrip('/') + '/')
 data = json.loads((out / 'data/index.json').read_text())
-posts, secs = data['posts'], {s['key']: s['label'] for s in data['sections']}
+secs = {s['key']: s['label'] for s in data['sections']}
+posts = dict(data['posts'])
+_af = out / 'data/archive.json'
+if _af.exists():                      # older posts kept by scripts/archive.py: their pages must stay alive
+    posts = {**json.loads(_af.read_text())['posts'], **posts}
 PRIO = ['syllabus', 'answer', 'admit', 'results', 'yojna', 'admission', 'jobs', 'upcoming']
 YOJNA = re.compile(r'\b(yojana|yojna|scheme|bhatta|ladli|subsidy)\b', re.I)
 NOTYOJNA = re.compile(r'result|admit|answer key|syllabus', re.I)
@@ -78,6 +82,7 @@ for pid, p in posts.items():
 <h1>{e(p['title'])}</h1>
 <p class="updated">{('By ' + e(p['org']) + ' · ') if p.get('org') else ''}Updated {e((p.get('modified') or p['date'])[:10])}{(' · Last date ' + e(p['last_date'])) if p.get('last_date') else ''}</p>
 <div class="ad-slot" data-slot="post"></div>
+{('<div class="callout"><p><b>Archived notice.</b> ' + ('The last date to apply has passed.' if p.get('_st') == 'closed' else 'This notice is no longer current.') + ' Check the official website for any newer notification.</p></div>') if p.get('_st') in ('closed', 'old') else ''}
 <p><a class="lnk" href="index.html#post-{pid}">Open in the live dashboard →</a> {''.join('<a class="lnk" href="%s">%s</a>' % (pth, e(('More ' + nm) if t == 'section' else nm + (' jobs' if t in ('state', 'qualification') else ' updates'))) for t, nm, pth in reg.by_post.get(pid, []))}</p>
 {('<h2>Important links</h2><div class="lnks">' + lk + '</div>') if lk else ''}
 {table('Important dates', d.get('dates'))}{table('Application fee', d.get('fees'))}{table('Age limit', d.get('age'))}{table('Eligibility', d.get('elig'))}{table('Vacancy details', d.get('vac'))}
