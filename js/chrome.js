@@ -64,7 +64,7 @@
           '<p>A free, fast and independent place to follow government job notifications, results, admit cards, answer keys and schemes — all in one clean feed.</p>'+
           '<p class="small">Last synced: <b id="synced">—</b></p></div>'+
         '<nav><h6>Explore</h6>'+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
-        '<nav><h6>More</h6>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+'</nav>'+
+        '<nav><h6>More</h6>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+ a('browse/','Browse all')+'</nav>'+
         '<nav><h6>Company</h6>'+ a('about.html','About us')+ a('contact.html','Contact')+ a('disclaimer.html','Disclaimer')+'</nav>'+
         '<nav><h6>Legal</h6>'+ a('privacy.html','Privacy Policy')+ a('terms.html','Terms &amp; Conditions')+ '<span class="foot-contact">'+contact+'</span></nav>'+
       '</div>'+
