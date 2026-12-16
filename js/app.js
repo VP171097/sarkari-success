@@ -153,7 +153,8 @@ function card(p,i){
     <div class="c-top"><span class="tag">${esc(secBy(k).label)}</span>${agencyOf(p)!=='Others'?`<span class="agtag" data-ag="${esc(agencyOf(p))}">${esc(agencyOf(p))}</span>`:''}${isNew(p.date)?'<span class="new">NEW</span>':''}<span>${ago(p.date)}</span>
       <button class="save ${st.saved.has(p.id)?'on':''}" data-save="${p.id}" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     <h3>${esc(p.title)}</h3>${p.org?`<div class="org">${esc(p.org)}</div>`:''}
-    <div class="pills">${/^\s*[\d,]+/.test(p.vacancy||'')&&p.vacancy.length<=24?`<span class="pill">👥 ${esc(p.vacancy)}</span>`:''}${dl}</div></article>`;
+    <div class="c-foot"><div class="pills">${/^\s*[\d,]+/.test(p.vacancy||'')&&p.vacancy.length<=24?`<span class="pill">👥 ${esc(p.vacancy)}</span>`:''}${dl}</div>
+      <button class="vd" type="button" aria-label="View details: ${esc(p.title)}">View details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></article>`;
 }
 const PREVIEW = 6;
 function renderGrid(){
