@@ -181,3 +181,70 @@ a.lnk:hover{background:var(--a);color:#fff}
 .more-l summary::-webkit-details-marker{display:none}
 .more-l[open] summary{margin-bottom:8px}
 .dsec h4 small{color:var(--mut);font-weight:500}
+
+/* ===== delight: motion & personal touches ===== */
+#prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:linear-gradient(90deg,var(--a),var(--b),var(--c));transform:scaleX(0);transform-origin:0 50%;box-shadow:0 0 12px var(--a)}
+.aurora i{translate:calc(var(--px,0)*38px) calc(var(--py,0)*38px);transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+.aurora i:nth-child(2){translate:calc(var(--px,0)*-52px) calc(var(--py,0)*30px)}
+.aurora i:nth-child(3){translate:calc(var(--px,0)*24px) calc(var(--py,0)*-44px)}
+.js .rv{opacity:0;transform:translateY(30px) scale(.985);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .stat.rv.in:hover{transform:translateY(-4px)}
+.card:active{transform:scale(.985)}
+.card.seen h3{opacity:.62}
+.card.seen::after{content:"✓ seen";position:absolute;right:14px;bottom:12px;font-size:10.5px;font-weight:700;color:var(--mut);opacity:.8}
+.card:hover h3{color:var(--a)}
+.card h3{transition:color .2s,opacity .2s}
+.sec-h h2{background:linear-gradient(90deg,var(--text),var(--tc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-ic{transition:.35s}.sec:hover .sec-ic{transform:rotate(-8deg) scale(1.1)}
+.sec-h::after{transition:width .6s cubic-bezier(.2,.8,.2,1)}.sec.in .sec-h::after{width:140px}
+/* today strip */
+.today{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:22px auto 0;max-width:900px}
+.today:empty{display:none}
+.t-l{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-right:6px}
+.t-l i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;box-shadow:0 0 0 0 #22c55e}
+.today button{display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;border:1px solid color-mix(in srgb,var(--tc) 40%,var(--line));background:color-mix(in srgb,var(--tc) 11%,var(--panel));cursor:pointer;font-size:13px;font-weight:600;transition:.25s;animation:rise .6s both}
+.today button b{font:700 15px "Space Grotesk";color:var(--tc)}
+.today button:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 24px -10px var(--tc)}
+.today button svg{color:var(--tc)}
+/* save pop + burst */
+.save{position:relative}
+.save.pop svg{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{30%{transform:scale(1.55) rotate(-12deg)}100%{transform:none}}
+.bp{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;pointer-events:none;animation:burst .65s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+/* follow */
+.follow{margin:-4px 0 18px;padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font-size:13px;transition:.25s}
+.follow:hover{border-color:var(--c)}
+.follow.on{background:color-mix(in srgb,var(--c) 15%,var(--panel));border-color:var(--c);color:var(--c)}
+.chip.fy{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+/* drawer entrance */
+.drawer.open .dsec,.drawer.open .fact{animation:rise .5s both}
+.drawer.open .dsec:nth-child(1){animation-delay:.12s}.drawer.open .dsec:nth-child(2){animation-delay:.18s}.drawer.open .dsec:nth-child(3){animation-delay:.24s}.drawer.open .dsec:nth-child(4){animation-delay:.3s}.drawer.open .dsec:nth-child(n+5){animation-delay:.36s}
+.lnk{transition:.2s,transform .2s}a.lnk:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px var(--a)}
+/* buttons */
+.hero-search button,.btn,.more,.va,.chip,.ag{position:relative;overflow:hidden}
+.hero-search button:active,.more:active,.btn:active{transform:scale(.96)}
+.icon-btn.install{padding:0 12px;border-color:var(--b);color:var(--b)}
+.icon-btn.install[hidden]{display:none}
+/* back to top */
+.to-top{position:fixed;right:18px;bottom:22px;z-index:35;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:.35s cubic-bezier(.2,1.2,.4,1)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{border-color:var(--a);transform:translateY(-3px)}
+/* mobile tab bar */
+.tabbar{display:none}
+@media(max-width:760px){
+  body{padding-bottom:76px}
+  .to-top{bottom:88px}
+  .toast{bottom:92px}
+  .tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:45;padding:6px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 16px 40px -10px rgba(0,0,0,.6)}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border:0;background:none;color:var(--mut);font-size:10.5px;font-weight:600;border-radius:14px;cursor:pointer;transition:.25s}
+  .tabbar svg{width:21px;height:21px;transition:.3s cubic-bezier(.2,1.5,.4,1)}
+  .tabbar button.on{color:#fff;background:linear-gradient(135deg,var(--a),#8b5cf6)}
+  .tabbar button.on svg{transform:translateY(-1px) scale(1.12)}
+  .today{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:2px 20px;scrollbar-width:none}.today button{white-space:nowrap}
+  .icon-btn.install b{display:none}
+}
+.ag,.chip,.today button,.ag-l{flex:none}
+.toolbar{max-width:100%}.chips,.ag-row{-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.chip,.ag{scroll-snap-align:start}
