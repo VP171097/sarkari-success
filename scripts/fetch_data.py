@@ -104,6 +104,37 @@ SKIP_HEAD = ("important note", "how to", "helpline", "face book", "facebook", "w
 DATE_LABEL = re.compile(r"date|start|begin|last|end|schedule|released", re.I)
 
 
+GENERIC_ANCHOR = re.compile(r"^(click|here|link|click here|download|open|view|get)$", re.I)
+
+
+def clean_url(u):
+    """Return a tidy absolute http(s) URL, or '' if it is malformed."""
+    u = (u or "").strip().rstrip(".,;)")
+    m = re.match(r"^https?://([^/\s?#]+)", u)
+    if not m or "." not in m.group(1) or m.group(1).startswith(".") or " " in u:
+        return ""
+    return u
+
+
+def row_links(r):
+    """Link buttons from a table row: first cell is the label, every anchor in the other cells is a link."""
+    if len(r) < 2:
+        return []
+    label = text(r[0].get_text())
+    if not label or len(label) > 70 or SKIP_LINK.search(label):
+        return []
+    anchors = [a for c in r[1:] for a in c.find_all("a", href=True)
+               if clean_url(a["href"]) and not SKIP_LINK.search(a["href"])]
+    out = []
+    for i, a in enumerate(anchors):
+        a = {"href": clean_url(a["href"]), "t": a.get_text()}
+        t = text(a["t"])
+        name = label if (len(anchors) == 1 and (not t or GENERIC_ANCHOR.match(t))) else \
+            f"{label} - {t if t and not GENERIC_ANCHOR.match(t) else i + 1}"
+        out.append((name[:60], a["href"]))
+    return out
+
+
 def details(body_html):
     """Structured facts only (dates, fees, age, eligibility, documents, vacancy split, links).
     Long prose, FAQs, how-to steps and big district tables are intentionally left on the official post."""
@@ -125,10 +156,21 @@ def details(body_html):
         if not rows:
             continue
         head = text(rows[0][0].get_text()).lower()
+        if any(w in head for w in SKIP_HEAD) or "face book" in head:
+            continue
+        kept = []
+        for r in rows:
+            got = row_links(r) if len(r) >= 2 else []
+            if got:
+                out["links"] += got
+            else:
+                kept.append(r)
+        rows = kept
+        if not rows:
+            continue
+        head = text(rows[0][0].get_text()).lower()
         titled = len(rows[0]) == 1
         body = rows[1:] if titled else rows
-        if any(w in head for w in SKIP_HEAD):
-            continue
         if "link" in head and titled:
             for r in body:
                 if len(r) == 2:
@@ -141,7 +183,8 @@ def details(body_html):
                             out["links"].append((lab[:50], text(r[1].get_text())))
             continue
         if "important date" in head:
-            out["dates"] += pairs_of(body, 60)
+            out["dates"] += [(a, b) for a, b in pairs_of(body, 60)
+                             if re.search(r"\d|soon|schedule|notif|releas|start|extend|n/?a|not ", b, re.I) and not b.endswith(":")]
         elif "fee" in head and "date" not in head and not out["fees"]:
             out["fees"] = pairs_of(body, 80)[:8]
         elif "age limit" in head:
@@ -174,7 +217,12 @@ def details(body_html):
             out["dates"].append((a, b))
         else:
             info.append((a, b))
-    out["info"] = info
+    out["info"] = [(a, b) for a, b in info if not a.endswith(":") and not b.endswith(":")]
+    seen_u, ls = set(), []
+    for a, u in out["links"]:
+        if u not in seen_u:
+            seen_u.add(u); ls.append((a, u))
+    out["links"] = ls[:16]
     for k in ("dates", "info"):
         seen, uniq = set(), []
         for a, b in out[k]:
