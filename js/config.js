@@ -3,6 +3,7 @@
 window.SS_CONFIG = {
   "siteUrl": "https://rozgaarkhabar.in",
   "ga4": "G-HKQMED9MCT",
+  "googleTag": "GTM-T4LM68KP",
   "clarity": "",
   "searchConsole": "",
   "adsenseClient": "",

@@ -76,7 +76,7 @@ jobs:
           p = pathlib.Path('dev-src/js/config.js'); t = p.read_text()
           cfg = json.loads(re.search(r'=\s*(\{.*\})\s*;', t, re.S).group(1))
           cfg['siteUrl'] = cfg['siteUrl'].rstrip('/') + '/dev'
-          for k in ('ga4', 'clarity', 'searchConsole', 'adsenseClient'): cfg[k] = ''
+          for k in ('ga4', 'googleTag', 'clarity', 'searchConsole', 'adsenseClient'): cfg[k] = ''
           cfg['adSlots'] = {k: '' for k in cfg.get('adSlots', {})}
           p.write_text('window.SS_CONFIG = ' + json.dumps(cfg, indent=2) + ';\n')
           PY

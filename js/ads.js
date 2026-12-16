@@ -8,7 +8,12 @@
   /* visitor analytics - only after the visitor accepts */
   function loadAnalytics(){
     if (window.__ssAn) return; window.__ssAn = 1;
-    if (C.ga4) {
+    if (C.googleTag) {      // Google tag container (GTM-XXXX) - it carries the Analytics stream, so the plain GA4 snippet is skipped to avoid double counting
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ dataLayer.push(arguments); };
+      gtag('js', new Date());
+      js('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(C.googleTag));
+    } else if (C.ga4) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function(){ dataLayer.push(arguments); };
       js('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga4));
@@ -39,7 +44,7 @@
   };
 
   /* cookie banner */
-  var tracking = !!(C.ga4 || C.clarity), any = tracking || !!C.adsenseClient;
+  var tracking = !!(C.googleTag || C.ga4 || C.clarity), any = tracking || !!C.adsenseClient;
   function banner(){
     if (document.getElementById('ckBar')) return;
     var b = document.createElement('div'); b.id='ckBar'; b.className='ck-bar'; b.setAttribute('role','dialog'); b.setAttribute('aria-label','Cookie preferences');
