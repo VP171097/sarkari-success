@@ -229,8 +229,11 @@ async function openPost(id){
   const list=(title,rows,ico)=>Array.isArray(rows)&&rows.length?`<section class="dsec"><h4>${ico} ${title}</h4><dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`:'';
   const srcOk=u=>!/rojgarresult/i.test(u)||/\/wp-content\/uploads\//i.test(u);
   const isUrl=u=>/^https?:\/\//.test(u)&&srcOk(u);
-  const links=(Array.isArray(d.links)?d.links:[]).filter(([l,u])=>srcOk(u)).map(([l,u])=>isUrl(u)?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(l)} ↗</a>`:`<span class="lnk off">${esc(l)}: ${esc(u)}</span>`).join('');
-  $('#art').innerHTML = (links?`<section class="dsec"><h4>🔗 Apply &amp; official links</h4><div class="lnks">${links}</div></section>`:'')
+  const mk=([l,u])=>isUrl(u)?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(l)} ↗</a>`:`<span class="lnk off">${esc(l)}: ${esc(u)}</span>`;
+  const all_=(Array.isArray(d.links)?d.links:[]).filter(([l,u])=>srcOk(u));
+  const TOP=12;
+  const links=all_.slice(0,TOP).map(mk).join('')+(all_.length>TOP?`<details class="more-l"><summary>Show ${all_.length-TOP} more links</summary><div class="lnks">${all_.slice(TOP).map(mk).join('')}</div></details>`:'');
+  $('#art').innerHTML = (links?`<section class="dsec"><h4>🔗 Links <small>(${all_.length})</small></h4><div class="lnks">${links}</div></section>`:'')
     + list('Important dates',d.dates,'📅') + list('Application fee',d.fees,'💳') + list('Age limit',d.age,'🎂')
     + list('Eligibility',d.elig,'✅') + list('Vacancy details',d.vac,'👥')
     + (Array.isArray(d.docs)&&d.docs.length?`<section class="dsec"><h4>📄 Documents required</h4><ul class="docs">${d.docs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:'')

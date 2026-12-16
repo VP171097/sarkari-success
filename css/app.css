@@ -175,3 +175,9 @@ a.lnk:hover{background:var(--a);color:#fff}
 .note{color:var(--mut);font-size:13px;margin:6px 2px 14px}
 
 .docs{padding-left:20px;font-size:14px;display:grid;gap:5px}
+
+.more-l{flex-basis:100%;margin-top:6px}
+.more-l summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--b);padding:6px 2px;list-style:none}
+.more-l summary::-webkit-details-marker{display:none}
+.more-l[open] summary{margin-bottom:8px}
+.dsec h4 small{color:var(--mut);font-weight:500}
