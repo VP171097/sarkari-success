@@ -51,8 +51,10 @@ jobs:
       - name: Update the post archive
         continue-on-error: true
         run: |
+          cp data/index.json /tmp/pre-archive.json
           DEEP=0; [ -f data/archive.json ] || DEEP=5
           python scripts/archive.py --prev-index /tmp/prev.json --deep $DEEP
+          python scripts/validate.py || { echo "::warning::validation failed after archiving - restoring"; cp /tmp/pre-archive.json data/index.json; }
       - name: Assemble site
         run: |
           mkdir _site && cp -r index.html 404.html og.png about.html contact.html disclaimer.html privacy.html terms.html robots.txt css js data manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png _site/ && touch _site/.nojekyll

@@ -14,7 +14,8 @@ import fetch_data as F
 
 DATA = F.DATA
 RETAIN_DAYS = 365
-MAX_POSTS = 6000
+MAX_POSTS = 6000        # safety ceiling only; the 12-month rule is what normally bounds the size
+MIN_KEEP = 10           # never let a section go (almost) empty, which would break the app
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--prev-index'); ap.add_argument('--deep', type=int, default=0)
@@ -22,7 +23,23 @@ a = ap.parse_args()
 now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
 fresh = lambda p: (now - dt.datetime.fromisoformat((p.get('modified') or p['date'])[:19])).days <= RETAIN_DAYS
 
-cur = json.loads((DATA / 'index.json').read_text('utf-8'))['posts']
+idx_path = DATA / 'index.json'
+index = json.loads(idx_path.read_text('utf-8'))
+# 12-month rule for the live window too: posts older than RETAIN_DAYS are removed from every section
+keep_ids, dropped = set(), 0
+for sec in index['sections']:
+    ids = [str(i) for i in sec['ids']]
+    newest = sorted(ids, key=lambda i: index['posts'][i].get('modified') or index['posts'][i]['date'], reverse=True)[:MIN_KEEP]
+    kept = [i for i in ids if fresh(index['posts'][i]) or i in newest]
+    dropped += len(ids) - len(kept)
+    ks = set(kept)
+    sec['ids'] = [i for i in sec['ids'] if str(i) in ks]
+    keep_ids |= set(kept)
+index['posts'] = {i: p for i, p in index['posts'].items() if i in keep_ids}
+if dropped:
+    idx_path.write_text(json.dumps(index, ensure_ascii=False, indent=1), 'utf-8')
+    print(f'live index: removed {dropped} post(s) older than {RETAIN_DAYS} days')
+cur = index['posts']
 pool = {}
 def take(posts):
     for pid, p in (posts or {}).items():
