@@ -393,3 +393,19 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .toolbar{flex-direction:column;align-items:stretch;gap:10px}.toolbar .chips{max-width:100%}.filters{justify-content:flex-start}.filters .view{margin-left:auto}
 @media(max-width:760px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.filters>*{flex:none}.filters .view{margin-left:0}#agSel{max-width:150px}}
 .view{border-radius:12px}.view button{padding:12px 16px}.view svg{width:22px;height:22px}
+
+.mf-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
+.mf-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mf-btn.on{border-color:var(--acc,#6366f1);color:var(--acc,#6366f1)}
+.mf-btn b{min-width:20px;height:20px;border-radius:10px;background:var(--acc,#6366f1);color:#fff;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center}
+.mf-pop{position:fixed;z-index:60;width:320px;max-width:calc(100vw - 24px);padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 24px 60px -20px rgba(15,23,42,.45);display:grid;gap:12px;animation:mfIn .18s ease-out}
+.mf-pop[hidden]{display:none}
+@keyframes mfIn{from{opacity:0;transform:translateY(-6px)}}
+.mf-h{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.mf-x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mut)}
+.mf-pop label{display:grid;gap:5px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.mf-pop select{width:100%;padding:11px 12px;font-size:14px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--text)}
+.mf-f{display:flex;gap:10px;margin-top:4px}.mf-f button{flex:1;padding:11px;border-radius:11px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:700}
+.mf-done{background:var(--acc,#6366f1)!important;color:#fff;border-color:transparent!important}
+@media(max-width:760px){.mf-pop{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-width:none;border-radius:20px 20px 0 0;padding:18px 18px 24px;animation:mfUp .22s ease-out}@keyframes mfUp{from{transform:translateY(40px);opacity:0}}}
+.mf-btn b[hidden]{display:none}
