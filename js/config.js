@@ -6,6 +6,6 @@ window.SS_CONFIG = {
   "googleTag": "GTM-T4LM68KP",
   "clarity": "zu012w80mf",
   "searchConsole": "",
-  "adsenseClient": "",
+  "adsenseClient": "ca-pub-2729787421713887",
   "adSlots": { "top": "", "inline": "", "drawer": "", "post": "" }
 };
