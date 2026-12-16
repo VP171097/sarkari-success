@@ -257,7 +257,7 @@ a.lnk:hover{background:var(--a);color:#fff}
 .navlinks a:hover,.navlinks a.on{color:var(--text);background:var(--panel2)}
 .navlinks a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--a),var(--b));transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .navlinks a:hover::after,.navlinks a.on::after{transform:scaleX(1)}
-@media(min-width:1000px){.navlinks{display:flex}.search-trigger{min-width:190px;flex:0 1 260px;margin-left:auto}.search-trigger kbd{display:none}}
+@media(min-width:1000px){.navlinks{display:flex}.search-trigger{min-width:0;flex:none;margin-left:auto;padding:0;width:42px;height:42px;justify-content:center}.search-trigger span{display:none}.search-trigger kbd{display:none}}
 .bar .spacer{flex:1}
 .menu-btn{padding:0 6px 0 10px}
 .menu-btn b{padding-right:6px}
@@ -382,4 +382,4 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .card:hover .vd svg{transform:translateX(3px)}
 .list .c-foot{flex:none;margin-top:0}
 @media(max-width:760px){.list .c-foot{width:100%}}
-@media(min-width:1000px) and (max-width:1180px){.search-trigger{min-width:110px}.live span{display:none}.navlinks a{padding-left:8px;padding-right:8px}}
+@media(min-width:1000px) and (max-width:1180px){.live span{display:none}.navlinks a{padding-left:8px;padding-right:8px}}
