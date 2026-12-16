@@ -218,7 +218,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- detail drawer ---------- */
 async function openPost(id){
   const p=st.data.posts[id]; if(!p) return; st.cur=id;
-  $('#dOrig').href=p.link; $('#dSave').style.color=st.saved.has(id)?'var(--c)':'';
+  $('#dSave').style.color=st.saved.has(id)?'var(--c)':'';
   const facts=[['Agency',agencyOf(p)!=='Others'?agencyOf(p):''],['Organisation',p.org],['Apply mode',p.mode],['Location',p.location],['Vacancy',p.vacancy],['Last date',p.last_date],['Posted',new Date(p.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})]].filter(f=>f[1]);
   $('#dBody').innerHTML=`<span class="tag" style="--tc:${COLORS[prim(p)]}">${esc(secBy(prim(p)).label)}</span><h2 class="t">${esc(p.title)}</h2>
     <div class="facts">${facts.map(f=>`<div class="fact"><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
@@ -227,8 +227,9 @@ async function openPost(id){
   history.replaceState(null,'','#post-'+id);
   const d=p.d||{};
   const list=(title,rows,ico)=>Array.isArray(rows)&&rows.length?`<section class="dsec"><h4>${ico} ${title}</h4><dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`:'';
-  const isUrl=u=>/^https?:\/\//.test(u);
-  const links=(Array.isArray(d.links)?d.links:[]).map(([l,u])=>isUrl(u)?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(l)} ↗</a>`:`<span class="lnk off">${esc(l)}: ${esc(u)}</span>`).join('');
+  const srcOk=u=>!/rojgarresult/i.test(u)||/\/wp-content\/uploads\//i.test(u);
+  const isUrl=u=>/^https?:\/\//.test(u)&&srcOk(u);
+  const links=(Array.isArray(d.links)?d.links:[]).filter(([l,u])=>srcOk(u)).map(([l,u])=>isUrl(u)?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(l)} ↗</a>`:`<span class="lnk off">${esc(l)}: ${esc(u)}</span>`).join('');
   $('#art').innerHTML = (links?`<section class="dsec"><h4>🔗 Apply &amp; official links</h4><div class="lnks">${links}</div></section>`:'')
     + list('Important dates',d.dates,'📅') + list('Application fee',d.fees,'💳') + list('Age limit',d.age,'🎂')
     + list('Eligibility',d.elig,'✅') + list('Vacancy details',d.vac,'👥')
