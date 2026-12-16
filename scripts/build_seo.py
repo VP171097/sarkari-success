@@ -39,6 +39,19 @@ def table(title, rows):
     body = ''.join(f'<tr><th>{e(a)}</th><td>{e(b)}</td></tr>' for a, b in rows)
     return f'<h2>{e(title)}</h2><table>{body}</table>'
 
+def data_tables(ts):
+    if not isinstance(ts, list): return ''
+    out = ''
+    for t in ts:
+        head = ''.join(f'<th>{e(h)}</th>' for h in t['h'])
+        body = ''.join('<tr>' + ''.join(('<td class="tx">' if len(c) > 40 else '<td>') + e(c) + '</td>' for c in r) + '</tr>' for r in t['r'])
+        out += f'<h2>{e(t.get("t") or t["h"][0])}</h2><div class="dtw"><table class="dt"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+    return out
+
+def steps_html(ss):
+    if not isinstance(ss, list): return ''
+    return ''.join(f'<h2>{e(t["t"])}</h2><ol>' + ''.join('<li>' + e(x) + '</li>' for x in t['i']) + '</ol>' for t in ss)
+
 DEADLINE = ('jobs', 'admission', 'yojna', 'upcoming')
 SUFFIX = {'results': 'Check Result', 'admit': 'Download Admit Card', 'answer': 'Check Answer Key',
           'syllabus': 'Syllabus & Exam Pattern', 'yojna': 'Eligibility & How to Apply'}
@@ -130,7 +143,8 @@ for pid, p in posts.items():
 {('<div class="callout"><p><b>Archived notice.</b> ' + ('The last date to apply has passed.' if p.get('_st') == 'closed' else 'This notice is no longer current.') + ' Check the official website for any newer notification.</p></div>') if p.get('_st') in ('closed', 'old') else ''}
 <p><a class="lnk" href="index.html#post-{pid}">Open in the live dashboard →</a> {''.join('<a class="lnk" href="%s">%s</a>' % (pth, e(('More ' + nm) if t == 'section' else nm + (' jobs' if t in ('state', 'qualification') else ' updates'))) for t, nm, pth in reg.by_post.get(pid, []))}</p>
 {('<h2>Important links</h2><div class="lnks">' + lk + '</div>') if lk else ''}
-{table('Important dates', d.get('dates'))}{table('Application fee', d.get('fees'))}{table('Age limit', d.get('age'))}{table('Eligibility', d.get('elig'))}{table('Vacancy details', d.get('vac'))}
+{table('Important dates', d.get('dates'))}{table('Application fee', d.get('fees'))}{table('Age limit', d.get('age'))}{table('Eligibility', d.get('elig'))}{data_tables(d.get('tables')) if d.get('tables') else table('Vacancy details', d.get('vac'))}
+{steps_html(d.get('steps'))}
 {('<h2>Documents required</h2><ul>' + ''.join('<li>' + e(x) + '</li>' for x in docs) + '</ul>') if docs else ''}
 {table('Key details', d.get('info'))}
 {('<h2>Frequently asked questions</h2>' + ''.join('<h3>' + e(q) + '</h3><p>' + e(a) + '</p>' for q, a in faq)) if faq else ''}

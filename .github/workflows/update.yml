@@ -82,7 +82,11 @@ jobs:
           PY
           mkdir _site/dev
           (cd dev-src && cp -r index.html 404.html og.png about.html contact.html disclaimer.html privacy.html terms.html robots.txt css js manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png ../_site/dev/)
-          cp -r _site/data _site/dev/data
+          # the preview fetches with Dev's own scripts so extraction changes can be checked before they reach main
+          mkdir -p dev-src/data && cp data/archive.json dev-src/data/ 2>/dev/null || true
+          if (cd dev-src && python scripts/fetch_data.py && python scripts/archive.py --prev-index /tmp/prev.json --deep 0 && python scripts/validate.py); then echo "dev data built from Dev scripts"
+          else echo "::warning::Dev fetch failed - using main's data for the preview"; rm -rf dev-src/data && cp -r data dev-src/data; fi
+          cp -r dev-src/data _site/dev/data
           python dev-src/scripts/build_seo.py _site/dev
           python dev-src/scripts/validate_seo.py _site/dev
           rm -f _site/dev/sitemap.xml _site/dev/robots.txt _site/dev/ads.txt

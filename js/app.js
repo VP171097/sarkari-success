@@ -106,7 +106,7 @@ const forYou = () => all().filter(p=>st.follow.has(agencyOf(p))&&!isStale(p));
 function renderChips(){
   const c = $('#chips');
   c.innerHTML = [['all','All',all().length-all().filter(isExpired).length],...st.data.sections.map(s=>[s.key,s.label,secPosts(s.key).length])]
-    .map(([k,l,n])=>`<button class="chip ${st.sec===k?'on':''}" data-k="${k}">${k!=='all'?ic(k):''}${esc(l)}<small>${n}</small></button>`).join('')
+    .map(([k,l,n])=>`<button class="chip ${st.sec===k?'on':''}" data-k="${k}">${esc(l)}<small>${n}</small></button>`).join('')
     + (st.follow.size?`<button class="chip fy ${st.sec==='foryou'?'on':''}" data-k="foryou">⭐ For you<small>${forYou().length}</small></button>`:'')
     + `<button class="chip ${st.sec==='archive'?'on':''}" data-k="archive"><svg viewBox="0 0 24 24"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/></svg>Archive<small>${all().filter(isExpired).length}</small></button>`
     + `<button class="chip ${st.sec==='saved'?'on':''}" data-k="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved<small>${st.saved.size}</small></button>`;
@@ -115,11 +115,65 @@ function renderChips(){
 }
 function renderAgencies(){
   const cnt={}; all().forEach(p=>{const a=agencyOf(p); if(a!=='Others')cnt[a]=(cnt[a]||0)+1});
-  let top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,18);
-  if(st.ag&&!top.some(t=>t[0]===st.ag)) top.push([st.ag,cnt[st.ag]||0]);
-  $('#agChips').innerHTML=`<span class="ag-l">Agency</span><button class="ag ${st.ag?'':'on'}" data-ag="">All</button>`+top.map(([a,n])=>`<button class="ag ${st.ag===a?'on':''}" data-ag="${esc(a)}">${esc(a)}<small>${n}</small></button>`).join('');
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  if(st.ag&&!cnt[st.ag]) top.push([st.ag,0]);
+  $('#agSel').innerHTML=`<option value="">All agencies</option>`+top.map(([a,n])=>`<option value="${esc(a)}"${st.ag===a?' selected':''}>${esc(a)} (${n})</option>`).join('');
+  $('#agSel').classList.toggle('on',!!st.ag);
 }
-$('#agChips').onclick=e=>{const b=e.target.closest('.ag');if(!b)return;st.ag=b.dataset.ag;st.limit=30;renderAgencies();renderGrid()};
+$('#agSel').onchange=e=>{st.ag=e.target.value;st.limit=30;renderGrid()};
+
+/* ---------- More filters: state, qualification, fee, apply mode, posted within ---------- */
+const STATES=[['Andhra Pradesh','Andhra',''],['Arunachal Pradesh','Arunachal',''],['Assam','Assam',''],['Bihar','Bihar',''],['Chhattisgarh','Chhattisgarh','CG'],['Delhi','Delhi|DSSSB',''],['Goa','\\bGoa\\b',''],['Gujarat','Gujarat|GSSSB|GPSC',''],['Haryana','Haryana|HSSC|HPSC',''],['Himachal Pradesh','Himachal|HPSSC','HP'],['Jammu & Kashmir','Jammu|Kashmir|JKSSB',''],['Jharkhand','Jharkhand|JSSC|JPSC',''],['Karnataka','Karnataka|KPSC|KEA',''],['Kerala','Kerala',''],['Madhya Pradesh','Madhya Pradesh|MPESB|MPPSC','MP'],['Maharashtra','Maharashtra|MPSC|Mumbai',''],['Manipur','Manipur',''],['Meghalaya','Meghalaya',''],['Mizoram','Mizoram',''],['Nagaland','Nagaland',''],['Odisha','Odisha|Orissa|OSSC|OPSC',''],['Punjab','Punjab|PSSSB|PPSC',''],['Rajasthan','Rajasthan|RSSB|RPSC|RSMSSB',''],['Sikkim','Sikkim',''],['Tamil Nadu','Tamil|TNPSC','TN'],['Telangana','Telangana|TSPSC|TGPSC',''],['Tripura','Tripura',''],['Uttar Pradesh','Uttar Pradesh|UPSSSC|UPPSC|UPESSC|UPPRPB|Lucknow','UP'],['Uttarakhand','Uttarakhand|UKSSSC|UKPSC',''],['West Bengal','West Bengal|WBPSC|Kolkata','WB']]
+  .map(([n,a,b])=>[n,a?new RegExp(a,'i'):null,b?new RegExp('\\b'+b+'\\b'):null]);
+const QUALN={'8th-pass':'8th Pass','10th-pass':'10th Pass','12th-pass':'12th Pass','graduate':'Graduate','post-graduate':'Post Graduate','iti':'ITI','diploma':'Diploma','engineering':'Engineering (B.E / B.Tech)'};
+const _st=new WeakMap();
+function stateOf(p){ if(_st.has(p)) return _st.get(p);
+  let r=''; for(const t of [p.title,p.org||'',p.location||'']){ const h=STATES.find(([n,a,b])=>(a&&a.test(t))||(b&&b.test(t))); if(h){r=h[0];break} }
+  _st.set(p,r); return r; }
+const isFree=p=>{const f=(p.d&&p.d.fees)||[]; return f.length>0&&f.every(([,v])=>/^\W*(rs\.?\s*)?0\b|\bnil\b|\bfree\b/i.test(v))};
+const MF={state:'',qual:'',fee:'',mode:'',within:''};
+const mfActive=()=>Object.values(MF).filter(Boolean).length;
+function mfMatch(p){
+  if(MF.state&&stateOf(p)!==MF.state) return false;
+  if(MF.qual&&!((p.d&&p.d.qual)||[]).includes(MF.qual)) return false;
+  if(MF.fee==='free'&&!isFree(p)) return false;
+  if(MF.mode&&!String(p.mode||'').toLowerCase().includes(MF.mode)) return false;
+  if(MF.within&&ageDays(p.date)>+MF.within) return false;
+  return true;
+}
+const mfPop=document.createElement('div'); mfPop.className='mf-pop'; mfPop.hidden=true; mfPop.setAttribute('role','dialog'); mfPop.setAttribute('aria-label','More filters'); document.body.appendChild(mfPop);
+function mfBuild(){
+  const sc={},qc={}; all().forEach(p=>{const s=stateOf(p); if(s)sc[s]=(sc[s]||0)+1; ((p.d&&p.d.qual)||[]).forEach(q=>qc[q]=(qc[q]||0)+1)});
+  const opt=(v,l,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(l)}</option>`;
+  mfPop.innerHTML=`<div class="mf-h"><b>More filters</b><button type="button" class="mf-x" aria-label="Close">×</button></div>
+  <label>State<select data-f="state">${opt('','Any state',MF.state)}${Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([n,c])=>opt(n,`${n} (${c})`,MF.state)).join('')}</select></label>
+  <label>Qualification<select data-f="qual">${opt('','Any qualification',MF.qual)}${Object.entries(qc).sort((a,b)=>b[1]-a[1]).map(([q,c])=>opt(q,`${QUALN[q]||q} (${c})`,MF.qual)).join('')}</select></label>
+  <label>Application fee<select data-f="fee">${opt('','Any',MF.fee)}${opt('free','Free (no fee)',MF.fee)}</select></label>
+  <label>Apply mode<select data-f="mode">${opt('','Any',MF.mode)}${opt('online','Online',MF.mode)}${opt('offline','Offline',MF.mode)}</select></label>
+  <label>Posted<select data-f="within">${opt('','Any time',MF.within)}${opt('1','Last 24 hours',MF.within)}${opt('7','Last 7 days',MF.within)}${opt('30','Last 30 days',MF.within)}</select></label>
+  <div class="mf-f"><button type="button" class="mf-clear">Clear all</button><button type="button" class="mf-done">Show results</button></div>`;
+}
+function mfSync(){ const n=mfActive(), b=$('#mfN'); b.hidden=!n; b.textContent=n; $('#mfBtn').classList.toggle('on',n>0); }
+function mfPlace(){
+  const r=$('#mfBtn').getBoundingClientRect(), h=mfPop.offsetHeight;
+  mfPop.style.left=Math.max(12,Math.min(r.left,innerWidth-mfPop.offsetWidth-12))+'px';
+  let t=r.bottom+8; if(t+h>innerHeight-12) t=Math.max(12,r.top-h-8);
+  mfPop.style.top=t+'px';
+}
+function mfOpen(open){
+  if(open) mfBuild();
+  mfPop.hidden=!open; $('#mfBtn').setAttribute('aria-expanded',open);
+  if(open) mfPlace();
+}
+$('#mfBtn').onclick=e=>{e.stopPropagation(); mfOpen(mfPop.hidden)};
+mfPop.onchange=e=>{const f=e.target.dataset.f; if(!f) return; MF[f]=e.target.value; st.limit=30; mfSync(); renderGrid()};
+mfPop.onclick=e=>{
+  if(e.target.closest('.mf-x,.mf-done')) mfOpen(false);
+  if(e.target.closest('.mf-clear')){ Object.keys(MF).forEach(k=>MF[k]=''); st.limit=30; mfSync(); mfBuild(); renderGrid() }
+};
+document.addEventListener('click',e=>{ if(!mfPop.hidden&&!e.target.closest('.mf-pop,#mfBtn')) mfOpen(false) });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!mfPop.hidden) mfOpen(false) });
+addEventListener('scroll',()=>{ if(!mfPop.hidden&&innerWidth>760) mfPlace() },{passive:true});addEventListener('resize',()=>{ if(!mfPop.hidden) mfPlace() });
 function setSec(k,fresh=false){ st.sec=k; st.fresh=fresh; st.limit=30; renderChips(); renderGrid(); }
 function renderTicker(){
   const items = [...all()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14);
@@ -130,6 +184,7 @@ function renderTicker(){
 function filt(list){
   const q = st.q.trim().toLowerCase();
   if(st.ag) list = list.filter(p=>agencyOf(p)===st.ag);
+  if(mfActive()) list = list.filter(mfMatch);
   if(q) list = list.filter(p=>q.split(/\s+/).every(w=>(p.title+' '+(p.org||'')+' '+agencyOf(p)).toLowerCase().includes(w)));
   if(st.fresh) list = list.filter(p=>isNew(p.date));
   if(st.today) list = list.filter(p=>isToday(p.date));
@@ -223,7 +278,15 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- detail drawer ---------- */
-async function openPost(id){
+function dSteps(ss){
+  if(!Array.isArray(ss)||!ss.length) return '';
+  return ss.map(t=>`<section class="dsec"><h4>📝 ${esc(t.t)}</h4><ol class="steps">${t.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>`).join('');
+}
+function dTables(ts){
+  if(!Array.isArray(ts)||!ts.length) return '';
+  return ts.map(t=>`<section class="dsec"><h4>📋 ${esc(t.t||t.h[0])}</h4><div class="dtw"><table class="dt"><thead><tr>${t.h.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map((c,i)=>`<td${/^[\d,.\s-]+$/.test(c)&&c?' class="n"':c.length>40?' class="tx"':''} data-l="${esc(t.h[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('');
+}
+function openPost(id){
   const p=st.data.posts[id]; if(!p) return; st.cur=id;
   if(!st.seen.has(id)){st.seen.add(id);localStorage.setItem('ss-seen',JSON.stringify([...st.seen].slice(-600)));document.querySelectorAll(`.card[data-id="${id}"]`).forEach(c=>c.classList.add('seen'))}
   $('#dSave').style.color=st.saved.has(id)?'var(--c)':'';
@@ -243,7 +306,7 @@ async function openPost(id){
   const links=all_.slice(0,TOP).map(mk).join('')+(all_.length>TOP?`<details class="more-l"><summary>Show ${all_.length-TOP} more links</summary><div class="lnks">${all_.slice(TOP).map(mk).join('')}</div></details>`:'');
   $('#art').innerHTML = (links?`<section class="dsec"><h4>🔗 Links <small>(${all_.length})</small></h4><div class="lnks">${links}</div></section>`:'')
     + list('Important dates',d.dates,'📅') + list('Application fee',d.fees,'💳') + list('Age limit',d.age,'🎂')
-    + list('Eligibility',d.elig,'✅') + list('Vacancy details',d.vac,'👥')
+    + list('Eligibility',d.elig,'✅') + (Array.isArray(d.tables)&&d.tables.length?'':list('Vacancy details',d.vac,'👥')) + dTables(d.tables) + dSteps(d.steps)
     + (Array.isArray(d.docs)&&d.docs.length?`<section class="dsec"><h4>📄 Documents required</h4><ul class="docs">${d.docs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:'')
     + list('Key details',d.info,'ℹ️')
     + (p.qualification?`<section class="dsec"><h4>🎓 Qualification</h4><p>${esc(p.qualification)}</p></section>`:'')
@@ -302,7 +365,7 @@ function hashGo(){
   st.q=''; setSec(k);
   if(k==='all') window.scrollTo({top:0,behavior:'smooth'}); else $('#toolbar').scrollIntoView({behavior:'smooth'});
 }
-document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#cat-"]'); if(l){e.preventDefault(); history.replaceState(null,'',l.getAttribute('href')); hashGo()}});
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#cat-"]'); if(l){e.preventDefault(); const h=l.getAttribute('href'); history.replaceState(null,'',h==='#cat-all'?location.pathname+location.search:h); st.q=''; setSec(h.slice(5)==='all'?'all':h.slice(5)); if(h==='#cat-all') window.scrollTo({top:0,behavior:'smooth'}); else hashGo()}});
 window.addEventListener('hashchange',()=>{hashGo();const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])});
 load().then(()=>{hashGo();const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])}).catch(e=>{console.error(e);$('#grid').innerHTML='<div class="empty"><h3>Couldn\'t load data</h3><p>Run <code>python3 scripts/fetch_data.py</code> and serve over http.</p></div>';setLive('','Error')});
 })();
