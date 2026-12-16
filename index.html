@@ -64,12 +64,12 @@
     <div class="toolbar" id="toolbar">
       <div class="chips" id="chips" role="tablist"></div>
       <div class="filters">
+        <select id="agSel" aria-label="Filter by agency"></select>
         <label class="toggle"><input type="checkbox" id="fToday"><span>Today only</span></label>
         <label class="toggle"><input type="checkbox" id="fClosing"><span>Closing soon</span></label>
         <select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="mod">Recently updated</option><option value="vac">Most vacancies</option><option value="last">Last date</option></select>
         <div class="view"><button data-view="grid" class="on" aria-label="Grid"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button><button data-view="list" aria-label="List"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
       </div>
-      <div class="ag-row" id="agChips"></div>
     </div>
     <div class="meta" id="meta"></div>
     <div class="grid" id="grid"></div>

@@ -106,7 +106,7 @@ const forYou = () => all().filter(p=>st.follow.has(agencyOf(p))&&!isStale(p));
 function renderChips(){
   const c = $('#chips');
   c.innerHTML = [['all','All',all().length-all().filter(isExpired).length],...st.data.sections.map(s=>[s.key,s.label,secPosts(s.key).length])]
-    .map(([k,l,n])=>`<button class="chip ${st.sec===k?'on':''}" data-k="${k}">${k!=='all'?ic(k):''}${esc(l)}<small>${n}</small></button>`).join('')
+    .map(([k,l,n])=>`<button class="chip ${st.sec===k?'on':''}" data-k="${k}">${esc(l)}<small>${n}</small></button>`).join('')
     + (st.follow.size?`<button class="chip fy ${st.sec==='foryou'?'on':''}" data-k="foryou">⭐ For you<small>${forYou().length}</small></button>`:'')
     + `<button class="chip ${st.sec==='archive'?'on':''}" data-k="archive"><svg viewBox="0 0 24 24"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/></svg>Archive<small>${all().filter(isExpired).length}</small></button>`
     + `<button class="chip ${st.sec==='saved'?'on':''}" data-k="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved<small>${st.saved.size}</small></button>`;
@@ -115,11 +115,12 @@ function renderChips(){
 }
 function renderAgencies(){
   const cnt={}; all().forEach(p=>{const a=agencyOf(p); if(a!=='Others')cnt[a]=(cnt[a]||0)+1});
-  let top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,18);
-  if(st.ag&&!top.some(t=>t[0]===st.ag)) top.push([st.ag,cnt[st.ag]||0]);
-  $('#agChips').innerHTML=`<span class="ag-l">Agency</span><button class="ag ${st.ag?'':'on'}" data-ag="">All</button>`+top.map(([a,n])=>`<button class="ag ${st.ag===a?'on':''}" data-ag="${esc(a)}">${esc(a)}<small>${n}</small></button>`).join('');
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  if(st.ag&&!cnt[st.ag]) top.push([st.ag,0]);
+  $('#agSel').innerHTML=`<option value="">All agencies</option>`+top.map(([a,n])=>`<option value="${esc(a)}"${st.ag===a?' selected':''}>${esc(a)} (${n})</option>`).join('');
+  $('#agSel').classList.toggle('on',!!st.ag);
 }
-$('#agChips').onclick=e=>{const b=e.target.closest('.ag');if(!b)return;st.ag=b.dataset.ag;st.limit=30;renderAgencies();renderGrid()};
+$('#agSel').onchange=e=>{st.ag=e.target.value;st.limit=30;renderGrid()};
 function setSec(k,fresh=false){ st.sec=k; st.fresh=fresh; st.limit=30; renderChips(); renderGrid(); }
 function renderTicker(){
   const items = [...all()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14);
