@@ -346,7 +346,8 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .page .lnk:hover{border-color:var(--a)}
 
 /* floating WhatsApp button */
-.wa-fab{position:fixed;right:18px;bottom:22px;z-index:36;display:inline-flex;align-items:center;gap:8px;height:52px;min-width:52px;padding:0 14px;border-radius:26px;background:#25d366;color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 10px 26px -8px rgba(37,211,102,.7),0 2px 8px rgba(0,0,0,.2);transition:transform .2s,box-shadow .2s;animation:waIn .6s .8s both}
+.wa-fab{position:fixed;right:18px;bottom:22px;z-index:36;display:inline-flex;align-items:center;gap:8px;height:52px;min-width:52px;padding:0 14px;border-radius:26px;background:#25d366;color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 10px 26px -8px rgba(37,211,102,.7),0 2px 8px rgba(0,0,0,.2);transition:transform .25s,opacity .25s,box-shadow .2s;animation:waIn .6s .8s both}
+.wa-fab.wa-hide{opacity:0!important;transform:translateY(24px) scale(.8)!important;pointer-events:none}
 .wa-fab svg{width:28px;height:28px;fill:#fff;stroke:none}
 .wa-fab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 30px -8px rgba(37,211,102,.85)}
 .wa-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:waPulse 2.6s 2s infinite;pointer-events:none}
