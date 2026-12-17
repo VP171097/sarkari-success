@@ -1,5 +1,5 @@
 /* Network-first service worker: always fresh when online, still opens offline with the last copy. */
-const CACHE = 'rozgaar-v11';
+const CACHE = 'rozgaar-v12';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'icon.svg', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
