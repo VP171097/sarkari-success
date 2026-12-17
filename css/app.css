@@ -313,7 +313,7 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .page th,.page td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}.page th{color:var(--mut);font-weight:600}
 .page code{background:var(--panel2);padding:1px 6px;border-radius:6px;font-size:.9em}
 .cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
-.cards2 div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cards2>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
 .cards2 h3{margin:0 0 6px}.cards2 p{margin:0;font-size:14px}
 @media(max-width:600px){.page .toc ol{columns:1}}
 
@@ -456,3 +456,37 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .page .bbody .dtw{overflow-x:auto}
 .page .bbody table.dt{min-width:520px}
 .page .bbody table.dt th,.page .bbody table.dt td{font-size:14px}
+
+/* footer: contact pill, social icons, address */
+.soc-row{display:flex;gap:10px;margin-top:16px}
+.soc{display:inline-flex;width:38px;height:38px;border-radius:10px;transition:transform .15s,box-shadow .15s}
+.soc svg{width:100%;height:100%;display:block;border-radius:10px}
+.soc:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+footer a.foot-mail,.mail-pill{display:inline-flex;align-items:center;gap:12px;margin-top:16px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--text);opacity:1;transition:transform .15s,border-color .15s,box-shadow .15s}
+footer a.foot-mail:hover,.mail-pill:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:0 10px 24px rgba(109,94,252,.22);color:var(--text)}
+.fm-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;flex:none}
+.fm-ic svg{width:20px;height:20px}
+.fm-tx{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.fm-tx small{font-size:11px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.fm-tx b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.foot-addr{margin-top:14px!important;font-size:13px;color:var(--mut)}
+.foot-addr:before{content:"📍 "}
+.ctc-soc .soc-row{margin-top:10px}
+.ctc-soc .soc{width:44px;height:44px}
+.soc svg{stroke:none}
+.mail-pill,.mail-pill:hover{color:var(--text)!important}
+.mail-pill .fm-tx b{color:var(--text)}
+.mail-pill .fm-ic{color:#fff}
+
+.ctc-cta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 8px}
+.ctc-cta a{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;text-decoration:none;color:#fff!important;transition:transform .15s,box-shadow .15s}
+.ctc-cta a:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.ctc-cta .btn-wa{background:#0f7a40}
+.ctc-cta .btn-mail{background:linear-gradient(135deg,var(--a),#3f8fe0)}
+.ctc-cta svg{width:34px;height:34px;flex:none;stroke:none}
+.ctc-cta .ic{display:grid;place-items:center;width:34px;height:34px;flex:none}
+.ctc-cta .ic svg{width:30px;height:30px;stroke:currentColor}
+.ctc-cta span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.ctc-cta small{font-size:12px;opacity:.9;text-transform:uppercase;letter-spacing:.05em}
+.ctc-cta b{font-size:17px;overflow-wrap:anywhere}
+@media(max-width:700px){.ctc-cta{grid-template-columns:1fr}}
