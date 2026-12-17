@@ -5,8 +5,8 @@
   /* Social profiles: paste a page URL and its coloured icon appears in the footer and on the Contact page. Empty = hidden. */
   var SOCIAL = {
     linkedin: 'https://www.linkedin.com/company/rozgaarkhabar',
-    facebook: '',
-    instagram: ''
+    facebook: 'https://www.facebook.com/',   /* TODO: replace with the Rozgaar Khabar page URL */
+    instagram: 'https://www.instagram.com/'  /* TODO: replace with the Rozgaar Khabar profile URL */
   };
   var ADDRESS = 'Noida, Uttar Pradesh, India';
   var ISSUES = 'https://github.com/VP171097/sarkari-success/issues';
@@ -85,7 +85,7 @@
       '<div class="wrap foot-grid">'+
         '<div class="foot-brand"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
           '<p>A free, fast and independent place to follow government job notifications, results, admit cards, answer keys and schemes — all in one clean feed.</p>'+
-          (home?'<p class="small">Last synced: <b id="synced">—</b></p>':'')+socialHTML()+mail+'<p class="foot-addr">'+ADDRESS+'</p></div>'+
+          (home?'<p class="small">Last synced: <b id="synced">—</b></p>':'')+socialHTML()+'<p class="foot-addr">'+ADDRESS+'</p>'+(mail?'<div class="foot-mailrow">'+mail+'</div>':'')+'</div>'+
         '<nav><div class="fh">Explore</div>'+ a(home?'#cat-all':'index.html','Home')+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
         '<nav><div class="fh">More</div>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+ a('browse/','Browse all')+ a('blog/','Blog')+'</nav>'+
         '<nav><div class="fh">Company</div>'+ a('about.html','About us')+ a('contact.html','Contact')+ a('disclaimer.html','Disclaimer')+'</nav>'+

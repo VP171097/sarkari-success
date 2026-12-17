@@ -490,3 +490,14 @@ footer a.foot-mail:hover,.mail-pill:hover{transform:translateY(-2px);border-colo
 .ctc-cta small{font-size:12px;opacity:.9;text-transform:uppercase;letter-spacing:.05em}
 .ctc-cta b{font-size:17px;overflow-wrap:anywhere}
 @media(max-width:700px){.ctc-cta{grid-template-columns:1fr}}
+
+/* footer email: right-aligned, two lines below the text, animated */
+.foot-brand{display:flex;flex-direction:column}
+.foot-mailrow{display:flex;justify-content:flex-end;margin-top:28px;max-width:360px}
+footer a.foot-mail{margin-top:0;position:relative;animation:fmGlow 2.6s ease-in-out infinite}
+footer a.foot-mail .fm-ic{animation:fmWiggle 3.2s ease-in-out infinite;transform-origin:50% 60%}
+footer a.foot-mail:hover .fm-ic{animation-duration:.8s}
+@keyframes fmGlow{0%,100%{box-shadow:0 0 0 0 rgba(109,94,252,.45)}60%{box-shadow:0 0 0 10px rgba(109,94,252,0)}}
+@keyframes fmWiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg) scale(1.08)}82%{transform:rotate(12deg) scale(1.08)}88%{transform:rotate(-8deg)}94%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){footer a.foot-mail,footer a.foot-mail .fm-ic{animation:none}}
+@media(max-width:900px){.foot-mailrow{max-width:none}}
