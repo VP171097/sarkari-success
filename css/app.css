@@ -525,3 +525,10 @@ footer a.foot-mail:hover .fm-ic{animation-duration:.8s}
 @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
 @keyframes glSpin{0%,100%{transform:scale(1)}40%{transform:scale(1.3) rotate(-8deg)}70%{transform:scale(.95)}}
 @media(max-width:760px){.filters{min-width:0;max-width:100%;width:100%}}
+/* post details: centred popup instead of a side drawer */
+.drawer{top:50%;left:50%;right:auto;bottom:auto;width:min(1000px,94vw);height:min(92vh,92dvh);border:1px solid var(--line);border-radius:20px;overflow:hidden;transform:translate(-50%,-46%) scale(.96);opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .3s;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.drawer.open{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible;pointer-events:auto;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s}
+.scrim{background:rgba(5,6,15,.68);backdrop-filter:blur(5px);cursor:pointer}
+.d-head{flex-direction:row-reverse;position:sticky;top:0;z-index:2}
+#dClose{width:42px;height:42px;border-radius:50%}
+@media(max-width:760px){.drawer{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0;top:0;left:0;transform:translateY(3%) scale(.98)}.drawer.open{transform:none}}
