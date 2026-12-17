@@ -15,7 +15,6 @@
   var SECS = [['jobs','Latest Jobs'],['results','Results'],['admit','Admit Cards'],['answer','Answer Keys'],['admission','Admissions'],['syllabus','Syllabus'],['yojna','Sarkari Yojana'],['upcoming','Upcoming']];
   var MORE = [['archive','Archive'],['saved','Saved']];
   var INFO = [['about.html','About us'],['contact.html','Contact'],['disclaimer.html','Disclaimer'],['privacy.html','Privacy Policy'],['terms.html','Terms & Conditions']];
-  var CREDIT = 'Inspired by <b>rojgarresult.com</b> (formerly known as sarkariresult.com)';
   var ICON = {
     menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
@@ -42,7 +41,6 @@
     '<aside class="menu-panel" id="menuPanel" role="dialog" aria-modal="true" aria-label="Site menu">'+
       '<div class="menu-head"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
       '<button class="icon-btn" id="menuClose" aria-label="Close menu">'+ICON.close+'</button></div>'+
-      '<p class="credit-note">'+CREDIT+'</p>'+
       '<nav class="menu-sec"><div class="fh">Browse</div>'+ a(home?'#cat-all':'index.html','Home','m-link')+ a('blog/','Blog','m-link')+
         SECS.map(function(s){ return a(cat(s[0]),s[1],'m-link'); }).join('')+
         MORE.map(function(s){ return a(cat(s[0]),s[1],'m-link'); }).join('')+'</nav>'+
