@@ -313,7 +313,7 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .page th,.page td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}.page th{color:var(--mut);font-weight:600}
 .page code{background:var(--panel2);padding:1px 6px;border-radius:6px;font-size:.9em}
 .cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
-.cards2 div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cards2>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
 .cards2 h3{margin:0 0 6px}.cards2 p{margin:0;font-size:14px}
 @media(max-width:600px){.page .toc ol{columns:1}}
 
@@ -456,3 +456,71 @@ footer{margin-top:50px;padding:0;background:color-mix(in srgb,var(--panel) 70%,t
 .page .bbody .dtw{overflow-x:auto}
 .page .bbody table.dt{min-width:520px}
 .page .bbody table.dt th,.page .bbody table.dt td{font-size:14px}
+
+/* footer: contact pill, social icons, address */
+.soc-row{display:flex;gap:10px;margin-top:16px}
+.soc{display:inline-flex;width:38px;height:38px;border-radius:10px;transition:transform .15s,box-shadow .15s}
+.soc svg{width:100%;height:100%;display:block;border-radius:10px}
+.soc:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+footer a.foot-mail,.mail-pill{display:inline-flex;align-items:center;gap:12px;margin-top:16px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--text);opacity:1;transition:transform .15s,border-color .15s,box-shadow .15s}
+footer a.foot-mail:hover,.mail-pill:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:0 10px 24px rgba(109,94,252,.22);color:var(--text)}
+.fm-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;flex:none}
+.fm-ic svg{width:20px;height:20px}
+.fm-tx{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.fm-tx small{font-size:11px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.fm-tx b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.foot-addr{margin-top:14px!important;font-size:13px;color:var(--mut)}
+.foot-addr:before{content:"📍 "}
+.ctc-soc .soc-row{margin-top:10px}
+.ctc-soc .soc{width:44px;height:44px}
+.soc svg{stroke:none}
+.mail-pill,.mail-pill:hover{color:var(--text)!important}
+.mail-pill .fm-tx b{color:var(--text)}
+.mail-pill .fm-ic{color:#fff}
+
+.ctc-cta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 8px}
+.ctc-cta a{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;text-decoration:none;color:#fff!important;transition:transform .15s,box-shadow .15s}
+.ctc-cta a:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.ctc-cta .btn-wa{background:#0f7a40}
+.ctc-cta .btn-mail{background:linear-gradient(135deg,var(--a),#3f8fe0)}
+.ctc-cta svg{width:34px;height:34px;flex:none;stroke:none}
+.ctc-cta .ic{display:grid;place-items:center;width:34px;height:34px;flex:none}
+.ctc-cta .ic svg{width:30px;height:30px;stroke:currentColor}
+.ctc-cta span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.ctc-cta small{font-size:12px;opacity:.9;text-transform:uppercase;letter-spacing:.05em}
+.ctc-cta b{font-size:17px;overflow-wrap:anywhere}
+@media(max-width:700px){.ctc-cta{grid-template-columns:1fr}}
+
+/* footer email: right-aligned, two lines below the text, animated */
+.foot-brand{display:flex;flex-direction:column}
+.foot-mailrow{display:flex;justify-content:flex-end;margin-top:28px;max-width:360px}
+footer a.foot-mail{margin-top:0;position:relative;animation:fmGlow 2.6s ease-in-out infinite}
+footer a.foot-mail .fm-ic{animation:fmWiggle 3.2s ease-in-out infinite;transform-origin:50% 60%}
+footer a.foot-mail:hover .fm-ic{animation-duration:.8s}
+@keyframes fmGlow{0%,100%{box-shadow:0 0 0 0 rgba(109,94,252,.45)}60%{box-shadow:0 0 0 10px rgba(109,94,252,0)}}
+@keyframes fmWiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg) scale(1.08)}82%{transform:rotate(12deg) scale(1.08)}88%{transform:rotate(-8deg)}94%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){footer a.foot-mail,footer a.foot-mail .fm-ic{animation:none}}
+@media(max-width:900px){.foot-mailrow{max-width:none}}
+
+/* v3: bright custom icons, animated; email under Legal */
+.foot-grid{grid-template-columns:1.5fr repeat(3,1fr) 1.35fr}
+.foot-mailrow{display:none}
+.foot-grid nav a.foot-mail{align-self:flex-start;margin-top:14px;gap:9px;padding:8px 12px 8px 8px;max-width:100%}
+.foot-grid nav a.foot-mail .fm-ic{width:34px;height:34px;background:linear-gradient(135deg,#8b7dff,#22d3ee)}
+.foot-grid nav a.foot-mail .fm-tx b{font-size:12.5px;font-weight:600;color:var(--text)}
+.foot-grid nav a.foot-mail .fm-tx small{font-size:10px}
+.foot-grid nav a.foot-mail,.foot-grid nav a.foot-mail:hover{opacity:1;color:var(--text)}
+.foot-grid nav a.foot-mail::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:fmShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes fmShine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.soc{position:relative;overflow:hidden;animation:socFloat 3.2s ease-in-out infinite}
+.soc:nth-child(2){animation-delay:.4s}.soc:nth-child(3){animation-delay:.8s}
+.soc::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);background-size:250% 100%;animation:fmShine 4s ease-in-out infinite;pointer-events:none}
+.soc .gl{transform-origin:12px 12px;animation:glPulse 3.2s ease-in-out infinite}
+.soc:hover{animation-play-state:paused;transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+.soc:hover .gl{animation:glSpin .8s ease}
+@keyframes socFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes glPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes glSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.soc,.soc .gl,.soc::after,.foot-grid nav a.foot-mail::after{animation:none}}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@keyframes glSpin{0%,100%{transform:scale(1)}40%{transform:scale(1.3) rotate(-8deg)}70%{transform:scale(.95)}}

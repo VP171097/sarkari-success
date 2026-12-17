@@ -2,6 +2,13 @@
 (function(){
   /* Optional: set a public contact e-mail here and it appears on the Contact page and in the footer. */
   var CONTACT_EMAIL = 'contact@rozgaarkhabar.in';
+  /* Social profiles: paste a page URL and its coloured icon appears in the footer and on the Contact page. Empty = hidden. */
+  var SOCIAL = {
+    linkedin: 'https://www.linkedin.com/company/rozgaar-khabar',
+    facebook: 'https://www.facebook.com/',   /* TODO: replace with the Rozgaar Khabar page URL */
+    instagram: 'https://www.instagram.com/'  /* TODO: replace with the Rozgaar Khabar profile URL */
+  };
+  var ADDRESS = 'Noida, Uttar Pradesh, India';
   var ISSUES = 'https://github.com/VP171097/sarkari-success/issues';
   var home = document.body.dataset.page === 'home';
   var YEAR = new Date().getFullYear();
@@ -54,19 +61,35 @@
   var tb = document.getElementById('themeBtn');
   if (tb && !home) tb.onclick = document.getElementById('menuTheme').onclick;
 
+  var SOCIAL_ICON = {
+    linkedin: ['LinkedIn','<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cb5ff"/><stop offset="1" stop-color="#1d7fe0"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#sgL)"/><g class="gl" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7.2" r="1.3" fill="#fff" stroke="none"/><path d="M7 10.5V17M11.2 17v-6.5M11.2 13.3c0-1.7 1-2.8 2.6-2.8s2.4 1.1 2.4 2.8V17"/></g></svg>'],
+    facebook: ['Facebook','<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa9ff"/><stop offset="1" stop-color="#2a6df0"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#sgF)"/><g class="gl" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 5.8h-1.5a2.4 2.4 0 0 0-2.4 2.4V18M8.3 11.2h6.2"/></g></svg>'],
+    instagram: ['Instagram','<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sgI" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#sgI)"/><g class="gl" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4"/><circle cx="12" cy="12" r="3.1"/><circle cx="16.1" cy="7.9" r=".6" fill="#fff"/></g></svg>']
+  };
+  function socialHTML(){
+    var h='';
+    Object.keys(SOCIAL).forEach(function(k){
+      if(!SOCIAL[k]) return;
+      var i=SOCIAL_ICON[k];
+      h+='<a class="soc soc-'+k+'" href="'+SOCIAL[k]+'" target="_blank" rel="noopener me" aria-label="Rozgaar Khabar on '+i[0]+'" title="'+i[0]+'">'+i[1]+'</a>';
+    });
+    return h ? '<div class="soc-row">'+h+'</div>' : '';
+  }
+  var MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm0 1.5V8l8 5 8-5v-.5M4 17l5.5-5.5M20 17l-5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* ---------- footer ---------- */
   var f = document.getElementById('site-footer');
   if (f) {
-    var contact = CONTACT_EMAIL ? '<a href="mailto:'+CONTACT_EMAIL+'">'+CONTACT_EMAIL+'</a>' : a(ISSUES,'Report an issue on GitHub').replace('<a ','<a target="_blank" rel="noopener" ');
+    var contact = a(ISSUES,'Report an issue on GitHub').replace('<a ','<a target="_blank" rel="noopener" ');
+    var mail = CONTACT_EMAIL ? '<a class="foot-mail" href="mailto:'+CONTACT_EMAIL+'"><span class="fm-ic">'+MAIL_ICON+'</span><span class="fm-tx"><small>Write to us</small><b>'+CONTACT_EMAIL+'</b></span></a>' : '';
     f.innerHTML =
       '<div class="wrap foot-grid">'+
         '<div class="foot-brand"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
           '<p>A free, fast and independent place to follow government job notifications, results, admit cards, answer keys and schemes — all in one clean feed.</p>'+
-          (home?'<p class="small">Last synced: <b id="synced">—</b></p>':'')+'</div>'+
+          (home?'<p class="small">Last synced: <b id="synced">—</b></p>':'')+socialHTML()+'<p class="foot-addr">'+ADDRESS+'</p>'+'</div>'+
         '<nav><div class="fh">Explore</div>'+ a(home?'#cat-all':'index.html','Home')+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
         '<nav><div class="fh">More</div>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+ a('browse/','Browse all')+ a('blog/','Blog')+'</nav>'+
         '<nav><div class="fh">Company</div>'+ a('about.html','About us')+ a('contact.html','Contact')+ a('disclaimer.html','Disclaimer')+'</nav>'+
-        '<nav><div class="fh">Legal</div>'+ a('privacy.html','Privacy Policy')+ a('terms.html','Terms &amp; Conditions')+ '<span class="foot-contact">'+contact+'</span></nav>'+
+        '<nav><div class="fh">Legal</div>'+ a('privacy.html','Privacy Policy')+ a('terms.html','Terms &amp; Conditions')+ '<span class="foot-contact">'+contact+'</span>'+mail+'</nav>'+
       '</div>'+
       '<div class="wrap foot-bar"><span>© '+YEAR+' Rozgaar Khabar. All rights reserved.</span>'+
         '<span>Independent website — not affiliated with, endorsed by or connected to any government department, commission or recruiting body.</span></div>';
@@ -83,5 +106,5 @@
     wa.classList.add('wa-hide');
     clearTimeout(waT); waT = setTimeout(function(){ wa.classList.remove('wa-hide'); }, 600);
   }, {passive:true});
-  window.SS_CONTACT = {email:CONTACT_EMAIL, issues:ISSUES};
+  window.SS_CONTACT = {email:CONTACT_EMAIL, issues:ISSUES, address:ADDRESS, social:socialHTML(), mailIcon:MAIL_ICON};
 })();
