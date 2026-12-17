@@ -55,17 +55,29 @@ const ago = iso => { const s=(Date.now()-new Date(iso))/1e3; if(s<60)return'just
 const isToday = iso => new Date(iso).toDateString()===new Date().toDateString();
 const isNew = iso => Date.now()-new Date(iso) < 864e5;
 const toast = (msg,fn) => { const t=$('#toast'); t.textContent=msg; t.classList.add('on'); t.onclick=()=>{fn&&fn();t.classList.remove('on')}; clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),6000) };
-const persist = () => { localStorage.setItem('ss-saved',JSON.stringify([...st.saved])); $('#savedCount').textContent=st.saved.size };
+const persist = () => { localStorage.setItem('ss-saved',JSON.stringify([...st.saved])); $('#savedCount').textContent=st.saved.size; $('#savedBtn').setAttribute('aria-label',st.saved.size+' saved posts') };
 
 /* ---------- data ---------- */
+/* home.json is the light list (details stripped); older deployments only have index.json */
+async function fetchData(cache,q){
+  for(const f of ['data/home.json','data/index.json']){
+    try{ const r=await fetch(f+q,{cache}); if(r.ok){ st.light=f.includes('home'); return await r.json(); } }catch{}
+  }
+  throw new Error('data unavailable');
+}
+let detP=null;
+function getDetails(id){
+  if(!st.light) return Promise.resolve((st.data.posts[id]||{}).d);
+  detP = detP || fetch('data/details.json?'+encodeURIComponent(st.data.updated),{cache:'force-cache'}).then(r=>r.json()).catch(()=>{detP=null;return null});
+  return detP.then(m=>m&&m[id]);
+}
 async function load() {
   $('#grid').innerHTML = '<div class="skeleton"></div>'.repeat(6);
-  const r = await fetch('data/index.json?'+(Date.now()/3e5|0),{cache:'no-cache'});
-  st.data = await r.json();
+  st.data = await fetchData('no-cache','?'+(Date.now()/3e5|0));
   setLive('ok','Synced '+ago(st.data.updated));
   $('#synced').textContent = new Date(st.data.updated).toLocaleString('en-IN');
   init();
-  liveRefresh(); setInterval(liveRefresh, 5*60e3);
+  setInterval(liveRefresh, 5*60e3);
   document.addEventListener('visibilitychange',()=>!document.hidden&&liveRefresh());
 }
 function setLive(c,t){ $('#live').className='live '+c; $('#liveText').textContent=t }
@@ -74,13 +86,11 @@ function setLive(c,t){ $('#live').className='live '+c; $('#liveText').textConten
    Nothing is fetched from anywhere else, so every post always shows complete information. */
 async function liveRefresh() {
   try {
-    const r = await fetch('data/index.json?'+Date.now(),{cache:'no-store'});
-    if(!r.ok) throw 0;
-    const nd = await r.json();
+    const nd = await fetchData('no-store','?'+Date.now());
     if(nd.updated===st.data.updated){ setLive('ok','Synced '+ago(st.data.updated)); return; }
     const before = new Set(Object.keys(st.data.posts));
     const added = Object.keys(nd.posts).filter(i=>!before.has(i)).length;
-    st.data = nd;
+    st.data = nd; detP = null;
     $('#synced').textContent = new Date(nd.updated).toLocaleString('en-IN');
     setLive('ok','Synced '+ago(nd.updated));
     renderAll();
@@ -284,7 +294,7 @@ function dTables(ts){
   if(!Array.isArray(ts)||!ts.length) return '';
   return ts.map(t=>`<section class="dsec"><h4>📋 ${esc(t.t||t.h[0])}</h4><div class="dtw"><table class="dt"><thead><tr>${t.h.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map((c,i)=>`<td${/^[\d,.\s-]+$/.test(c)&&c?' class="n"':c.length>40?' class="tx"':''} data-l="${esc(t.h[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('');
 }
-function openPost(id){
+async function openPost(id){
   const p=st.data.posts[id]; if(!p) return; st.cur=id;
   if(!st.seen.has(id)){st.seen.add(id);localStorage.setItem('ss-seen',JSON.stringify([...st.seen].slice(-600)));document.querySelectorAll(`.card[data-id="${id}"]`).forEach(c=>c.classList.add('seen'))}
   $('#dSave').style.color=st.saved.has(id)?'var(--c)':'';
@@ -294,7 +304,9 @@ function openPost(id){
     <div class="art" id="art"></div>`;
   $('#drawer').classList.add('open'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   history.replaceState(null,'','#post-'+id);
-  const d=p.d||{};
+  $('#art').innerHTML='<div class="skeleton" style="height:140px"></div>';
+  const d=(await getDetails(id))||p.d||{};
+  if(st.cur!==id) return;
   const list=(title,rows,ico)=>Array.isArray(rows)&&rows.length?`<section class="dsec"><h4>${ico} ${title}</h4><dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`:'';
   const srcOk=u=>!/rojgarresult/i.test(u)||/\/wp-content\/uploads\//i.test(u);
   const isUrl=u=>/^https?:\/\//.test(u)&&srcOk(u);

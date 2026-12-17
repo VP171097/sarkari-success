@@ -16,7 +16,9 @@
 <!--GSC-->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"__SITE__/#site","url":"__SITE__/","name":"Rozgaar Khabar","description":"Latest government jobs, results, admit cards, answer keys and schemes in India.","inLanguage":"en-IN"},{"@type":"Organization","@id":"__SITE__/#org","name":"Rozgaar Khabar","url":"__SITE__/","logo":"__SITE__/icon-512.png"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/app.css">
 <meta name="theme-color" content="#0a0b14">
 <link rel="manifest" href="manifest.webmanifest">
@@ -36,7 +38,7 @@
     <div class="actions">
       <button class="icon-btn install" id="installBtn" hidden aria-label="Install app"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Install</b></button>
       <span class="live" id="live" title="Live status"><i></i><span id="liveText">Loading</span></span>
-      <button class="icon-btn" id="savedBtn" aria-label="Saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><b id="savedCount">0</b></button>
+      <button class="icon-btn" id="savedBtn" aria-label="0 saved posts"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><b id="savedCount">0</b></button>
       <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
       <span id="menuSlot"></span>
     </div>
@@ -45,7 +47,7 @@
 
 <main>
   <section class="hero wrap">
-    <p class="eyebrow reveal tag-anim" aria-label="India's Government Job Tracker · Auto-Updated"><i class="pulse-dot" aria-hidden="true"></i><span aria-hidden="true" style="--i:0">India's</span> <span class="shine" aria-hidden="true" style="--i:1">Government Job</span> <span aria-hidden="true" style="--i:2">Tracker</span> <span class="sep" aria-hidden="true" style="--i:3">·</span> <span class="auto" aria-hidden="true" style="--i:4">Auto-Updated</span></p>
+    <p class="eyebrow reveal tag-anim"><i class="pulse-dot" aria-hidden="true"></i><span style="--i:0">India's</span> <span class="shine" style="--i:1">Government Job</span> <span style="--i:2">Tracker</span> <span class="sep" style="--i:3">·</span> <span class="auto" style="--i:4">Auto-Updated</span></p>
     <h1 class="reveal">Every <span class="grad">sarkari update</span>,<br>the moment it drops.</h1>
     <p class="sub reveal">Jobs, results, admit cards, answer keys and more — refreshed automatically every few minutes.</p>
     <form class="hero-search reveal" id="heroForm" autocomplete="off">
@@ -62,7 +64,7 @@
 
   <section class="wrap board">
     <div class="toolbar" id="toolbar">
-      <div class="chips" id="chips" role="tablist"></div>
+      <div class="chips" id="chips"></div>
       <div class="filters">
         <select id="agSel" aria-label="Filter by agency"></select>
         <label class="toggle"><input type="checkbox" id="fToday"><span>Today only</span></label>

@@ -36,11 +36,11 @@
       '<div class="menu-head"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
       '<button class="icon-btn" id="menuClose" aria-label="Close menu">'+ICON.close+'</button></div>'+
       '<p class="credit-note">'+CREDIT+'</p>'+
-      '<nav class="menu-sec"><h6>Browse</h6>'+ a(home?'#cat-all':'index.html','Home','m-link')+
+      '<nav class="menu-sec"><div class="fh">Browse</div>'+ a(home?'#cat-all':'index.html','Home','m-link')+
         SECS.map(function(s){ return a(cat(s[0]),s[1],'m-link'); }).join('')+
         MORE.map(function(s){ return a(cat(s[0]),s[1],'m-link'); }).join('')+'</nav>'+
-      '<nav class="menu-sec"><h6>Information</h6>'+ INFO.map(function(i){ return a(i[0],i[1],'m-link'); }).join('')+'</nav>'+
-      '<div class="menu-sec"><h6>Appearance</h6><button class="m-link m-theme" id="menuTheme" type="button">'+ICON.theme+'<span>Switch light / dark theme</span></button></div>'+
+      '<nav class="menu-sec"><div class="fh">Information</div>'+ INFO.map(function(i){ return a(i[0],i[1],'m-link'); }).join('')+'</nav>'+
+      '<div class="menu-sec"><div class="fh">Appearance</div><button class="m-link m-theme" id="menuTheme" type="button">'+ICON.theme+'<span>Switch light / dark theme</span></button></div>'+
     '</aside>';
   document.body.appendChild(ov);
   var btn = document.getElementById('menuBtn'), lastFocus;
@@ -63,10 +63,10 @@
         '<div class="foot-brand"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
           '<p>A free, fast and independent place to follow government job notifications, results, admit cards, answer keys and schemes — all in one clean feed.</p>'+
           '<p class="small">Last synced: <b id="synced">—</b></p></div>'+
-        '<nav><h6>Explore</h6>'+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
-        '<nav><h6>More</h6>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+ a('browse/','Browse all')+'</nav>'+
-        '<nav><h6>Company</h6>'+ a('about.html','About us')+ a('contact.html','Contact')+ a('disclaimer.html','Disclaimer')+'</nav>'+
-        '<nav><h6>Legal</h6>'+ a('privacy.html','Privacy Policy')+ a('terms.html','Terms &amp; Conditions')+ '<span class="foot-contact">'+contact+'</span></nav>'+
+        '<nav><div class="fh">Explore</div>'+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
+        '<nav><div class="fh">More</div>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+ a('browse/','Browse all')+'</nav>'+
+        '<nav><div class="fh">Company</div>'+ a('about.html','About us')+ a('contact.html','Contact')+ a('disclaimer.html','Disclaimer')+'</nav>'+
+        '<nav><div class="fh">Legal</div>'+ a('privacy.html','Privacy Policy')+ a('terms.html','Terms &amp; Conditions')+ '<span class="foot-contact">'+contact+'</span></nav>'+
       '</div>'+
       '<div class="wrap foot-bar"><span>© '+YEAR+' Rozgaar Khabar. All rights reserved.</span>'+
         '<span>Independent website — not affiliated with, endorsed by or connected to any government department, commission or recruiting body.</span></div>';
