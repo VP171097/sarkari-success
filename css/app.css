@@ -501,3 +501,25 @@ footer a.foot-mail:hover .fm-ic{animation-duration:.8s}
 @keyframes fmWiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg) scale(1.08)}82%{transform:rotate(12deg) scale(1.08)}88%{transform:rotate(-8deg)}94%{transform:rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){footer a.foot-mail,footer a.foot-mail .fm-ic{animation:none}}
 @media(max-width:900px){.foot-mailrow{max-width:none}}
+
+/* v3: bright custom icons, animated; email under Legal */
+.foot-grid{grid-template-columns:1.5fr repeat(3,1fr) 1.35fr}
+.foot-mailrow{display:none}
+.foot-grid nav a.foot-mail{align-self:flex-start;margin-top:14px;gap:9px;padding:8px 12px 8px 8px;max-width:100%}
+.foot-grid nav a.foot-mail .fm-ic{width:34px;height:34px;background:linear-gradient(135deg,#8b7dff,#22d3ee)}
+.foot-grid nav a.foot-mail .fm-tx b{font-size:12.5px;font-weight:600;color:var(--text)}
+.foot-grid nav a.foot-mail .fm-tx small{font-size:10px}
+.foot-grid nav a.foot-mail,.foot-grid nav a.foot-mail:hover{opacity:1;color:var(--text)}
+.foot-grid nav a.foot-mail::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:fmShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes fmShine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.soc{position:relative;overflow:hidden;animation:socFloat 3.2s ease-in-out infinite}
+.soc:nth-child(2){animation-delay:.4s}.soc:nth-child(3){animation-delay:.8s}
+.soc::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);background-size:250% 100%;animation:fmShine 4s ease-in-out infinite;pointer-events:none}
+.soc .gl{transform-origin:12px 12px;animation:glPulse 3.2s ease-in-out infinite}
+.soc:hover{animation-play-state:paused;transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+.soc:hover .gl{animation:glSpin .8s ease}
+@keyframes socFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes glPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes glSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.soc,.soc .gl,.soc::after,.foot-grid nav a.foot-mail::after{animation:none}}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}

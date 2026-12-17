@@ -62,9 +62,9 @@
   if (tb && !home) tb.onclick = document.getElementById('menuTheme').onclick;
 
   var SOCIAL_ICON = {
-    linkedin: ['LinkedIn','<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.6H4.6V19h2.5V9.6zM5.85 5.2a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM19.4 13.6c0-2.5-1.3-4.2-3.5-4.2-1.2 0-2 .6-2.4 1.2V9.6H11V19h2.5v-5c0-1.3.6-2.1 1.7-2.1 1 0 1.6.7 1.6 2.1V19h2.6v-5.4z"/></svg>'],
-    facebook: ['Facebook','<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#1877F2"/><path fill="#fff" d="M16.3 24v-8.9h3l.5-3.6h-3.5V9.3c0-1 .3-1.7 1.8-1.7h1.9V4.4c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.600v2.600h-3v3.600h3V24h3.500z"/></svg>'],
-    instagram: ['Instagram','<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.2" cy="7.8" r="1" fill="#fff"/></svg>']
+    linkedin: ['LinkedIn','<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#sgL)"/><g class="gl" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="1.9" fill="#fff" stroke="none"/><circle cx="17" cy="7" r="1.9" fill="#fff" stroke="none"/><circle cx="17" cy="17" r="1.9" fill="#fff" stroke="none"/><path d="M8.7 11.2l6.6-3.4M8.7 12.8l6.6 3.4"/></g></svg>'],
+    facebook: ['Facebook','<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#sgF)"/><g class="gl" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7.5a2.5 2.5 0 0 1 2.5-2.5h8a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-4.2L8 19.5V16a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M9.3 11.6c.8 1 1.9 1.4 2.7 1.4s1.9-.4 2.7-1.4"/></g></svg>'],
+    instagram: ['Instagram','<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sgI" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#sgI)"/><g class="gl" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.5A2.5 2.5 0 0 1 7.5 7h1l1-1.5h5l1 1.5h1A2.5 2.5 0 0 1 19 9.5v6a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 15.5z"/><circle cx="12" cy="12.5" r="2.6"/></g></svg>']
   };
   function socialHTML(){
     var h='';
@@ -85,11 +85,11 @@
       '<div class="wrap foot-grid">'+
         '<div class="foot-brand"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
           '<p>A free, fast and independent place to follow government job notifications, results, admit cards, answer keys and schemes — all in one clean feed.</p>'+
-          (home?'<p class="small">Last synced: <b id="synced">—</b></p>':'')+socialHTML()+'<p class="foot-addr">'+ADDRESS+'</p>'+(mail?'<div class="foot-mailrow">'+mail+'</div>':'')+'</div>'+
+          (home?'<p class="small">Last synced: <b id="synced">—</b></p>':'')+socialHTML()+'<p class="foot-addr">'+ADDRESS+'</p>'+'</div>'+
         '<nav><div class="fh">Explore</div>'+ a(home?'#cat-all':'index.html','Home')+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
         '<nav><div class="fh">More</div>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+ a('browse/','Browse all')+ a('blog/','Blog')+'</nav>'+
         '<nav><div class="fh">Company</div>'+ a('about.html','About us')+ a('contact.html','Contact')+ a('disclaimer.html','Disclaimer')+'</nav>'+
-        '<nav><div class="fh">Legal</div>'+ a('privacy.html','Privacy Policy')+ a('terms.html','Terms &amp; Conditions')+ '<span class="foot-contact">'+contact+'</span></nav>'+
+        '<nav><div class="fh">Legal</div>'+ a('privacy.html','Privacy Policy')+ a('terms.html','Terms &amp; Conditions')+ '<span class="foot-contact">'+contact+'</span>'+mail+'</nav>'+
       '</div>'+
       '<div class="wrap foot-bar"><span>© '+YEAR+' Rozgaar Khabar. All rights reserved.</span>'+
         '<span>Independent website — not affiliated with, endorsed by or connected to any government department, commission or recruiting body.</span></div>';
