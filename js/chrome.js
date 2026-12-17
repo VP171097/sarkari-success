@@ -20,10 +20,10 @@
   /* ---------- inline top nav (desktop) ---------- */
   var nl = document.getElementById('navLinks');
   if (nl) {
-    nl.innerHTML = a(home ? '#cat-all' : 'index.html','Home') + SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('');
+    nl.innerHTML = a(home ? '#cat-all' : 'index.html','Home') + SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('') + a('blog/','Blog');
     nl.setAttribute('aria-label','Primary');
     var here = location.pathname.split('/').pop();
-    nl.querySelectorAll('a').forEach(function(l){ if(!home && l.getAttribute('href')===here) l.classList.add('on'); });
+    nl.querySelectorAll('a').forEach(function(l){ if(!home && (l.getAttribute('href')===here || (l.getAttribute('href')==='blog/' && /\/blog\//.test(location.pathname)))) l.classList.add('on'); });
   }
 
   /* ---------- corner menu button + slide-in panel ---------- */
@@ -36,7 +36,7 @@
       '<div class="menu-head"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
       '<button class="icon-btn" id="menuClose" aria-label="Close menu">'+ICON.close+'</button></div>'+
       '<p class="credit-note">'+CREDIT+'</p>'+
-      '<nav class="menu-sec"><div class="fh">Browse</div>'+ a(home?'#cat-all':'index.html','Home','m-link')+
+      '<nav class="menu-sec"><div class="fh">Browse</div>'+ a(home?'#cat-all':'index.html','Home','m-link')+ a('blog/','Blog','m-link')+
         SECS.map(function(s){ return a(cat(s[0]),s[1],'m-link'); }).join('')+
         MORE.map(function(s){ return a(cat(s[0]),s[1],'m-link'); }).join('')+'</nav>'+
       '<nav class="menu-sec"><div class="fh">Information</div>'+ INFO.map(function(i){ return a(i[0],i[1],'m-link'); }).join('')+'</nav>'+
@@ -63,8 +63,8 @@
         '<div class="foot-brand"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
           '<p>A free, fast and independent place to follow government job notifications, results, admit cards, answer keys and schemes — all in one clean feed.</p>'+
           '<p class="small">Last synced: <b id="synced">—</b></p></div>'+
-        '<nav><div class="fh">Explore</div>'+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
-        '<nav><div class="fh">More</div>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+ a('browse/','Browse all')+'</nav>'+
+        '<nav><div class="fh">Explore</div>'+ a(home?'#cat-all':'index.html','Home')+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
+        '<nav><div class="fh">More</div>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+ a('browse/','Browse all')+ a('blog/','Blog')+'</nav>'+
         '<nav><div class="fh">Company</div>'+ a('about.html','About us')+ a('contact.html','Contact')+ a('disclaimer.html','Disclaimer')+'</nav>'+
         '<nav><div class="fh">Legal</div>'+ a('privacy.html','Privacy Policy')+ a('terms.html','Terms &amp; Conditions')+ '<span class="foot-contact">'+contact+'</span></nav>'+
       '</div>'+
