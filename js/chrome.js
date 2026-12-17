@@ -1,7 +1,7 @@
 /* Shared site chrome: top navigation, corner menu and footer (used by every page). */
 (function(){
   /* Optional: set a public contact e-mail here and it appears on the Contact page and in the footer. */
-  var CONTACT_EMAIL = '';
+  var CONTACT_EMAIL = 'contact@rozgaarkhabar.in';
   var ISSUES = 'https://github.com/VP171097/sarkari-success/issues';
   var home = document.body.dataset.page === 'home';
   var YEAR = new Date().getFullYear();
