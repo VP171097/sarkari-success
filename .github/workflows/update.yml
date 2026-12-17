@@ -66,6 +66,14 @@ jobs:
           mkdir _site && cp -r index.html 404.html og.png about.html contact.html disclaimer.html privacy.html terms.html robots.txt css js data manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png _site/ && { cp google*.html _site/ 2>/dev/null || true; } && touch _site/.nojekyll
       - name: SEO build (post pages, landing pages, sitemap, robots)
         run: python scripts/build_seo.py _site
+      - name: Build the blog (articles, index, sitemap entries)
+        run: |
+          # the live site only gets the blog once it exists on main (Dev's blog is previewed under /dev/)
+          if [ -f scripts/build_blog.py ] && [ -d blog/src ]; then python scripts/build_blog.py _site; else echo "no blog on main yet"; fi
+      - name: Split data for a light home page (home.json + details.json)
+        run: |
+          S=scripts/split_data.py; [ -f dev-src/scripts/split_data.py ] && S=dev-src/scripts/split_data.py
+          if [ -f "$S" ]; then python "$S" _site || echo "::warning::data split failed - the site falls back to index.json"; fi
       - name: Validate SEO output (blocks the deploy on hard errors; the last good site stays live)
         run: |
           # use the newest validator when Dev carries one, so a Dev push is not judged by older rules than its own
@@ -91,7 +99,9 @@ jobs:
           else echo "::warning::Dev fetch failed - using main's data for the preview"; rm -rf dev-src/data && cp -r data dev-src/data; fi
           cp -r dev-src/data _site/dev/data
           python dev-src/scripts/build_seo.py _site/dev
+          [ -f dev-src/scripts/build_blog.py ] && python dev-src/scripts/build_blog.py _site/dev
           python dev-src/scripts/validate_seo.py _site/dev
+          python dev-src/scripts/split_data.py _site/dev || echo "::warning::data split failed for the preview"
           rm -f _site/dev/sitemap.xml _site/dev/robots.txt _site/dev/ads.txt
           find _site/dev -name '*.html' -exec sed -i '0,/<head>/s//<head><meta name="robots" content="noindex,nofollow">/' {} +
           sed -i 's#<title>#<title>[DEV] #' _site/dev/index.html

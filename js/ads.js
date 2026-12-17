@@ -48,7 +48,7 @@
   function banner(){
     if (document.getElementById('ckBar')) return;
     var b = document.createElement('div'); b.id='ckBar'; b.className='ck-bar'; b.setAttribute('role','dialog'); b.setAttribute('aria-label','Cookie preferences');
-    b.innerHTML = '<p>We use cookies to understand how the site is used and to show ads that keep it free. Choose “Accept” to allow analytics and personalised ads, or “Decline” for essentials and non-personalised ads only. <a href="privacy.html#s4">Learn more</a></p><div><button type="button" id="ckNo">Decline</button><button type="button" id="ckYes" class="pri">Accept</button></div>';
+    b.innerHTML = '<p>We use cookies to understand how the site is used and to show ads that keep it free. Choose “Accept” to allow analytics and personalised ads, or “Decline” for essentials and non-personalised ads only. <a href="privacy.html#s4">Learn more about cookies</a></p><div><button type="button" id="ckNo">Decline</button><button type="button" id="ckYes" class="pri">Accept</button></div>';
     document.body.appendChild(b); requestAnimationFrame(function(){ b.classList.add('on'); });
     function done(v){ setConsent(v); b.classList.remove('on'); setTimeout(function(){ b.remove(); },300); if(v==='yes'){ loadAnalytics(); if(window.adsbygoogle) window.adsbygoogle.requestNonPersonalizedAds=0; } }
     document.getElementById('ckYes').onclick = function(){ done('yes'); };
@@ -61,7 +61,10 @@
     if (consent() === 'yes') loadAnalytics();
     else if (consent() === null && tracking) banner();
     else if (consent() === null && C.adsenseClient) banner();
-    loadAds(); window.ssAds();
+    /* ads script is heavy: load it after the page has settled or on the first interaction */
+    var go=function(){ loadAds(); window.ssAds(); }, once=function(){ ['scroll','pointerdown','keydown'].forEach(function(e){ removeEventListener(e,once); }); go(); };
+    ['scroll','pointerdown','keydown'].forEach(function(e){ addEventListener(e,once,{passive:true,once:true}); });
+    if (document.readyState==='complete') setTimeout(go,3500); else addEventListener('load',function(){ setTimeout(go,3500); });
     var fc = document.querySelector('.foot-contact');
     if (fc) { var a=document.createElement('a'); a.href='#'; a.textContent='Cookie settings'; a.style.display='block'; a.style.marginTop='6px'; a.onclick=function(e){e.preventDefault();banner()}; fc.parentNode.insertBefore(a,fc); }
   }
