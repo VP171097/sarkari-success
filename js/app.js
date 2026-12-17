@@ -302,7 +302,7 @@ async function openPost(id){
   $('#dBody').innerHTML=`<span class="tag" style="--tc:${COLORS[prim(p)]}">${esc(secBy(prim(p)).label)}</span><h2 class="t">${esc(p.title)}</h2>${agencyOf(p)!=='Others'?`<button class="follow ${st.follow.has(agencyOf(p))?'on':''}" data-fa="${esc(agencyOf(p))}">${st.follow.has(agencyOf(p))?'★ Following':'☆ Follow'} ${esc(agencyOf(p))}</button>`:''}
     <div class="facts">${facts.map(f=>`<div class="fact"><small>${f[0]}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
     <div class="art" id="art"></div>`;
-  $('#drawer').classList.add('open'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+  $('#drawer').classList.add('open'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); $('#drawer').inert=false; document.body.style.overflow='hidden';
   history.replaceState(null,'','#post-'+id);
   $('#art').innerHTML='<div class="skeleton" style="height:140px"></div>';
   const d=(await getDetails(id))||p.d||{};
@@ -323,7 +323,7 @@ async function openPost(id){
     + '<div class="ad-slot" data-slot="drawer"></div>';
   window.ssAds&&ssAds($('#art')); window.ssTrack&&ssTrack('view_post',{post_id:id,title:p.title.slice(0,90)});
 }
-function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(location.hash)history.replaceState(null,'',location.pathname+location.search) }
+function closeDrawer(){ st.cur=null; $('#drawer').classList.remove('open'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); $('#drawer').inert=true; document.body.style.overflow=''; if(location.hash)history.replaceState(null,'',location.pathname+location.search) }
 $('#dClose').onclick=closeDrawer; $('#scrim').onclick=closeDrawer;
 $('#dSave').onclick=()=>st.cur&&toggleSave(st.cur);
 $('#dShare').onclick=async()=>{const p=st.data.posts[st.cur];if(!p)return;const u=new URL('p/'+st.cur+'.html',location.href).href;try{navigator.share?await navigator.share({title:p.title,url:u}):(await navigator.clipboard.writeText(u),toast('Link copied'))}catch{}};
