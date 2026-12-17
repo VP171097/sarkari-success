@@ -4,7 +4,7 @@
   var CONTACT_EMAIL = 'contact@rozgaarkhabar.in';
   /* Social profiles: paste a page URL and its coloured icon appears in the footer and on the Contact page. Empty = hidden. */
   var SOCIAL = {
-    linkedin: 'https://www.linkedin.com/company/rozgaarkhabar',
+    linkedin: 'https://www.linkedin.com/company/rozgaar-khabar',
     facebook: 'https://www.facebook.com/',   /* TODO: replace with the Rozgaar Khabar page URL */
     instagram: 'https://www.instagram.com/'  /* TODO: replace with the Rozgaar Khabar profile URL */
   };
