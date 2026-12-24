@@ -99,9 +99,10 @@ async function liveRefresh() {
 }
 function init(){
   const T = st.data.sections.reduce((a,s)=>a+s.total,0);
-  $('#stats').innerHTML = [['all','All posts',T],...st.data.sections.map(s=>[s.key,s.label,s.total])].slice(0,6).map(([k,l,n],i)=>`<div class="stat rv" style="transition-delay:${i*70}ms" data-go="${k}"><b data-n="${n}">0</b><span>${esc(l)}</span></div>`).join('');
+  $('#stats').innerHTML = [['all','All posts',T],...st.data.sections.map(s=>[s.key,s.label,s.total])].slice(0,6).map(([k,l,n],i)=>`<div class="stat rv" role="button" tabindex="0" style="transition-delay:${i*70}ms" data-go="${k}"><b data-n="${n}">0</b><span>${esc(l)}</span></div>`).join('');
   document.querySelectorAll('.stat b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en-IN');p<1&&requestAnimationFrame(f)})(t0)});
-  $('#stats').onclick=e=>{const s=e.target.closest('.stat');if(s){setSec(s.dataset.go);$('#toolbar').scrollIntoView({behavior:'smooth'})}};
+  $('#stats').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const s=e.target.closest('.stat');if(s){e.preventDefault();s.click()}}};
+$('#stats').onclick=e=>{const s=e.target.closest('.stat');if(s){setSec(s.dataset.go);$('#toolbar').scrollIntoView({behavior:'smooth'})}};
   renderAll(); persist(); observeReveal();
 }
 const all = () => Object.values(st.data.posts);
@@ -203,16 +204,16 @@ function visible(){
   const list = st.sec==='foryou' ? forYou() : st.sec==='saved' ? all().filter(p=>st.saved.has(p.id)) : st.sec==='archive' ? all().filter(isExpired) : secPosts(st.sec);
   return filt(list);
 }
-function card(p,i){
+function card(p,i,hideTag){
   const k=prim(p), d=daysLeft(p);
-  const showLD=hasDeadline(p,k)&&p.last_date;
+  const showLD=hasDeadline(p,k)&&p.last_date&&!/^\s*(n\/?a|na|none|nil|-+|—)\s*$/i.test(String(p.last_date));
   const ld=esc(String(p.last_date||'').slice(0,26));
   const dl = !showLD?'':d===null?`<span class="pill">📅 Last date: ${ld}</span>`:d<0?`<span class="pill dead">Closed · ${ld}</span>`:d<=7?`<span class="pill hot">⏳ Last date: ${ld} · ${d===0?'today':d+'d left'}</span>`:`<span class="pill ok">📅 Last date: ${ld}</span>`;
   return `<article class="card${st.seen.has(p.id)?' seen':''}" data-id="${p.id}" style="--tc:${COLORS[k]};animation-delay:${Math.min(i,12)*30}ms">
-    <div class="c-top"><span class="tag">${esc(secBy(k).label)}</span>${agencyOf(p)!=='Others'?`<span class="agtag" data-ag="${esc(agencyOf(p))}">${esc(agencyOf(p))}</span>`:''}${isNew(p.date)?'<span class="new">NEW</span>':''}<span>${ago(p.date)}</span>
-      <button class="save ${st.saved.has(p.id)?'on':''}" data-save="${p.id}" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
+    <div class="c-top">${hideTag===true?'':`<span class="tag">${esc(secBy(k).label)}</span>`}${agencyOf(p)!=='Others'?`<span class="agtag" data-ag="${esc(agencyOf(p))}">${esc(agencyOf(p))}</span>`:''}${isNew(p.date)?'<span class="new">NEW</span>':''}<span>${ago(p.date)}</span>
+      <button class="save ${st.saved.has(p.id)?'on':''}" data-save="${p.id}" aria-label="Save" title="Save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     <h3>${esc(p.title)}</h3>${p.org?`<div class="org">${esc(p.org)}</div>`:''}
-    <div class="c-foot"><div class="pills">${/^\s*[\d,]+/.test(p.vacancy||'')&&p.vacancy.length<=24?`<span class="pill">👥 ${esc(p.vacancy)}</span>`:''}${dl}</div>
+    <div class="c-foot">${dl?`<div class="c-dl">${dl}</div>`:''}<div class="pills">${/^\s*[\d,]+/.test(p.vacancy||'')&&p.vacancy.length<=24?`<span class="pill">👥 ${esc(p.vacancy)}</span>`:''}</div>
       <button class="vd" type="button" aria-label="View details: ${esc(p.title)}">View details <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></article>`;
 }
 const PREVIEW = 6;
@@ -227,7 +228,7 @@ function renderGrid(){
       return `<section class="sec rv" style="--tc:${COLORS[sec.key]}" id="sec-${sec.key}">
         <div class="sec-h"><span class="sec-ic">${ic(sec.key)}</span><h2>${esc(sec.label)}</h2><small>${list.length} update${list.length>1?'s':''}</small>
         <button class="va" data-go="${sec.key}">View all <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-        <div class="sgrid grid">${list.slice(0,PREVIEW).map(card).join('')}</div></section>`;
+        <div class="sgrid grid">${list.slice(0,PREVIEW).map((p,i)=>card(p,i,sec.key==='syllabus'||sec.key==='yojna')).join('')}</div></section>`;
     }).filter(Boolean).map((h,i)=>i%2===1?h+'<div class="ad-slot" data-slot="inline"></div>':h).join('');
     $('#meta').textContent = `${total} update${total===1?'':'s'} across ${st.data.sections.length} sections${st.q?` for “${st.q}”`:''}`;
     g.innerHTML = html || `<div class="empty"><h3>Nothing here yet</h3><p>Try another search or clear the filters.</p></div>`;
@@ -379,3 +380,8 @@ document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#cat-"]
 window.addEventListener('hashchange',()=>{hashGo();const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])});
 load().then(()=>{hashGo();const m=/^#post-(\d+)/.exec(location.hash);if(m)openPost(+m[1])}).catch(e=>{console.error(e);$('#grid').innerHTML='<div class="empty"><h3>Couldn\'t load data</h3><p>Run <code>python3 scripts/fetch_data.py</code> and serve over http.</p></div>';setLive('','Error')});
 })();
+
+/* nav search button: hide while the hero search is visible */
+(function(){var hs=document.getElementById('heroForm'),sb=document.getElementById('openSearch');if(!hs||!sb||!('IntersectionObserver' in window))return;
+document.body.classList.add('hero-search-on');
+new IntersectionObserver(function(en){document.body.classList.toggle('hero-search-on',en[0].isIntersecting)},{rootMargin:'-64px 0px 0px 0px'}).observe(hs)})();

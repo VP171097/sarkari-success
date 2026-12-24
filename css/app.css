@@ -532,3 +532,43 @@ footer a.foot-mail:hover .fm-ic{animation-duration:.8s}
 .d-head{flex-direction:row-reverse;position:sticky;top:0;z-index:2}
 #dClose{width:42px;height:42px;border-radius:50%}
 @media(max-width:760px){.drawer{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0;top:0;left:0;transform:translateY(3%) scale(.98)}.drawer.open{transform:none}}
+
+/* ---- card polish (review changes) ---- */
+/* 1,12: footer: deadline chip gets its own full-width line above the action row; action row pinned to the same baseline */
+.c-foot{flex-wrap:wrap;row-gap:10px}
+.c-foot .c-dl{flex:1 1 100%;min-width:0}
+.c-foot .c-dl .pill{display:inline-flex;max-width:100%;white-space:normal}
+.c-foot .pills{min-height:0}
+.c-foot .vd{margin-left:auto}
+.list .c-foot{flex-wrap:nowrap}.list .c-foot .c-dl{flex:0 1 auto}
+.card.seen::after{bottom:auto;top:14px;right:48px}
+/* 2: org tag becomes plain subdued text; only NEW and the section tag stay as pills */
+.agtag{padding:0;border:0;background:none;border-radius:0;font-weight:600;color:var(--mut);font-size:12px}
+.agtag::before{content:"·";margin-right:8px;color:var(--mut)}
+.agtag:hover{color:var(--a);text-decoration:underline}
+.c-top .tag+.agtag::before{content:"";margin:0}
+.c-top .tag+.agtag{margin-left:-2px}
+/* 3,10: one neutral outline treatment for View details in every section */
+.vd{background:transparent;color:var(--text);border:1px solid var(--line)}
+.vd svg{color:var(--mut)}
+.card:hover .vd,.vd:focus-visible{background:var(--text);color:var(--bg);border-color:var(--text)}
+.card:hover .vd svg,.vd:focus-visible svg{color:inherit}
+/* 4,11: bookmark gets a visible 32px circular hit target */
+.save{width:32px;height:32px;padding:0;border-radius:50%;display:inline-grid;place-items:center;background:var(--panel2);border:1px solid var(--line);flex:none}
+.save svg{width:16px;height:16px}
+.save:hover{background:color-mix(in srgb,var(--a) 14%,var(--panel2));border-color:var(--a);color:var(--a)}
+.save:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+/* 5: fresh-today chips stay on one line (scroll if needed), no orphan pill */
+.today{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:none;padding:2px 20px}
+.today::-webkit-scrollbar{display:none}
+.today>*{flex:none;white-space:nowrap}
+.today{min-height:46px}
+@media(max-width:700px){.today{min-height:46px}}
+/* 6: hide the nav search icon while the hero search is on screen (home only) */
+body.hero-search-on .search-trigger{visibility:hidden;pointer-events:none}
+/* 7: stat cards read as clickable */
+.stat{cursor:pointer;position:relative}
+.stat:hover{box-shadow:0 14px 30px -14px color-mix(in srgb,var(--a) 55%,transparent)}
+.stat::after{content:"›";position:absolute;right:10px;top:8px;font-size:16px;font-weight:700;color:var(--mut);opacity:0;transform:translateX(-4px);transition:.2s}
+.stat:hover::after{opacity:1;transform:none;color:var(--a)}
+.stat:focus-visible{outline:2px solid var(--a);outline-offset:2px}
