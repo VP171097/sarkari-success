@@ -5,8 +5,8 @@
   /* Social profiles: paste a page URL and its coloured icon appears in the footer and on the Contact page. Empty = hidden. */
   var SOCIAL = {
     linkedin: 'https://www.linkedin.com/company/rozgaar-khabar',
-    facebook: 'https://www.facebook.com/',   /* TODO: replace with the Rozgaar Khabar page URL */
-    instagram: 'https://www.instagram.com/'  /* TODO: replace with the Rozgaar Khabar profile URL */
+    facebook: 'https://www.facebook.com/rojgaarkhabar26',
+    instagram: ''  /* TODO: add the Instagram profile URL when ready (icon stays hidden while empty) */
   };
   var ADDRESS = 'Noida, Uttar Pradesh, India';
   var ISSUES = 'https://github.com/VP171097/sarkari-success/issues';
@@ -20,16 +20,18 @@
     close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     theme:'<svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>'
   };
-  function cat(k){ return (home ? '' : 'index.html') + '#cat-' + k; }
+  /* section links go to clean, readable page URLs (e.g. /sarkari-result/); only the browser-only views keep a hash */
+  var SLUG = {jobs:'govt-jobs',results:'sarkari-result',admit:'admit-card',answer:'answer-key',admission:'admission',syllabus:'syllabus',yojna:'sarkari-yojana',upcoming:'upcoming'};
+  function cat(k){ return SLUG[k] ? SLUG[k]+'/' : (home ? '' : 'index.html') + '#cat-' + k; }
   function a(h,t,c){ return '<a href="'+h+'"'+(c?' class="'+c+'"':'')+'>'+t+'</a>'; }
 
   /* ---------- inline top nav (desktop) ---------- */
   var nl = document.getElementById('navLinks');
   if (nl) {
-    nl.innerHTML = a(home ? '#cat-all' : 'index.html','Home') + SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('') + a('blog/','Blog');
+    nl.innerHTML = a(home ? '#cat-all':'./','Home') + SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('') + a('blog/','Blog');
     nl.setAttribute('aria-label','Primary');
     var here = location.pathname.split('/').pop();
-    nl.querySelectorAll('a').forEach(function(l){ if(!home && (l.getAttribute('href')===here || (l.getAttribute('href')==='blog/' && /\/blog\//.test(location.pathname)))) l.classList.add('on'); });
+    nl.querySelectorAll('a').forEach(function(l){ if(!home && (l.getAttribute('href')===here || (/\/$/.test(l.getAttribute('href')) && location.pathname.indexOf('/'+l.getAttribute('href'))>=0))) l.classList.add('on'); });
   }
 
   /* ---------- corner menu button + slide-in panel ---------- */
@@ -39,9 +41,9 @@
   ov.className = 'menu-ov'; ov.id = 'menuOv'; ov.hidden = true;
   ov.innerHTML =
     '<aside class="menu-panel" id="menuPanel" role="dialog" aria-modal="true" aria-label="Site menu">'+
-      '<div class="menu-head"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
+      '<div class="menu-head"><a class="brand" href="'+(home?'#cat-all':'./')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
       '<button class="icon-btn" id="menuClose" aria-label="Close menu">'+ICON.close+'</button></div>'+
-      '<nav class="menu-sec"><div class="fh">Browse</div>'+ a(home?'#cat-all':'index.html','Home','m-link')+ a('blog/','Blog','m-link')+
+      '<nav class="menu-sec"><div class="fh">Browse</div>'+ a(home?'#cat-all':'./','Home','m-link')+ a('blog/','Blog','m-link')+
         SECS.map(function(s){ return a(cat(s[0]),s[1],'m-link'); }).join('')+
         MORE.map(function(s){ return a(cat(s[0]),s[1],'m-link'); }).join('')+'</nav>'+
       '<nav class="menu-sec"><div class="fh">Information</div>'+ INFO.map(function(i){ return a(i[0],i[1],'m-link'); }).join('')+'</nav>'+
@@ -81,10 +83,10 @@
     var mail = CONTACT_EMAIL ? '<a class="foot-mail" href="mailto:'+CONTACT_EMAIL+'"><span class="fm-ic">'+MAIL_ICON+'</span><span class="fm-tx"><small>Write to us</small><b>'+CONTACT_EMAIL+'</b></span></a>' : '';
     f.innerHTML =
       '<div class="wrap foot-grid">'+
-        '<div class="foot-brand"><a class="brand" href="'+(home?'#cat-all':'index.html')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
+        '<div class="foot-brand"><a class="brand" href="'+(home?'#cat-all':'./')+'"><span class="logo">R</span><b>Rozgaar<em>Khabar</em></b></a>'+
           '<p>A free, fast and independent place to follow government job notifications, results, admit cards, answer keys and schemes — all in one clean feed.</p>'+
           (home?'<p class="small">Last synced: <b id="synced">—</b></p>':'')+socialHTML()+'<p class="foot-addr">'+ADDRESS+'</p>'+'</div>'+
-        '<nav><div class="fh">Explore</div>'+ a(home?'#cat-all':'index.html','Home')+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
+        '<nav><div class="fh">Explore</div>'+ a(home?'#cat-all':'./','Home')+ SECS.slice(0,4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+'</nav>'+
         '<nav><div class="fh">More</div>'+ SECS.slice(4).map(function(s){ return a(cat(s[0]),s[1]); }).join('')+ a(cat('archive'),'Archive')+ a('browse/','Browse all')+ a('blog/','Blog')+'</nav>'+
         '<nav><div class="fh">Company</div>'+ a('about.html','About us')+ a('contact.html','Contact')+ a('disclaimer.html','Disclaimer')+'</nav>'+
         '<nav><div class="fh">Legal</div>'+ a('privacy.html','Privacy Policy')+ a('terms.html','Terms &amp; Conditions')+ '<span class="foot-contact">'+contact+'</span>'+mail+'</nav>'+
