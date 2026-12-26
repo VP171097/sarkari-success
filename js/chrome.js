@@ -5,8 +5,8 @@
   /* Social profiles: paste a page URL and its coloured icon appears in the footer and on the Contact page. Empty = hidden. */
   var SOCIAL = {
     linkedin: 'https://www.linkedin.com/company/rozgaar-khabar',
-    facebook: 'https://www.facebook.com/',   /* TODO: replace with the Rozgaar Khabar page URL */
-    instagram: 'https://www.instagram.com/'  /* TODO: replace with the Rozgaar Khabar profile URL */
+    facebook: 'https://www.facebook.com/rojgaarkhabar26',
+    instagram: ''  /* TODO: add the Instagram profile URL when ready (icon stays hidden while empty) */
   };
   var ADDRESS = 'Noida, Uttar Pradesh, India';
   var ISSUES = 'https://github.com/VP171097/sarkari-success/issues';
