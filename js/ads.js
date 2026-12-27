@@ -19,10 +19,23 @@
       js('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga4));
       gtag('js', new Date()); gtag('config', C.ga4, {anonymize_ip:true});
     }
+    if (C.adsConversionId) {   // Google Ads tag (conversion tracking), loads only after the visitor accepts
+      window.dataLayer = window.dataLayer || [];
+      if (!window.gtag) window.gtag = function(){ dataLayer.push(arguments); };
+      js('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.adsConversionId));
+      if (!C.googleTag) gtag('js', new Date());
+      gtag('config', C.adsConversionId);
+    }
     if (C.clarity) {
       (function(c,l,a,r,i,t,y){ c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)}; t=l.createElement(r); t.async=1; t.src='https://www.clarity.ms/tag/'+i; y=l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t,y); })(window,document,'clarity','script',C.clarity);
     }
   }
+  /* Google Ads "Contact" conversion: counted when someone taps a WhatsApp or e-mail contact link */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || !window.__ssAn || !C.adsConversionId || !C.adsContactLabel) return;
+    var h = a.getAttribute('href') || '';
+    if (/^mailto:|^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(h)) { try{ gtag('event','conversion',{send_to: C.adsConversionId+'/'+C.adsContactLabel}); }catch(x){} }
+  }, true);
   window.ssTrack = function(name,params){ try{ if(window.gtag) gtag('event',name,params||{}); }catch(e){} };
 
   /* ads (Google AdSense): non-personalised unless the visitor accepted */
@@ -44,7 +57,7 @@
   };
 
   /* cookie banner */
-  var tracking = !!(C.googleTag || C.ga4 || C.clarity), any = tracking || !!C.adsenseClient;
+  var tracking = !!(C.googleTag || C.ga4 || C.clarity || C.adsConversionId), any = tracking || !!C.adsenseClient;
   function banner(){
     if (document.getElementById('ckBar')) return;
     var b = document.createElement('div'); b.id='ckBar'; b.className='ck-bar'; b.setAttribute('role','dialog'); b.setAttribute('aria-label','Cookie preferences');
