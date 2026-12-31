@@ -164,6 +164,8 @@ ldi = {'@context': 'https://schema.org', '@graph': [
     'Plain-language guides for government job seekers: reading notifications, applying online, admit cards, answer keys, results, scams and study plans.',
     idx_url, 'Blog: guides for government job seekers', 'website', SITE + '/og.png', ldi, main))
 urls.append((idx_url, posts[0]['date']))
+# the 3 newest articles, used by the "From the blog" strip on the home page
+(out / 'blog' / 'latest.json').write_text(json.dumps([{'slug': p['slug'], 'title': p['title'], 'category': p['category'], 'mins': p['mins'], 'excerpt': p['excerpt']} for p in posts[:3]], ensure_ascii=False))
 
 sm = out / 'sitemap.xml'
 if sm.exists():

@@ -3,6 +3,7 @@
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
 const path = require('path');
+const fs = require('fs');
 const root = path.resolve(__dirname, '..');
 const meta = JSON.parse(execFileSync('python3', [path.join(root, 'scripts/build_blog.py'), '--dump-meta']).toString());
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -36,6 +37,7 @@ h2{position:relative;font-size:50px;line-height:1.1;font-weight:800;letter-spaci
 (async () => {
   const b = await chromium.launch();
   for (const m of meta) {
+    if (!process.env.FORCE && fs.existsSync(path.join(root, 'blog/img', m.slug + '.jpg')) && fs.existsSync(path.join(root, 'blog/img', m.slug + '-fig.jpg'))) continue;
     for (const [html, w, h, f] of [[cover(m), 1200, 630, m.slug + '.jpg'], [fig(m), 1200, 900, m.slug + '-fig.jpg']]) {
       const pg = await b.newPage({ viewport: { width: w, height: h } });
       await pg.setContent(html); await pg.waitForTimeout(400);

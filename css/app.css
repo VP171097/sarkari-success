@@ -578,3 +578,12 @@ body.hero-search-on .search-trigger{visibility:hidden;pointer-events:none}
 .guide p,.glance p{margin:8px 0;line-height:1.65}
 .glinks{font-size:.92rem}
 .glinks a{text-decoration:underline}
+/* home: "From the blog" strip above the footer */
+.blogstrip{max-width:1180px;margin:34px auto 10px;padding:0 18px}
+.blogstrip[hidden]{display:none}
+.bs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.bs-head h2{margin:4px 0 0;font:700 1.35rem/1.25 "Space Grotesk",sans-serif}
+.bs-all{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;font-weight:700;font-size:.92rem;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 22px -10px var(--a);transition:transform .2s}
+.bs-all:hover{transform:translateY(-2px)}
+.blogstrip .bgrid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.blogstrip .bgrid{grid-template-columns:1fr}}
