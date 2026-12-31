@@ -3,6 +3,7 @@
 
 Creates a static, crawlable page for every post (p/<id>.html), sitemap.xml, robots.txt and
 (ads.txt when AdSense is configured), and fills the __SITE__ / Search Console / <noscript> placeholders."""
+import guides
 import html, json, re, sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -143,6 +144,7 @@ for pid, p in posts.items():
 <span class="eyebrow">{e(label)}</span>
 <h1>{e(p['title'])}</h1>
 <p class="updated">{('By ' + e(p['org']) + ' · ') if p.get('org') else ''}Updated {e((p.get('modified') or p['date'])[:10])}{(' · Last date ' + e(p['last_date'])) if p.get('last_date') else ''}</p>
+{guides.at_a_glance(p, k, label, d)}
 <div class="ad-slot" data-slot="post"></div>
 {('<div class="callout"><p><b>Archived notice.</b> ' + ('The last date to apply has passed.' if p.get('_st') == 'closed' else 'This notice is no longer current.') + ' Check the official website for any newer notification.</p></div>') if p.get('_st') in ('closed', 'old') else ''}
 <p><a class="lnk" href="index.html#post-{pid}">Open in the live dashboard →</a> {''.join('<a class="lnk" href="%s">%s</a>' % (pth, e(('More ' + nm) if t == 'section' else nm + (' jobs' if t in ('state', 'qualification') else ' updates'))) for t, nm, pth in reg.by_post.get(pid, []))}</p>
@@ -152,6 +154,7 @@ for pid, p in posts.items():
 {('<h2>Documents required</h2><ul>' + ''.join('<li>' + e(x) + '</li>' for x in docs) + '</ul>') if docs else ''}
 {table('Key details', d.get('info'))}
 {('<h2>Frequently asked questions</h2>' + ''.join('<h3>' + e(q) + '</h3><p>' + e(a) + '</p>' for q, a in faq)) if faq else ''}
+{guides.post_next_steps(k)}
 <div class="callout"><p>Rozgaar Khabar is an independent information site, not a government body. Always confirm every detail on the official notification before applying. <a href="disclaimer.html">Read the disclaimer</a>.</p></div>
 <div class="ad-slot" data-slot="post"></div>
 {('<h2>More in ' + e(label) + '</h2><ul>' + rel + '</ul>') if rel else ''}

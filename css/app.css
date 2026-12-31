@@ -572,3 +572,9 @@ body.hero-search-on .search-trigger{visibility:hidden;pointer-events:none}
 .stat::after{content:"›";position:absolute;right:10px;top:8px;font-size:16px;font-weight:700;color:var(--mut);opacity:0;transform:translateX(-4px);transition:.2s}
 .stat:hover::after{opacity:1;transform:none;color:var(--a)}
 .stat:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+/* editorial guidance blocks on category and post pages */
+.guide,.glance{margin:22px 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.guide h2,.glance h2{margin:0 0 8px;font-size:1.1rem}
+.guide p,.glance p{margin:8px 0;line-height:1.65}
+.glinks{font-size:.92rem}
+.glinks a{text-decoration:underline}
