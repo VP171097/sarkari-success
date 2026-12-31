@@ -49,6 +49,7 @@ def state_of(p):
 
 from taxonomy import QUALS, QUAL_RX, qual_tags
 import seo_rules as R
+import guides
 
 def quals_of(p):
     """Qualification tags: extracted from the post's eligibility tables (d.qual); fall back to the title."""
@@ -155,6 +156,7 @@ def render(pg, reg, head, SITE, secs_order):
     def chips(typ, cur, lim):
         items = sorted((q for q in reg.pages.values() if q['type'] == typ and q['path'] != cur), key=lambda q: -len(q['posts']))[:lim]
         return ''.join(f'<a class="lnk" href="{q["path"]}">{e(q["name"])}</a>' for q in items)
+    gd = guides.section_guide(pg.get('key') if pg['type'] == 'section' else None)
     more = ''
     for typ, title, lim in (('section', 'Browse by category', 9), ('agency', 'Popular recruiting bodies', 14), ('state', 'Jobs by state', 14), ('qualification', 'Jobs by qualification', 8)):
         c = chips(typ, pg['path'], lim)
@@ -175,6 +177,7 @@ def render(pg, reg, head, SITE, secs_order):
 <p class="updated">Updated {reg.today.strftime("%d %b %Y")} · {len(L)} updates</p>
 <p class="lead">{e(_intro(pg, reg))}</p>
 <div class="ad-slot" data-slot="top"></div>
+{gd}
 {blocks}
 <div class="ad-slot" data-slot="post"></div>
 <h2>Frequently asked questions</h2>

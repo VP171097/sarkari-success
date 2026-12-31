@@ -81,6 +81,13 @@
 </main>
 
 <!--SEO_NOSCRIPT-->
+<section class="blogstrip" id="blogStrip" hidden aria-labelledby="bsH">
+<div class="bs-head"><div><span class="eyebrow">From the blog</span><h2 id="bsH">Guides to help you apply with confidence</h2></div><a class="bs-all" href="blog/">View all articles <span aria-hidden="true">→</span></a></div>
+<div class="bgrid" id="bsGrid"></div>
+</section>
+<script>(function(){var s=document.getElementById('blogStrip');if(!s)return;var done=0;function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function load(){if(done)return;done=1;fetch('blog/latest.json').then(function(r){return r.ok?r.json():[]}).then(function(a){if(!a||!a.length)return;document.getElementById('bsGrid').innerHTML=a.slice(0,3).map(function(p){return '<a class="bcard" href="blog/'+p.slug+'.html"><span class="bimg"><img src="blog/img/'+p.slug+'.jpg" alt="'+esc(p.title)+'" width="1200" height="630" loading="lazy"></span><span class="bmeta"><span class="btag">'+esc(p.category)+'</span><span>'+p.mins+' min read</span></span><b>'+esc(p.title)+'</b><span class="bex">'+esc(p.excerpt)+'</span></a>'}).join('');s.hidden=false}).catch(function(){})}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:'600px'}).observe(document.querySelector('main')||document.body)}else addEventListener('load',load)})();</script>
 <footer id="site-footer"></footer>
 
 <!-- search palette -->
